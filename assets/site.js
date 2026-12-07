@@ -257,7 +257,6 @@
   var H=location.hostname;
   var SITES=[
     {h:'ahmedchoices.com',u:'https://ahmedchoices.com/',ar:'الرئيسية',en:'Home'},
-    {h:'step.ahmedchoices.com',u:'https://step.ahmedchoices.com/',ar:'منصة ستيب',en:'STEP Platform'},
     {h:'rihla.ahmedchoices.com',u:'https://rihla.ahmedchoices.com/',ar:'رحلة التعلّم الذاتي',en:'Self-Learning Journey'},
     {h:'arabic.ahmedchoices.com',u:'https://arabic.ahmedchoices.com/',ar:'مرافئ العربية',en:'Arabic Harbours'},
     {h:'mrgmdi22-prog.github.io',u:'https://mrgmdi22-prog.github.io/English/',ar:'نادي الإنجليزية',en:'English Club'}
