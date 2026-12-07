@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var l=localStorage.getItem('ar-site-lang')||'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.dir='rtl';}catch(e){}</script>
+<title>Your Learning Style (VARK) · نمط تعلّمك · مرافئ العربية</title>
+<meta name="description" content="A short VARK test for learners of Arabic: find your learning style and how to use it on your self-learning journey.">
+<meta name="theme-color" content="#F6EDE1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/compass.css">
+</head>
+<body data-root="../">
+<header id="topbar"></header>
+<main class="wrap" style="--c:var(--sand)">
+  <div class="phead">
+    <i data-ic="lamp"></i>
+    <h1><span class="t-en">How do you learn best?</span><span class="t-ar">كيف تتعلّم أفضل؟</span></h1>
+    <p><span class="t-en">Twelve everyday situations, about two minutes. Then you will know your learning style and how to use it to learn Arabic on your own.</span><span class="t-ar">اثنا عشر موقفاً من الحياة اليومية في دقيقتين تقريباً، ثم تعرف نمط تعلّمك وكيف توظّفه في تعلّم العربية بنفسك.</span></p>
+  </div>
+  <nav class="ctabs" id="tabs"></nav>
+
+  <section class="cbox" id="intro">
+    <h2><i data-ic="compass"></i><span class="t-en">Four ways of learning</span><span class="t-ar">أربعة أنماط للتعلّم</span></h2>
+    <p><span class="t-en">The VARK model describes four ways people prefer to take in new things: by seeing, by hearing, by reading and writing, and by doing. Most people use more than one. There are no right or wrong answers: choose what is true for you.</span><span class="t-ar">يصف نموذج «فارك» أربعة أنماط يفضّلها الناس في تلقّي الجديد: بالنظر، وبالسمع، وبالقراءة والكتابة، وبالممارسة. ومعظم الناس يجمعون أكثر من نمط. لا توجد إجابة صحيحة وأخرى خاطئة، فاختر ما ينطبق عليك.</span></p>
+    <div id="chips" style="text-align:center;margin-top:8px"></div>
+    <div class="btn-row"><button class="btn" id="start" style="background:var(--sand)"><span class="t-en">Start the test</span><span class="t-ar">ابدأ الاختبار</span></button></div>
+    <p class="cnote" style="text-align:center"><span class="t-en">Your answers stay in your browser only. Nothing is sent anywhere.</span><span class="t-ar">تبقى إجاباتك في متصفحك فقط، ولا تُرسل إلى أي مكان.</span></p>
+  </section>
+
+  <section class="cbox" id="quiz" hidden aria-live="polite">
+    <div class="cprog"><span id="count"></span><div class="bar"><i id="fill"></i></div></div>
+    <div class="cq" id="qtext"></div>
+    <p class="chint"><span class="t-en">Choose one answer or more.</span><span class="t-ar">اختر إجابة واحدة أو أكثر.</span></p>
+    <div class="copts two" id="opts"></div>
+    <div class="cnav">
+      <button class="btn ghost" id="prev"><span class="t-en">Back</span><span class="t-ar">السابق</span></button>
+      <button class="btn" id="next" style="background:var(--sand)" disabled><span class="t-en">Next</span><span class="t-ar">التالي</span></button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="cbox">
+      <h2><i data-ic="star"></i><span class="t-en">Your learning style</span><span class="t-ar">نمط تعلّمك</span></h2>
+      <p id="rlead"></p>
+      <div class="meters" id="meters"></div>
+    </div>
+    <div class="cbox" style="--c:var(--teal)">
+      <h2><i data-ic="lantern"></i><span class="t-en">Learn Arabic your way</span><span class="t-ar">تعلّم العربية بأسلوبك</span></h2>
+      <div class="tips" id="tips"></div>
+      <p class="cnote" id="also"></p>
+    </div>
+    <div class="cbox" style="--c:var(--rose)">
+      <h2><i data-ic="pin"></i><span class="t-en">Next: your road map</span><span class="t-ar">التالي: خارطة طريقك</span></h2>
+      <p><span class="t-en">Your style is now part of your road map. Answer four quick questions about your goal and your time, and you will get a learning route through this site that fits you.</span><span class="t-ar">صار نمطك جزءاً من خارطة طريقك. أجب عن أربعة أسئلة سريعة عن هدفك ووقتك، لتحصل على مسار تعلّم في هذا الموقع يناسبك.</span></p>
+      <div class="btn-row">
+        <a class="btn" href="index.html" style="background:var(--rose)"><span class="t-en">My road map</span><span class="t-ar">خارطة طريقي</span></a>
+        <button class="btn ghost" id="again"><span class="t-en">Take the test again</span><span class="t-ar">أعد الاختبار</span></button>
+      </div>
+      <p class="cnote"><span class="t-en">This is a guide to help you experiment, not a diagnosis. The questions are my own, written on the well-known VARK model, and are not the official questionnaire. Try what suits you and keep what works.</span><span class="t-ar">هذا اختبار إرشادي يساعدك على التجريب، وليس تشخيصاً. أسئلته من وضعي على نموذج «فارك» المعروف، وليست الاستبانة الرسمية. جرّب ما يناسبك، وأبقِ على ما ينفعك.</span></p>
+    </div>
+  </section>
+
+  <div style="text-align:center"><a class="crumb" href="../index.html"><span class="t-en">Home</span><span class="t-ar">الرئيسية</span></a></div>
+  <footer id="sitefoot"></footer>
+</main>
+<script src="../assets/site.js"></script>
+<script src="../assets/compass.js"></script>
+<script>
+(function(){
+  var S = window.Site, C = window.Compass, Q = C.VQ, KEYS = ['V','A','R','K'];
+  document.getElementById('tabs').innerHTML = C.tabs('vark');
+  document.getElementById('chips').innerHTML = KEYS.map(C.chip).join(' ');
+  var $ = function(id){ return document.getElementById(id); };
+  var ans = [], i = 0, order = [];
+
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function show(id){ ['intro','quiz','result'].forEach(function(x){ $(x).hidden = x !== id; }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  function start(){ ans = Q.map(function(){ return []; }); order = Q.map(function(){ return S.shuffle(KEYS); }); i = 0; show('quiz'); draw(); }
+  function draw(){
+    var q = Q[i];
+    $('count').innerHTML = S.bi((i+1) + ' / ' + Q.length, ar(i+1) + ' / ' + ar(Q.length));
+    $('fill').style.width = ((i) / Q.length * 100) + '%';
+    $('qtext').innerHTML = S.bi(q.q[0], q.q[1]);
+    $('opts').innerHTML = order[i].map(function(k){
+      var on = ans[i].indexOf(k) >= 0;
+      return '<button class="copt" type="button" data-k="' + k + '" aria-pressed="' + on + '"><span>' + S.bi(q[k][0], q[k][1]) + '</span><span class="tick" aria-hidden="true"></span></button>';
+    }).join('');
+    $('prev').disabled = i === 0;
+    $('next').disabled = !ans[i].length;
+    $('next').innerHTML = i === Q.length - 1 ? S.bi('See my result', 'اعرض نتيجتي') : S.bi('Next', 'التالي');
+  }
+  $('opts').addEventListener('click', function(e){
+    var b = e.target.closest('.copt'); if (!b) return;
+    var k = b.dataset.k, a = ans[i], p = a.indexOf(k);
+    if (p >= 0) a.splice(p, 1); else a.push(k);
+    b.setAttribute('aria-pressed', p < 0);
+    $('next').disabled = !a.length;
+  });
+  $('prev').addEventListener('click', function(){ if (i > 0) { i--; draw(); } });
+  $('next').addEventListener('click', function(){
+    if (!ans[i].length) return;
+    if (i < Q.length - 1) { i++; draw(); return; }
+    var s = { V:0, A:0, R:0, K:0 };
+    ans.forEach(function(a){ a.forEach(function(k){ s[k]++; }); });
+    var max = Math.max(s.V, s.A, s.R, s.K);
+    var top = KEYS.filter(function(k){ return s[k] > 0 && s[k] >= max - 1; }).sort(function(a, b){ return s[b] - s[a]; });
+    var v = { s: s, top: top, d: new Date().toISOString().slice(0, 10) };
+    C.save('ar-vark', v); result(v);
+  });
+
+  function result(v){
+    var s = v.s, tot = s.V + s.A + s.R + s.K || 1, top = v.top, st = C.STYLE;
+    var lead;
+    if (top.length >= 3) lead = S.bi('You are a <b>multimodal</b> learner: you use several styles almost equally. That is a strength: mix the ways below and change them when you feel bored.',
+                                  'أنت متعلّم <b>متعدّد الأنماط</b>: تستعمل عدة أنماط بقدر متقارب، وهذه ميزة؛ فامزج بين الطرق أدناه، وبدّل بينها إذا شعرت بالملل.');
+    else if (top.length === 2) lead = S.bi('Your strongest styles are <b>' + st[top[0]].en + '</b> and <b>' + st[top[1]].en + '</b>. ' + st[top[0]].descEn,
+                                         'أقوى أنماطك: <b>' + st[top[0]].ar + '</b> و<b>' + st[top[1]].ar + '</b>. ' + st[top[0]].descAr);
+    else lead = S.bi('Your strongest style is <b>' + st[top[0]].en + '</b>. ' + st[top[0]].descEn, 'أقوى أنماطك: <b>' + st[top[0]].ar + '</b>. ' + st[top[0]].descAr);
+    $('rlead').innerHTML = lead;
+    $('meters').innerHTML = KEYS.slice().sort(function(a, b){ return s[b] - s[a]; }).map(function(k){
+      var p = Math.round(s[k] / tot * 100);
+      return '<div class="meter" style="--mc:' + st[k].c + '"><b>' + S.bi(st[k].en, st[k].ar) + '</b><div class="bar"><i style="width:0" data-w="' + p + '%"></i></div><em>' + S.bi(p + '%', ar(p) + '٪') + '</em></div>';
+    }).join('');
+    $('tips').innerHTML = top.slice(0, 2).map(function(k){ return C.tipBox(k); }).join('');
+    var rest = KEYS.filter(function(k){ return top.slice(0, 2).indexOf(k) < 0; });
+    $('also').innerHTML = S.bi('Try the other styles too, now and then: ', 'وجرّب الأنماط الأخرى أحياناً: ') + rest.map(C.chip).join(' ');
+    show('result');
+    setTimeout(function(){ document.querySelectorAll('#meters i').forEach(function(x){ x.style.width = x.dataset.w; }); }, 80);
+  }
+
+  $('start').addEventListener('click', start);
+  $('again').addEventListener('click', start);
+  var saved = C.load('ar-vark');
+  if (saved && saved.s && location.hash !== '#new') result(saved);
+})();
+</script>
+</body>
+</html>

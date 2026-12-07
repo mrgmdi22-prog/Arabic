@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var l=localStorage.getItem('ar-site-lang')||'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.dir='rtl';}catch(e){}</script>
+<title>Your Road Map · خارطة طريقك · مرافئ العربية</title>
+<meta name="description" content="Tell us your goal, your level and your time, and get your own route for learning Arabic by yourself.">
+<meta name="theme-color" content="#F6EDE1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/compass.css">
+</head>
+<body data-root="../">
+<header id="topbar"></header>
+<main class="wrap" style="--c:var(--rose)">
+  <div class="phead">
+    <i data-ic="pin"></i>
+    <h1><span class="t-en">Your Road Map</span><span class="t-ar">خارطة طريقك</span></h1>
+    <p><span class="t-en">Four short questions about your goal, your level, the skills you need and your time. Then you get your own route through the harbours of this site.</span><span class="t-ar">أربعة أسئلة قصيرة عن هدفك ومستواك والمهارات التي تحتاجها ووقتك، ثم تحصل على مسارك الخاص بين مرافئ هذا الموقع.</span></p>
+  </div>
+  <nav class="ctabs" id="tabs"></nav>
+
+  <section class="cbox" id="quiz" aria-live="polite">
+    <div class="cprog"><span id="count"></span><div class="bar"><i id="fill"></i></div></div>
+    <div class="cq" id="qtext"></div>
+    <p class="chint" id="qhint"></p>
+    <div class="copts" id="opts"></div>
+    <div class="cnav">
+      <button class="btn ghost" id="prev"><span class="t-en">Back</span><span class="t-ar">السابق</span></button>
+      <button class="btn" id="next" style="background:var(--rose)" disabled><span class="t-en">Next</span><span class="t-ar">التالي</span></button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="cbox" style="--c:var(--rose)">
+      <h2><i data-ic="compass"></i><span class="t-en">Where you are going</span><span class="t-ar">إلى أين تُبحر</span></h2>
+      <div class="sum" id="sum"></div>
+    </div>
+    <div class="cbox" style="--c:var(--teal)">
+      <h2><i data-ic="lamp"></i><span class="t-en">The skills your goal needs</span><span class="t-ar">المهارات التي يحتاجها هدفك</span></h2>
+      <p class="cnote"><span class="t-en">The longer the bar, the more your goal depends on that skill. Skills you chose to strengthen are marked.</span><span class="t-ar">كلما طال الشريط زادت حاجة هدفك إلى المهارة، والمهارات التي اخترت تقويتها معلَّمة.</span></p>
+      <div class="need" id="need"></div>
+    </div>
+    <div class="cbox" style="--c:var(--sea)">
+      <h2><i data-ic="dhow"></i><span class="t-en">Your learning route</span><span class="t-ar">مسار تعلّمك</span></h2>
+      <p class="cnote"><span class="t-en">Sail the harbours in this order. Tick a step when you reach its goal; your progress is kept on this device.</span><span class="t-ar">أبحر إلى المرافئ بهذا الترتيب، وعلّم الخطوة إذا بلغت هدفها؛ ويُحفظ تقدّمك على هذا الجهاز.</span></p>
+      <div class="pbar"><i id="pfill"></i></div><p class="cnote" id="ptext"></p>
+      <ol class="route" id="route"></ol>
+    </div>
+    <div class="cbox" style="--c:var(--sand)">
+      <h2><i data-ic="crescent"></i><span class="t-en">Your week</span><span class="t-ar">أسبوعك</span></h2>
+      <div class="week" id="week"></div>
+      <p class="cnote"><span class="t-en">Little and often beats long and rare. Keep the same time each day if you can.</span><span class="t-ar">القليل الدائم خير من الكثير المنقطع، فالتزم وقتاً ثابتاً كل يوم إن استطعت.</span></p>
+    </div>
+    <div class="cbox" style="--c:var(--sand)" id="stylebox"></div>
+    <div class="btn-row">
+      <button class="btn ghost" id="print"><span class="t-en">Print or save as PDF</span><span class="t-ar">اطبع أو احفظ PDF</span></button>
+      <button class="btn ghost" id="redo"><span class="t-en">Change my answers</span><span class="t-ar">غيّر إجاباتي</span></button>
+    </div>
+  </section>
+
+  <div style="text-align:center"><a class="crumb" href="../index.html"><span class="t-en">Home</span><span class="t-ar">الرئيسية</span></a></div>
+  <footer id="sitefoot"></footer>
+</main>
+<script src="../assets/site.js"></script>
+<script src="../assets/compass.js"></script>
+<script>
+(function(){
+  var S = window.Site, C = window.Compass, $ = function(id){ return document.getElementById(id); };
+  document.getElementById('tabs').innerHTML = C.tabs('map');
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+
+  // ---------- skills ----------
+  var SK = {
+    listen:  { en: 'Listening', ar: 'الاستماع', ic: 'ear' },
+    speak:   { en: 'Speaking', ar: 'المحادثة', ic: 'mic' },
+    pron:    { en: 'Pronunciation', ar: 'النطق ومخارج الحروف', ic: 'marks' },
+    vocab:   { en: 'Vocabulary', ar: 'المفردات', ic: 'cards' },
+    read:    { en: 'Reading', ar: 'القراءة', ic: 'book' },
+    write:   { en: 'Writing and spelling', ar: 'الكتابة والإملاء', ic: 'qalam' },
+    grammar: { en: 'Grammar', ar: 'القواعد والإعراب', ic: 'branches' }
+  };
+  var ORDER = ['pron', 'listen', 'vocab', 'speak', 'read', 'write', 'grammar'];
+
+  // ---------- goals: how much each one needs each skill (0–3) ----------
+  var GOALS = {
+    travel:  { en: 'Travel and visiting Arab countries', ar: 'السفر وزيارة البلاد العربية', ic: 'camel',
+               w: { speak:3, listen:3, vocab:3, pron:2, read:1, write:0, grammar:0 } },
+    faith:   { en: 'Reading the Qur’an and Islamic texts', ar: 'قراءة القرآن الكريم والنصوص الإسلامية', ic: 'crescent',
+               w: { read:3, pron:3, grammar:3, vocab:2, listen:2, write:1, speak:0 } },
+    study:   { en: 'Study or work in Arabic', ar: 'الدراسة أو العمل بالعربية', ic: 'scroll',
+               w: { read:3, write:3, grammar:3, vocab:3, listen:2, speak:2, pron:1 } },
+    people:  { en: 'Talking with Arab friends, family or colleagues', ar: 'الحديث مع أصدقاء أو أهل أو زملاء عرب', ic: 'dallah',
+               w: { speak:3, listen:3, vocab:3, pron:2, read:1, write:1, grammar:1 } },
+    culture: { en: 'Arabic literature, stories and culture', ar: 'الأدب العربي وحكاياته وثقافته', ic: 'lamp',
+               w: { read:3, vocab:3, grammar:2, listen:1, write:1, pron:1, speak:1 } }
+  };
+
+  // ---------- levels ----------
+  var LEVELS = [
+    { en: 'I cannot read the Arabic letters yet', ar: 'لا أستطيع قراءة الحروف العربية بعد', lv: 0 },
+    { en: 'I know the letters but read slowly', ar: 'أعرف الحروف لكني أقرأ ببطء', lv: 0 },
+    { en: 'I read simple sentences with vowel marks', ar: 'أقرأ الجمل البسيطة المشكولة', lv: 1 },
+    { en: 'I read short stories and understand most of them', ar: 'أقرأ القصص القصيرة وأفهم معظمها', lv: 2 },
+    { en: 'I read texts without vowel marks', ar: 'أقرأ النصوص غير المشكولة', lv: 3 }
+  ];
+  var LVN = [['Introductory', 'التمهيدي'], ['Beginner', 'المبتدئ'], ['Intermediate', 'المتوسط'], ['Advanced', 'المتقدم']];
+
+  // ---------- time ----------
+  var TIME = {
+    t15: { en: 'About 15 minutes a day', ar: 'نحو ربع ساعة يومياً', days: 7, min: 15 },
+    t30: { en: 'About 30 minutes a day', ar: 'نحو نصف ساعة يومياً', days: 6, min: 30 },
+    t60: { en: 'An hour a day or more', ar: 'ساعة يومياً أو أكثر', days: 6, min: 60 },
+    wkd: { en: 'Only at the weekend', ar: 'في عطلة الأسبوع فقط', days: 2, min: 75 }
+  };
+
+  // ---------- where each skill is practised on this site, by level ----------
+  // [href, title en, title ar, task en, task ar, done-when en, done-when ar]
+  var RES = {
+    pron: [
+      ['sounds/index.html', 'Arabic Sounds', 'مخارج الحروف', 'Learn the sounds English does not have: the throat letters, qāf and the heavy letters. Say each one aloud.', 'تعرّف الأصوات التي لا توجد في الإنجليزية: حروف الحلق والقاف والحروف المفخّمة، وانطق كلاً منها بصوتك.', 'you can tell ح from ه and ص from س', 'تفرّق بين الحاء والهاء، والصاد والسين'],
+      ['dictation/index.html', 'Sun and moon letters', 'اللام الشمسية والقمرية', 'Hear and say the difference between الشَّمْس and القَمَر, then do the exercise.', 'انطق الفرق بين «الشَّمْس» و«القَمَر»، ثم حلّ التمرين.', 'you read al- correctly before any letter', 'تنطق «ال» صحيحة قبل أي حرف'],
+      ['poetry/index.html', 'Harbour of Poetry', 'مرفأ الشعر', 'Read famous lines slowly, every vowel clear, then complete each line.', 'اقرأ الأبيات المشهورة ببطء مع إظهار كل حركة، ثم أكمل كل بيت.', 'you can recite three lines without a mistake', 'تُنشد ثلاثة أبيات دون خطأ'],
+      ['poetry/index.html', 'Harbour of Poetry', 'مرفأ الشعر', 'Recite whole poems aloud and keep their rhythm.', 'أنشد القصائد بصوتك محافظاً على إيقاعها.', 'you can recite a short poem from memory', 'تحفظ قصيدة قصيرة وتُنشدها']
+    ],
+    listen: [
+      ['https://dictionary.ksaa.gov.sa/', 'Riyadh Dictionary', 'معجم الرياض', 'Look up each new word and listen to how it is pronounced; repeat it three times.', 'ابحث عن كل كلمة جديدة واستمع إلى نطقها، ثم ردّدها ثلاث مرات.', 'you have listened to 30 words', 'استمعت إلى ٣٠ كلمة'],
+      ['talk/index.html#greet', 'Traveller’s Talk: greetings', 'محادثات السائح: التحية', 'Read each dialogue aloud in two voices, as if you hear both people.', 'اقرأ كل حوار بصوتين، كأنك تسمع المتحدّثَين.', 'you know the replies to the common greetings', 'تعرف الردود على التحيات الشائعة'],
+      ['talk/index.html', 'Traveller’s Talk', 'محادثات السائح', 'Compare Fusha and the Saudi dialect in each dialogue, and notice how they sound different.', 'قارن الفصحى باللهجة السعودية في كل حوار، ولاحظ اختلاف نطقهما.', 'you understand five dialogues in both forms', 'تفهم خمسة حوارات بالصيغتين'],
+      ['poetry/index.html', 'Harbour of Poetry', 'مرفأ الشعر', 'Listen for the rhythm and the rhyme of each line.', 'أنصت إلى إيقاع كل بيت وقافيته.', 'you can hear where a line rhymes', 'تميّز القافية بأذنك']
+    ],
+    vocab: [
+      ['vocab/play.html?t=greet', 'Words: greetings, numbers, colours', 'المفردات: التحية والأعداد والألوان', 'Play the word games for greetings, then numbers and colours.', 'العب ألعاب الكلمات في التحية، ثم الأعداد والألوان.', 'you get three stars in each theme', 'تنال ثلاث نجمات في كل موضوع'],
+      ['common/index.html#u=1&s=learn', 'Common Words, units 1–10', 'الكلمات الشائعة: الوحدات ١–١٠', 'Learn one unit at a time: learn, practise, read, then test.', 'ادرس وحدة واحدة كل مرة: تعرّف ثم تدرّب ثم اقرأ ثم اختبر.', 'you pass the test of unit 10', 'تجتاز اختبار الوحدة العاشرة'],
+      ['common/index.html#u=11&s=learn', 'Common Words, units 11–20', 'الكلمات الشائعة: الوحدات ١١–٢٠', 'Keep a notebook of the words you miss, and test yourself again the next day.', 'دوّن الكلمات التي أخطأت فيها، واختبر نفسك فيها في اليوم التالي.', 'you pass the test of unit 20', 'تجتاز اختبار الوحدة العشرين'],
+      ['common/index.html#u=21&s=learn', 'Common Words, units 21–30', 'الكلمات الشائعة: الوحدات ٢١–٣٠', 'Finish the list, then use the dictionary to find each word’s root.', 'أتمّ القائمة، ثم استعمل المعجم لتعرف جذر كل كلمة.', 'you pass the test of unit 30', 'تجتاز اختبار الوحدة الثلاثين']
+    ],
+    speak: [
+      ['talk/index.html#greet', 'Traveller’s Talk: greetings', 'محادثات السائح: التحية والتعارف', 'Say each line aloud, then cover the Arabic and say it from the English.', 'انطق كل سطر بصوتك، ثم غطِّ العربية وقُله من الإنجليزية.', 'you can introduce yourself in Arabic', 'تستطيع التعريف بنفسك بالعربية'],
+      ['talk/index.html#airport', 'Traveller’s Talk: airport, hotel, food', 'محادثات السائح: المطار والفندق والطعام', 'Role-play the dialogues with a friend or with yourself, changing the details.', 'مثّل الحوارات مع صديق أو مع نفسك، وغيّر تفاصيلها.', 'you can order food and ask for a price', 'تطلب الطعام وتسأل عن السعر'],
+      ['talk/index.html#souq', 'Traveller’s Talk: souq, coffee, invitations', 'محادثات السائح: السوق والقهوة والدعوة', 'Practise the Saudi dialect versions too, and speak with Arab friends when you can.', 'تدرّب على صيغ اللهجة السعودية أيضاً، وحادث أصدقاءك العرب متى استطعت.', 'you can hold a five-minute talk', 'تُجري حديثاً مدته خمس دقائق'],
+      ['stories/index.html', 'Harbour of Tales', 'مرفأ الحكايات', 'Retell each story aloud in your own words, without looking.', 'أعد حكاية كل قصة بصوتك وبأسلوبك دون أن تنظر.', 'you can retell a story in two minutes', 'تعيد حكاية قصة في دقيقتين']
+    ],
+    read: [
+      ['guide/index.html#start', 'Learner’s Guide: letters and vowel marks', 'دليل المتعلّم: الحروف والحركات', 'Learn how letters join and what each vowel mark sounds like, then read the words on the word cards.', 'تعرّف كيف تتصل الحروف وما صوت كل حركة، ثم اقرأ كلمات البطاقات.', 'you read short words with vowel marks', 'تقرأ الكلمات القصيرة المشكولة'],
+      ['stories/index.html', 'Kalila wa Dimna, level 1', 'كليلة ودمنة: المستوى الأول', 'Read one tale a day; tap the coloured words for their meanings, then answer its questions.', 'اقرأ حكاية كل يوم، والمس الكلمات الملوّنة لمعانيها، ثم أجب عن أسئلتها.', 'you read five tales and pass their questions', 'قرأت خمس حكايات واجتزت أسئلتها'],
+      ['ports/index.html', 'The Harbours Voyage', 'رحلة المرافئ', 'Sail from harbour to harbour: each one is a short reading lesson. Add the Thousand and One Nights.', 'أبحر من مرفأ إلى مرفأ، وكل مرفأ درس قراءة قصير، وأضف إليها ألف ليلة وليلة.', 'you reach ten harbours', 'بلغت عشرة مرافئ'],
+      ['stories/index.html', 'World stories and scholars', 'قصص عالمية وأعلام', 'Read Maupassant’s stories and the lives of the scholars who served Arabic, with fewer vowel marks.', 'اقرأ قصص موباسان وسِيَر الأعلام الذين خدموا العربية، بحركات أقل.', 'you read a whole story without the translation', 'تقرأ قصة كاملة دون الترجمة']
+    ],
+    write: [
+      ['calligraphy/index.html', 'Calligraphy Workshop', 'ورشة الخط العربي', 'Trace the letters on the dotted sheet, then write your own name in Arabic.', 'تتبّع الحروف على الورقة المنقّطة، ثم اكتب اسمك بالعربية.', 'you write all 28 letters from memory', 'تكتب الحروف الثمانية والعشرين من ذاكرتك'],
+      ['dictation/index.html#taa', 'Spelling: taa, final alif, al-', 'الإملاء: التاء والألف اللينة واللام', 'Read each rule, then do its exercise until you get three stars.', 'اقرأ كل قاعدة، ثم حلّ تمرينها حتى تنال ثلاث نجمات.', 'three stars in each of these units', 'ثلاث نجمات في كل وحدة منها'],
+      ['dictation/index.html#hamza', 'Spelling: hamza and tanween', 'الإملاء: الهمزة والتنوين', 'Learn where hamza sits, and write five sentences of your own with these words.', 'تعرّف مواضع الهمزة، واكتب خمس جمل من تأليفك بكلماتها.', 'three stars in hamza and tanween', 'ثلاث نجمات في الهمزة والتنوين'],
+      ['dictation/practice.html?u=jumal', 'Writing whole sentences', 'كتابة الجمل', 'Write whole sentences as you hear or read them, then write a short paragraph of your own.', 'اكتب جملاً كاملة، ثم اكتب فقرة قصيرة من إنشائك.', 'you write a paragraph with few mistakes', 'تكتب فقرة بأخطاء قليلة']
+    ],
+    grammar: [
+      ['builder/index.html', 'Sentence Workshop: first patterns', 'ورشة الجملة: الأنماط الأولى', 'Drag the words into place to build a nominal sentence (البَيْتُ كَبِيرٌ).', 'اسحب الكلمات إلى أماكنها لتبني جملة اسمية (البَيْتُ كَبِيرٌ).', 'you build the first two patterns', 'تبني النمطين الأولين'],
+      ['builder/index.html', 'Sentence Workshop: nominal and verbal sentences', 'ورشة الجملة: الاسمية والفعلية', 'Build nominal and verbal sentences and learn each word’s role.', 'ركّب الجمل الاسمية والفعلية، وتعرّف موقع كل كلمة.', 'you know subject, predicate, verb and doer', 'تعرف المبتدأ والخبر والفعل والفاعل'],
+      ['builder/index.html#p=kana', 'Sentence Workshop: kāna and inna', 'ورشة الجملة: كان وإنّ', 'See how kāna and inna change the endings of the sentence.', 'لاحظ كيف تغيّر «كان» و«إنّ» أواخر الكلمات.', 'you finish all twelve patterns', 'تُتمّ الأنماط الاثني عشر'],
+      ['irab/index.html', 'The I‘rab Lab', 'مختبر الإعراب', 'Study the parsed sentences with their trees, then parse sentences yourself.', 'ادرس الجمل المعرَبة مع شجرتها، ثم أعرب بنفسك.', 'you parse a sentence on your own', 'تُعرب جملة بنفسك']
+    ]
+  };
+
+  // ---------- the harbour at the end of each goal ----------
+  var FINAL = {
+    travel:  ['talk/index.html#alula', 'Traveller’s Talk: AlUla, Makkah and Madinah', 'محادثات السائح: العلا ومكة والمدينة', 'Prepare the conversations of your own trip, in Fusha and in the Saudi dialect.', 'جهّز محادثات رحلتك أنت، بالفصحى واللهجة السعودية.', 'you could manage a day of your trip in Arabic', 'تستطيع أن تقضي يوماً من رحلتك بالعربية'],
+    faith:   ['irab/index.html', 'The I‘rab Lab: verses of the Qur’an', 'مختبر الإعراب: آيات من القرآن الكريم', 'Read the Qur’anic verses in the lab and follow how each word is parsed.', 'اقرأ الآيات القرآنية في المختبر، وتتبّع إعراب كل كلمة.', 'you understand the role of each word in a short verse', 'تفهم موقع كل كلمة في آية قصيرة'],
+    study:   ['ports/index.html', 'The Harbours Voyage, to the last harbour', 'رحلة المرافئ حتى آخر مرفأ', 'Read all the harbours and write a short report about one of them in Arabic.', 'اقرأ المرافئ كلها، واكتب تقريراً قصيراً بالعربية عن أحدها.', 'you write a one-page report in Arabic', 'تكتب تقريراً من صفحة بالعربية'],
+    people:  ['talk/index.html#invite', 'Traveller’s Talk: an invitation and the majlis', 'محادثات السائح: الدعوة والمجلس', 'Learn the words of hospitality, then accept a real invitation in Arabic.', 'تعلّم عبارات الضيافة، ثم لبِّ دعوة حقيقية بالعربية.', 'you spend an evening speaking Arabic with friends', 'تقضي أمسية تتحدّث فيها العربية مع أصدقائك'],
+    culture: ['poetry/index.html', 'Harbour of Poetry', 'مرفأ الشعر', 'Read the famous lines, learn their stories, and keep the ones you love.', 'اقرأ الأبيات المشهورة، وتعرّف قصصها، واحفظ ما تحب منها.', 'you can explain a famous line in your own words', 'تشرح بيتاً مشهوراً بأسلوبك']
+  };
+
+  // ---------- the questions ----------
+  var QS = [
+    { id: 'goal', q: ['What is your main goal in learning Arabic?', 'ما هدفك الأول من تعلّم العربية؟'], hint: ['Choose one.', 'اختر واحداً.'], multi: 0,
+      opts: Object.keys(GOALS).map(function(k){ return { k: k, en: GOALS[k].en, ar: GOALS[k].ar, ic: GOALS[k].ic }; }) },
+    { id: 'level', q: ['Where are you now?', 'أين أنت الآن؟'], hint: ['Choose what is closest to you.', 'اختر الأقرب إليك.'], multi: 0,
+      opts: LEVELS.map(function(l, i){ return { k: String(i), en: l.en, ar: l.ar, ic: ['anchor', 'marks', 'book', 'lamp', 'scroll'][i] }; }) },
+    { id: 'skills', q: ['Which skills do you most want to strengthen?', 'ما المهارات التي تريد تقويتها أكثر؟'], hint: ['Choose up to three.', 'اختر ثلاثاً على الأكثر.'], multi: 3,
+      opts: ORDER.map(function(k){ return { k: k, en: SK[k].en, ar: SK[k].ar, ic: SK[k].ic }; }) },
+    { id: 'time', q: ['How much time can you give to Arabic?', 'كم من الوقت تستطيع أن تمنح العربية؟'], hint: ['Be honest: a plan you can keep is better than a big one.', 'كن صادقاً؛ فالخطة التي تلتزم بها خير من الخطة الكبيرة.'], multi: 0,
+      opts: Object.keys(TIME).map(function(k){ return { k: k, en: TIME[k].en, ar: TIME[k].ar, ic: k === 'wkd' ? 'crescent' : 'lantern' }; }) }
+  ];
+
+  var A = {}, qi = 0, saved = C.load('ar-roadmap');
+
+  function draw(){
+    var q = QS[qi], cur = A[q.id];
+    $('count').innerHTML = S.bi((qi+1) + ' / ' + QS.length, ar(qi+1) + ' / ' + ar(QS.length));
+    $('fill').style.width = (qi / QS.length * 100) + '%';
+    $('qtext').innerHTML = S.bi(q.q[0], q.q[1]);
+    $('qhint').innerHTML = S.bi(q.hint[0], q.hint[1]);
+    $('opts').className = 'copts' + (q.opts.length > 5 ? ' two' : '');
+    $('opts').innerHTML = q.opts.map(function(o){
+      var on = q.multi ? (cur || []).indexOf(o.k) >= 0 : cur === o.k;
+      return '<button class="copt" type="button" data-k="' + o.k + '" aria-pressed="' + on + '">' + S.icon(o.ic) + '<span>' + S.bi(o.en, o.ar) + '</span><span class="tick" aria-hidden="true"></span></button>';
+    }).join('');
+    $('prev').disabled = qi === 0;
+    ok();
+    $('next').innerHTML = qi === QS.length - 1 ? S.bi('Draw my road map', 'ارسم خارطة طريقي') : S.bi('Next', 'التالي');
+  }
+  function ok(){ var q = QS[qi], v = A[q.id]; $('next').disabled = q.multi ? !(v && v.length) : v == null; }
+  $('opts').addEventListener('click', function(e){
+    var b = e.target.closest('.copt'); if (!b) return;
+    var q = QS[qi], k = b.dataset.k;
+    if (q.multi) {
+      var a = A[q.id] = A[q.id] || [], p = a.indexOf(k);
+      if (p >= 0) a.splice(p, 1); else { if (a.length >= q.multi) a.shift(); a.push(k); }
+      $('opts').querySelectorAll('.copt').forEach(function(x){ x.setAttribute('aria-pressed', a.indexOf(x.dataset.k) >= 0); });
+    } else {
+      A[q.id] = k;
+      $('opts').querySelectorAll('.copt').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      setTimeout(function(){ if (qi < QS.length - 1 && A[q.id] === k) { qi++; draw(); } }, 260);
+    }
+    ok();
+  });
+  $('prev').addEventListener('click', function(){ if (qi > 0) { qi--; draw(); } });
+  $('next').addEventListener('click', function(){
+    if ($('next').disabled) return;
+    if (qi < QS.length - 1) { qi++; draw(); return; }
+    var prev = C.load('ar-roadmap') || {};
+    A.done = prev.done || {};
+    C.save('ar-roadmap', A); show(A);
+  });
+
+  // ---------- build the route ----------
+  function focusSkills(p){
+    var g = GOALS[p.goal].w, mine = p.skills || [];
+    var need = ORDER.filter(function(k){ return g[k] >= 3; });
+    var all = mine.concat(need.filter(function(k){ return mine.indexOf(k) < 0; }));
+    return ORDER.filter(function(k){ return all.indexOf(k) >= 0; });   // a natural order: ear and words first, grammar last
+  }
+  function buildRoute(p){
+    var lv = LEVELS[+p.level].lv, steps = [], seen = {};
+    function add(sk, r, id){ if (seen[r[0] + r[3]]) return; seen[r[0] + r[3]] = 1; steps.push({ id: id, sk: sk, r: r }); }
+    if (+p.level === 0) { add('read', RES.read[0], 'read0'); add('pron', RES.pron[0], 'pron0'); }
+    var fs = focusSkills(p);
+    // this level for every focus skill, then the next level for the skills you chose yourself
+    fs.forEach(function(k){ add(k, RES[k][lv], k + lv); });
+    if (lv < 3) (p.skills || []).forEach(function(k){ add(k, RES[k][lv + 1], k + (lv + 1)); });
+    var f = FINAL[p.goal]; add('goal', f, 'final-' + p.goal);
+    return steps;
+  }
+  function buildWeek(p, steps){
+    var T = TIME[p.time], fs = focusSkills(p), out = [];
+    var main = steps.filter(function(s){ return s.sk !== 'goal'; });
+    for (var d = 0; d < T.days; d++) {
+      var items = [];
+      var s1 = main[d % main.length];
+      if (T.days >= 6 && d === T.days - 1) {
+        items.push(S.bi('Review the week: retake one test and reread one text', 'مراجعة الأسبوع: أعد اختباراً واحداً واقرأ نصاً مرة أخرى'));
+      } else {
+        var m1 = T.min >= 60 ? 35 : T.min >= 30 ? 20 : T.min - 5;
+        items.push(S.bi(SK[s1.sk].en + ' · ' + s1.r[1] + ' (' + m1 + ' min)', SK[s1.sk].ar + ' · ' + s1.r[2] + ' (' + ar(m1) + ' دقيقة)'));
+        if (T.min >= 60 || p.time === 'wkd') { var s2 = main[(d + 1) % main.length]; items.push(S.bi(SK[s2.sk].en + ' · ' + s2.r[1] + ' (20 min)', SK[s2.sk].ar + ' · ' + s2.r[2] + ' (٢٠ دقيقة)')); }
+        items.push(S.bi('Review your new words (5 min)', 'مراجعة كلماتك الجديدة (٥ دقائق)'));
+      }
+      out.push({ en: p.time === 'wkd' ? 'Weekend day ' + (d + 1) : 'Day ' + (d + 1), ar: p.time === 'wkd' ? (d ? 'اليوم الثاني من العطلة' : 'اليوم الأول من العطلة') : 'اليوم ' + ar(d + 1), items: items });
+    }
+    if (T.days === 6) out.push({ en: 'Day 7', ar: 'اليوم ' + ar(7), items: [S.bi('Rest, or just read something you enjoy', 'راحة، أو اقرأ ما تستمتع به فقط')] });
+    return out;
+  }
+
+  function show(p){
+    $('quiz').hidden = true; $('result').hidden = false;
+    var g = GOALS[p.goal], lv = LEVELS[+p.level].lv, T = TIME[p.time];
+    $('sum').innerHTML =
+      '<div><small>' + S.bi('Goal', 'الهدف') + '</small><b>' + S.bi(g.en, g.ar) + '</b></div>' +
+      '<div><small>' + S.bi('You start at', 'تبدأ من') + '</small><b>' + S.bi(LVN[lv][0] + ' level', 'المستوى ' + LVN[lv][1]) + '</b></div>' +
+      '<div><small>' + S.bi('You want to strengthen', 'تريد تقوية') + '</small><b>' + p.skills.map(function(k){ return S.bi(SK[k].en, SK[k].ar); }).join(S.bi(', ', '، ')) + '</b></div>' +
+      '<div><small>' + S.bi('Your time', 'وقتك') + '</small><b>' + S.bi(T.en, T.ar) + '</b></div>';
+    $('need').innerHTML = ORDER.slice().sort(function(a, b){ return g.w[b] - g.w[a]; }).map(function(k){
+      var w = g.w[k], mine = p.skills.indexOf(k) >= 0;
+      var lab = [['Helpful', 'مفيدة'], ['Useful', 'نافعة'], ['Important', 'مهمة'], ['Essential', 'أساسية']][w];
+      return '<div class="row' + (mine ? ' mine' : '') + '"><span>' + S.icon(SK[k].ic) + ' ' + S.bi(SK[k].en, SK[k].ar) + '</span><div class="bar"><i style="width:' + Math.max(8, w / 3 * 100) + '%"></i></div><em>' + (mine ? '★ ' : '') + S.bi(lab[0], lab[1]) + '</em></div>';
+    }).join('');
+    var steps = buildRoute(p);
+    $('route').innerHTML = steps.map(function(s){
+      var r = s.r, ext = /^https?:/.test(r[0]), on = !!(p.done && p.done[s.id]);
+      var tag = s.sk === 'goal' ? S.bi('Your goal harbour', 'مرفأ هدفك') : S.bi(SK[s.sk].en, SK[s.sk].ar);
+      return '<li' + (on ? ' class="done"' : '') + ' data-id="' + s.id + '"><div><span class="sk">' + tag + '</span>' +
+        '<a class="go" href="' + (ext ? r[0] : '../' + r[0]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + S.bi(r[1], r[2]) + '</a>' +
+        '<p>' + S.bi(r[3], r[4]) + '</p>' +
+        '<label><input type="checkbox"' + (on ? ' checked' : '') + '> ' + S.bi('Done when ' + r[5], 'تُنجَز حين ' + r[6]) + '</label></div></li>';
+    }).join('');
+    progress(steps.length);
+    $('week').innerHTML = buildWeek(p, steps).map(function(d){ return '<div><b>' + S.bi(d.en, d.ar) + '</b><ul>' + d.items.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; }).join('');
+    var v = C.load('ar-vark');
+    $('stylebox').innerHTML = v && v.top && v.top.length
+      ? '<h2>' + S.icon('lantern') + S.bi('Walk the route in your own style', 'اسلك الطريق بأسلوبك') + '</h2><p>' + S.bi('Your learning style: ', 'نمط تعلّمك: ') + v.top.map(C.chip).join(' ') + '</p><div class="tips">' + v.top.slice(0, 2).map(function(k){ return C.tipBox(k, 3); }).join('') + '</div><div class="btn-row"><a class="btn ghost" href="vark.html#new">' + S.bi('Retake the style test', 'أعد اختبار النمط') + '</a></div>'
+      : '<h2>' + S.icon('lantern') + S.bi('One more step: your learning style', 'خطوة أخرى: نمط تعلّمك') + '</h2><p>' + S.bi('Do you learn best by seeing, hearing, reading or doing? Take the short VARK test, and your road map will show you how to walk this route in your own style.', 'هل تتعلّم أفضل بالنظر أم بالسمع أم بالقراءة أم بالممارسة؟ أجب عن اختبار «فارك» القصير، وستُريك خارطتك كيف تسلك هذا الطريق بأسلوبك.') + '</p><div class="btn-row"><a class="btn" href="vark.html#new" style="background:var(--sand)">' + S.bi('Take the VARK test', 'ابدأ اختبار فارك') + '</a></div>';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function progress(n){
+    var d = document.querySelectorAll('#route li.done').length, p = Math.round(d / n * 100);
+    $('pfill').style.width = p + '%';
+    $('ptext').innerHTML = S.bi(d + ' of ' + n + ' steps done', 'أنجزت ' + ar(d) + ' من ' + ar(n) + ' خطوات');
+  }
+  $('route').addEventListener('change', function(e){
+    var li = e.target.closest('li'); if (!li) return;
+    var p = C.load('ar-roadmap'); p.done = p.done || {}; p.done[li.dataset.id] = e.target.checked;
+    C.save('ar-roadmap', p); li.classList.toggle('done', e.target.checked);
+    progress(document.querySelectorAll('#route li').length);
+  });
+  $('redo').addEventListener('click', function(){ A = C.load('ar-roadmap') || {}; qi = 0; $('result').hidden = true; $('quiz').hidden = false; draw(); window.scrollTo({ top: 0 }); });
+  $('print').addEventListener('click', function(){ window.print(); });
+
+  if (saved && saved.goal && saved.time) { A = saved; show(saved); } else draw();
+})();
+</script>
+</body>
+</html>
