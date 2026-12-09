@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" data-lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var l=localStorage.getItem('ar-site-lang')||'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.dir='rtl';}catch(e){}</script>
+<title>Word Map · خريطة الكلمة · مرافئ العربية</title>
+<meta name="theme-color" content="#F6EDE1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* خريطة الكلمة (9 Dec 2026): one Arabic word in the centre, its root, forms, derived words, synonyms, opposites and examples around it. */
+.mmhero{position:relative;margin:14px 0 0;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#FFFBF5 0%,#FBEFD8 100%);border:1.5px solid var(--line);padding:26px 18px 22px;text-align:center}
+.mmhero::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:var(--sadu);background-size:28px 12px}
+.mmhero .ic-svg{width:58px;height:58px;color:var(--sand);stroke-width:1.5}
+.mmhero h1{margin:6px 0 4px;font-size:clamp(2rem,6.5vw,2.7rem);line-height:1.3}
+.mmhero p{margin:0 auto;color:var(--muted);max-width:36em;font-size:1.08rem}
+.mmprog{display:inline-flex;align-items:center;gap:12px;margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-family:var(--kufi);color:var(--muted)}
+.mmprog b{color:var(--sand);font-size:1.25rem}
+.mmprog .track{width:120px;height:8px;border-radius:8px;background:var(--stone);overflow:hidden}
+.mmprog .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C2922F,#A26F1C);transition:width .6s}
+.mmfind{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.mmfind .sbox{flex:1 1 300px;margin:0;min-width:0}
+.mmfind .sbox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:54px}
+.mmfind input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font-family:var(--text-ar);font-size:1.3rem;color:var(--ink)}
+.mmfind .sbox:focus-within{border-color:var(--sand)}
+.mbtn{font-family:var(--kufi);font-weight:600;font-size:1.05rem;min-height:52px;padding:6px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,border-color .2s}
+.mbtn:hover{border-color:var(--sand)}
+.mbtn:active{transform:scale(.96)}
+.mbtn .ic-svg{width:22px;height:22px}
+.mbtn.gold{background:linear-gradient(135deg,#C2922F,#A26F1C);border-color:#8f5f15;color:#fff}
+.mbtn.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.mmsug{position:absolute;top:100%;right:12px;left:12px;margin-top:6px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(59,43,33,.12);overflow:hidden;display:none;z-index:5}
+.mmsug button{display:flex;width:100%;justify-content:space-between;gap:12px;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;color:var(--ink);font-family:var(--ui-en);font-size:1.05rem}
+.mmsug button b{font-family:var(--text-ar);font-size:1.35rem;font-weight:600}
+.mmsug button:hover,.mmsug button.act{background:var(--sand-soft)}
+.mmbank{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.mmbank h2{margin:0 4px 8px;font-size:1.2rem;font-family:var(--kufi)}
+.mmbank .words{display:flex;flex-wrap:wrap;gap:8px}
+.mmbank button{font-family:var(--text-ar);font-size:1.3rem;padding:2px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.9}
+.mmbank button.seen{background:var(--teal-soft);border-color:#b7dccf}
+.mmbank button.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+.mmtools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 10px}
+.mmcard{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px 8px 8px;overflow:hidden;
+  background-image:radial-gradient(rgba(162,111,28,.13) 1.2px,transparent 1.3px);background-size:22px 22px}
+.mmcard::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--sadu);background-size:28px 12px}
+#status{min-height:30px;text-align:center;color:var(--muted);font-family:var(--kufi);padding:2px 10px}
+#status .chipw{display:inline-block;margin:3px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-family:var(--text-ar);font-size:1.25rem}
+svg#map{display:block;width:100%;height:auto}
+.leaf,.node{cursor:pointer}
+.leaf{animation:mmpop .45s cubic-bezier(.2,1.3,.4,1) both}
+.node{animation:mmpop .4s ease-out both}
+@keyframes mmpop{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
+path.wire{stroke-dasharray:900;stroke-dashoffset:900;animation:mmdraw .9s ease-out forwards}
+@keyframes mmdraw{to{stroke-dashoffset:0}}
+.halo{animation:mmglow 3.5s ease-in-out infinite}
+@keyframes mmglow{0%,100%{opacity:.35}50%{opacity:.65}}
+.mmhint{text-align:center;color:var(--muted);font-size:1.02rem;margin:10px 0 0}
+.mmnotes{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mmnotes label{flex-basis:100%;font-family:var(--kufi);font-weight:600;font-size:1.1rem}
+.mmnotes input{flex:1 1 260px;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;font-family:var(--text-ar);font-size:1.3rem;background:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}path.wire{stroke-dashoffset:0}}
+@media print{#topbar,#sitefoot,.mmfind,.mmbank,.mmtools,.mmnotes,.mmhint,#status,.mmprog,.crumb{display:none!important}
+  .mmcard{border:none;background-image:none}.leaf,.node,path.wire{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body data-root="../">
+<header id="topbar"></header>
+<main class="wrap">
+  <section class="mmhero">
+    <i data-ic="branches"></i>
+    <h1><span class="t-en">Word Map</span><span class="t-ar">خريطة الكلمة</span></h1>
+    <p><span class="t-en">One word in the middle, its family all around: root, forms, derived words, synonyms, opposites and examples.</span><span class="t-ar">الكلمة في الوسط وأسرتها حولها: الجذر والصيغ والمشتقات والمرادفات والأضداد والأمثلة.</span></p>
+    <div class="mmprog"><span><span class="t-en">Explored</span><span class="t-ar">استكشفت</span> <b id="pSeen">0</b> / <span id="pAll">0</span></span><span class="track"><i id="pBar"></i></span></div>
+  </section>
+
+  <div class="mmfind">
+    <label class="sbox"><i data-ic="search"></i><input id="q" type="search" placeholder="اكتب كلمة أو جذراً / Arabic, English or a root" autocomplete="off" spellcheck="false"></label>
+    <button class="mbtn gold" id="go" type="button"><span class="t-en">Search</span><span class="t-ar">ابحث</span></button>
+    <button class="mbtn" id="rand" type="button"><i data-ic="shuffle"></i><span class="t-en">Surprise word</span><span class="t-ar">كلمة مفاجئة</span></button>
+    <div class="mmsug" id="sug"></div>
+  </div>
+
+  <section class="mmbank">
+    <h2><span class="t-en">Words in the map</span><span class="t-ar">كلمات الخريطة</span></h2>
+    <div class="words" id="bank"></div>
+  </section>
+
+  <div class="mmtools">
+    <button class="mbtn" id="back" type="button"><i data-ic="back"></i><span class="t-en">Previous word</span><span class="t-ar">الكلمة السابقة</span></button>
+    <button class="mbtn on" id="tash" type="button"><i data-ic="marks"></i><span class="t-en">Vowel marks: on</span><span class="t-ar">التشكيل: ظاهر</span></button>
+    <button class="mbtn" id="chal" type="button"><i data-ic="puzzle"></i><span class="t-en">Challenge mode</span><span class="t-ar">وضع التحدي</span></button>
+    <button class="mbtn" id="print" type="button"><i data-ic="scroll"></i><span class="t-en">Print the map</span><span class="t-ar">اطبع الخريطة</span></button>
+  </div>
+
+  <div class="mmcard">
+    <div id="status" aria-live="polite"></div>
+    <svg id="map" role="img" aria-label="Arabic word map"></svg>
+  </div>
+  <p class="mmhint"><span class="t-en">Tap any word to put it in the middle. Tap a branch title to fold it. In challenge mode, think first, then tap a card to reveal it.</span><span class="t-ar">اضغط أي كلمة لتصبح في الوسط، واضغط اسم الفرع لطيّه. في وضع التحدي فكّر أولاً ثم اضغط البطاقة لتكشفها.</span></p>
+
+  <div class="mmnotes">
+    <label for="note"><span class="t-en">My notes on this word</span><span class="t-ar">ملاحظاتي على هذه الكلمة</span></label>
+    <input id="note" dir="auto" placeholder="اكتب جملتك / Write your own sentence">
+    <button class="mbtn gold" id="addnote" type="button"><span class="t-en">Add</span><span class="t-ar">أضف</span></button>
+    <button class="mbtn" id="clrnote" type="button"><span class="t-en">Clear notes</span><span class="t-ar">امسح الملاحظات</span></button>
+  </div>
+  <div style="text-align:center"><a class="crumb" href="index.html"><span class="t-en">Harbour of Words</span><span class="t-ar">مرفأ المفردات</span></a></div>
+  <footer id="sitefoot"></footer>
+</main>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+/* Each row: vocalised word | type | English | root | forms (ar~en, comma) | derived | synonyms | opposites | examples (ar~en, |) | related.
+   To add a word, add a row in the same order. */
+const RAW = [
+["كِتَاب","اسم · noun","book","ك ت ب","كُتُب~plural","كَتَبَ،كَاتِب،مَكْتُوب،مَكْتَبَة،مَكْتَب","مُؤَلَّف","","قَرَأْتُ كِتَاباً جَمِيلاً.~I read a beautiful book.|الكِتَابُ عَلَى الطَّاوِلَةِ.~The book is on the table.","قَلَم،دَفْتَر،صَفْحَة،قَرَأَ"],
+["كَتَبَ","فعل · verb","he wrote","ك ت ب","يَكْتُبُ~present,اُكْتُبْ~imperative,كِتَابَة~verbal noun","كَاتِب،مَكْتُوب،كِتَاب،مَكْتَب،مَكْتَبَة","دَوَّنَ،سَجَّلَ","مَحَا","كَتَبَ الطَّالِبُ الدَّرْسَ.~The student wrote the lesson.|أَكْتُبُ رِسَالَةً إِلَى صَدِيقِي.~I am writing a letter to my friend.","قَلَم،وَرَقَة،رِسَالَة،خَطّ"],
+["قَرَأَ","فعل · verb","he read","ق ر أ","يَقْرَأُ~present,اِقْرَأْ~imperative,قِرَاءَة~verbal noun","قَارِئ،مَقْرُوء،قِرَاءَة","طَالَعَ","","قَرَأَتْ سَارَةُ القِصَّةَ.~Sara read the story.|أَقْرَأُ كُلَّ يَوْمٍ.~I read every day.","كِتَاب،مَكْتَبَة،قِصَّة،صَفْحَة"],
+["عِلْم","اسم · noun","knowledge; science","ع ل م","عُلُوم~plural","عَلِمَ،عَالِم،مُعَلِّم،تَعْلِيم،مَعْلُومَة","مَعْرِفَة","جَهْل","العِلْمُ نُورٌ.~Knowledge is light.|يُحِبُّ أَخِي عِلْمَ الفَلَكِ.~My brother loves astronomy.","مَدْرَسَة،كِتَاب،مُعَلِّم،بَحْث"],
+["مُعَلِّم","اسم · noun","teacher","ع ل م","مُعَلِّمُونَ~plural,مُعَلِّمَة~feminine","عَلَّمَ،تَعْلِيم،عِلْم،تَعَلَّمَ","مُدَرِّس،أُسْتَاذ","","المُعَلِّمُ يَشْرَحُ الدَّرْسَ.~The teacher explains the lesson.|شَكَرْنَا المُعَلِّمَ.~We thanked the teacher.","مَدْرَسَة،طَالِب،دَرْس،فَصْل"],
+["مَدْرَسَة","اسم · noun","school","د ر س","مَدَارِس~plural","دَرَسَ،دَرْس،مُدَرِّس،دِرَاسَة","","","أَذْهَبُ إِلَى المَدْرَسَةِ بِالحَافِلَةِ.~I go to school by bus.|مَدْرَسَتِي قَرِيبَةٌ.~My school is near.","مُعَلِّم،طَالِب،كِتَاب،فَصْل"],
+["كَبِير","صفة · adjective","big; old (in age)","ك ب ر","كِبَار~plural,كَبِيرَة~feminine,أَكْبَر~bigger","كَبُرَ،كِبَر،تَكْبِير","عَظِيم،ضَخْم","صَغِير","هٰذَا بَيْتٌ كَبِيرٌ.~This is a big house.|جَدِّي كَبِيرٌ فِي السِّنِّ.~My grandfather is old.","حَجْم،طَوِيل،وَاسِع"],
+["صَغِير","صفة · adjective","small; young","ص غ ر","صِغَار~plural,صَغِيرَة~feminine,أَصْغَر~smaller","صَغُرَ،صِغَر،تَصْغِير","ضَئِيل","كَبِير","عِنْدِي قِطَّةٌ صَغِيرَةٌ.~I have a small cat.|الطِّفْلُ الصَّغِيرُ نَائِمٌ.~The little child is asleep.","طِفْل،قَصِير،قَلِيل"],
+["جَمِيل","صفة · adjective","beautiful","ج م ل","جَمِيلَة~feminine,أَجْمَل~more beautiful","جَمَال،جَمَّلَ،تَجْمِيل","حَسَن،بَدِيع","قَبِيح","الحَدِيقَةُ جَمِيلَةٌ فِي الرَّبِيعِ.~The garden is beautiful in spring.|مَا أَجْمَلَ السَّمَاءَ!~How beautiful the sky is!","زَهْرَة،طَبِيعَة،فَنّ"],
+["سَعِيد","صفة · adjective","happy","س ع د","سُعَدَاء~plural,سَعِيدَة~feminine,أَسْعَد~happier","سَعَادَة،سَعِدَ،أَسْعَدَ","فَرِح،مَسْرُور","حَزِين،تَعِيس","أَنَا سَعِيدٌ بِلِقَائِكَ.~I am happy to meet you.|عِيدٌ سَعِيدٌ!~Happy Eid!","فَرَح،اِبْتِسَامَة،عِيد"],
+["حَزِين","صفة · adjective","sad","ح ز ن","حَزِينَة~feminine,أَحْزَن~sadder","حُزْن،حَزِنَ،أَحْزَنَ،مَحْزُون","كَئِيب،مَهْمُوم","سَعِيد،فَرِح","كَانَ الوَلَدُ حَزِيناً.~The boy was sad.|لَا تَكُنْ حَزِيناً.~Don't be sad.","بُكَاء،دُمُوع،وَحْدَة"],
+["ذَهَبَ","فعل · verb","he went","ذ ه ب","يَذْهَبُ~present,اِذْهَبْ~imperative,ذَهَاب~verbal noun","ذَاهِب،ذَهَاب","مَضَى،رَاحَ","رَجَعَ،جَاءَ","ذَهَبْتُ إِلَى السُّوقِ.~I went to the market.|يَذْهَبُ أَبِي إِلَى العَمَلِ صَبَاحاً.~My father goes to work in the morning.","طَرِيق،سَافَرَ،مَدْرَسَة"],
+["رَجَعَ","فعل · verb","he returned","ر ج ع","يَرْجِعُ~present,اِرْجِعْ~imperative,رُجُوع~verbal noun","رَاجِع،مَرْجِع،مُرَاجَعَة،تَرَاجَعَ","عَادَ","ذَهَبَ","رَجَعَ أَخِي مِنَ السَّفَرِ.~My brother came back from his trip.|سَأَرْجِعُ بَعْدَ سَاعَةٍ.~I will come back in an hour.","بَيْت،طَرِيق،سَافَرَ"],
+["فَتَحَ","فعل · verb","he opened","ف ت ح","يَفْتَحُ~present,اِفْتَحْ~imperative,فَتْح~verbal noun","مِفْتَاح،مَفْتُوح،اِفْتِتَاح","","أَغْلَقَ","فَتَحَ المُعَلِّمُ النَّافِذَةَ.~The teacher opened the window.|اِفْتَحْ كِتَابَكَ مِنْ فَضْلِكَ.~Open your book, please.","بَاب،نَافِذَة،مِفْتَاح"],
+["سَافَرَ","فعل · verb","he travelled","س ف ر","يُسَافِرُ~present,سَافِرْ~imperative,سَفَر~verbal noun","مُسَافِر،سَفَر،سَفِير،سَفَارَة","رَحَلَ","أَقَامَ","سَافَرْنَا إِلَى البَاحَةِ فِي الصَّيْفِ.~We travelled to Al-Baha in summer.|يُحِبُّ أَحْمَدُ السَّفَرَ.~Ahmed loves travelling.","طَائِرَة،فُنْدُق،رِحْلَة،سَفِينَة"],
+["أَكَلَ","فعل · verb","he ate","أ ك ل","يَأْكُلُ~present,كُلْ~imperative,أَكْل~verbal noun","آكِل،مَأْكُول،مَأْكُولَات","تَنَاوَلَ","","أَكَلْنَا التَّمْرَ.~We ate dates.|مَاذَا تَأْكُلُ فِي الفُطُورِ؟~What do you eat for breakfast?","طَعَام،خُبْز،جُوع،شَرِبَ"],
+["شَرِبَ","فعل · verb","he drank","ش ر ب","يَشْرَبُ~present,اِشْرَبْ~imperative,شُرْب~verbal noun","شَرَاب،مَشْرُوب،مَشْرُوبَات","","","شَرِبْتُ القَهْوَةَ العَرَبِيَّةَ.~I drank Arabic coffee.|اِشْرَبِ المَاءَ.~Drink the water.","مَاء،عَطَش،قَهْوَة،أَكَلَ"],
+["اِشْتَرَى","فعل · verb","he bought","ش ر ي","يَشْتَرِي~present,اِشْتَرِ~imperative,شِرَاء~verbal noun","مُشْتَرٍ،شِرَاء","","بَاعَ","اِشْتَرَيْتُ قَمِيصاً جَدِيداً.~I bought a new shirt.|أُرِيدُ أَنْ أَشْتَرِيَ كِتَاباً.~I want to buy a book.","سُوق،ثَمَن،تَاجِر"],
+["بَاعَ","فعل · verb","he sold","ب ي ع","يَبِيعُ~present,بِعْ~imperative,بَيْع~verbal noun","بَائِع،مَبِيع،مَبِيعَات","","اِشْتَرَى","بَاعَ الرَّجُلُ سَيَّارَتَهُ.~The man sold his car.|يَبِيعُ التَّاجِرُ الحَرِيرَ.~The merchant sells silk.","سُوق،تَاجِر،ثَمَن"],
+["سُوق","اسم · noun","market","س و ق","أَسْوَاق~plural","تَسَوَّقَ،تَسَوُّق","","","فِي السُّوقِ حَرِيرٌ وَبَخُورٌ.~In the market there is silk and incense.|ذَهَبَتْ أُمِّي إِلَى السُّوقِ.~My mother went to the market.","تَاجِر،اِشْتَرَى،بَاعَ،ثَمَن"],
+["تَاجِر","اسم · noun","merchant; trader","ت ج ر","تُجَّار~plural","تِجَارَة،تَاجَرَ،مَتْجَر،تِجَارِيّ","","","سَافَرَ التَّاجِرُ بِالحَرِيرِ.~The merchant travelled with silk.|كَانَ التُّجَّارُ يَرْكَبُونَ البَحْرَ.~The merchants used to sail the sea.","سُوق،سَفِينَة،مَرْفَأ"],
+["بَحْر","اسم · noun","sea","ب ح ر","بِحَار~plural","بَحَّار،بَحْرِيّ،أَبْحَرَ،بُحَيْرَة","يَمّ","بَرّ","رَكِبَ التُّجَّارُ البَحْرَ.~The merchants sailed the sea.|مَاءُ البَحْرِ مَالِحٌ.~Sea water is salty.","سَفِينَة،مَرْفَأ،مَوْج،شَاطِئ"],
+["سَفِينَة","اسم · noun","ship","س ف ن","سُفُن~plural","","مَرْكَب،فُلْك","","السَّفِينَةُ فِي المَرْفَأِ.~The ship is in the harbour.|صَعِدْنَا إِلَى السَّفِينَةِ.~We got on the ship.","بَحْر،بَحَّار،مَرْفَأ"],
+["مَرْفَأ","اسم · noun","harbour; port","ر ف أ","مَرَافِئ~plural","","مِينَاء","","وَصَلَتِ السَّفِينَةُ إِلَى المَرْفَأِ.~The ship reached the harbour.|عَدَنُ مَرْفَأٌ قَدِيمٌ.~Aden is an old port.","سَفِينَة،بَحْر،تَاجِر"],
+["بَيْت","اسم · noun","house; home","ب ي ت","بُيُوت~plural","بَاتَ،مَبِيت","مَنْزِل،دَار","","بَيْتُنَا قَرِيبٌ مِنَ المَدْرَسَةِ.~Our house is near the school.|رَجَعْتُ إِلَى البَيْتِ.~I went back home.","غُرْفَة،بَاب،أُسْرَة"],
+["صَدِيق","اسم · noun","friend","ص د ق","أَصْدِقَاء~plural,صَدِيقَة~feminine","صَدَاقَة،صِدْق،صَادِق،صَدَّقَ","رَفِيق،صَاحِب","عَدُوّ","صَدِيقِي يَسْكُنُ بِجِوَارِي.~My friend lives next to me.|الصَّدِيقُ وَقْتَ الضِّيقِ.~A friend in need is a friend indeed.","ثِقَة،مُسَاعَدَة،أُخُوَّة"],
+["طَعَام","اسم · noun","food","ط ع م","أَطْعِمَة~plural","أَطْعَمَ،مَطْعَم،إِطْعَام","أَكْل،غِذَاء","","الطَّعَامُ لَذِيذٌ.~The food is delicious.|نَأْكُلُ فِي المَطْعَمِ.~We eat at the restaurant.","خُبْز،مَاء،جُوع،أَكَلَ"],
+["مَاء","اسم · noun","water","م و ه","مِيَاه~plural","مَائِيّ","","","أَشْرَبُ المَاءَ كَثِيراً.~I drink a lot of water.|المَاءُ بَارِدٌ.~The water is cold.","بَحْر،مَطَر،نَهْر،شَرِبَ"],
+["شَمْس","اسم · noun","sun","ش م س","شُمُوس~plural","شَمْسِيّ،مُشْمِس،شَمْسِيَّة","","","تَطْلُعُ الشَّمْسُ مِنَ الشَّرْقِ.~The sun rises in the east.|اليَوْمُ مُشْمِسٌ.~Today is sunny.","قَمَر،نَجْم،نَهَار،حَارّ"],
+["قَمَر","اسم · noun","moon","ق م ر","أَقْمَار~plural","قَمَرِيّ،مُقْمِر","","","القَمَرُ جَمِيلٌ اللَّيْلَةَ.~The moon is beautiful tonight.|اللَّيْلَةُ مُقْمِرَةٌ.~It is a moonlit night.","لَيْل،نَجْم،هِلَال،شَمْس"],
+["نَجْم","اسم · noun","star","ن ج م","نُجُوم~plural","نَجْمَة","كَوْكَب","","نَرَى النُّجُومَ لَيْلاً.~We see the stars at night.|السَّمَاءُ مَلِيئَةٌ بِالنُّجُومِ.~The sky is full of stars.","سَمَاء،قَمَر،لَيْل،فَلَك"],
+["لَيْل","اسم · noun","night","ل ي ل","لَيَالٍ~plural,لَيْلَة~one night","لَيْلِيّ،لَيْلاً","","نَهَار","أَنَامُ مُبَكِّراً فِي اللَّيْلِ.~I sleep early at night.|كَانَ اللَّيْلُ هَادِئاً.~The night was quiet.","قَمَر،نَجْم،نَوْم"],
+["نَهَار","اسم · noun","daytime","ن ه ر","","نَهَارِيّ،نَهَاراً","","لَيْل","النَّهَارُ طَوِيلٌ فِي الصَّيْفِ.~The day is long in summer.|نَعْمَلُ فِي النَّهَارِ.~We work in the daytime.","شَمْس،صَبَاح،عَمَل"],
+["جَبَل","اسم · noun","mountain","ج ب ل","جِبَال~plural","جَبَلِيّ","","سَهْل","جِبَالُ السَّرَوَاتِ خَضْرَاءُ.~The Sarawat mountains are green.|صَعِدْنَا الجَبَلَ.~We climbed the mountain.","وَادٍ،قِمَّة،صَخْر"],
+["حَارّ","صفة · adjective","hot","ح ر ر","حَارَّة~feminine,أَحَرّ~hotter","حَرَارَة،حَرّ","سَاخِن","بَارِد","الجَوُّ حَارٌّ فِي الصَّيْفِ.~The weather is hot in summer.|الشَّايُ حَارٌّ.~The tea is hot.","شَمْس،صَيْف،صَحْرَاء"],
+["بَارِد","صفة · adjective","cold","ب ر د","بَارِدَة~feminine,أَبْرَد~colder","بَرْد،بُرُودَة،بَرَّاد","","حَارّ،سَاخِن","أُرِيدُ مَاءً بَارِداً.~I want cold water.|الشِّتَاءُ بَارِدٌ فِي الجِبَالِ.~Winter is cold in the mountains.","شِتَاء،ثَلْج،مَاء"],
+["سَهْل","صفة · adjective","easy (also: a plain)","س ه ل","سَهْلَة~feminine,أَسْهَل~easier","سُهُولَة،سَهَّلَ،تَسْهِيل","يَسِير،هَيِّن","صَعْب","الدَّرْسُ سَهْلٌ.~The lesson is easy.|هٰذَا سُؤَالٌ سَهْلٌ.~This is an easy question.","دَرْس،سُؤَال،جَبَل"],
+["صَعْب","صفة · adjective","difficult","ص ع ب","صَعْبَة~feminine,أَصْعَب~more difficult","صُعُوبَة،صَعَّبَ،صِعَاب","عَسِير،شَاقّ","سَهْل","كَانَ الاِخْتِبَارُ صَعْباً.~The test was difficult.|لَا شَيْءَ صَعْبٌ مَعَ التَّدْرِيبِ.~Nothing is hard with practice.","تَحَدٍّ،سُؤَال،اِخْتِبَار"],
+["سَرِيع","صفة · adjective","fast","س ر ع","سَرِيعَة~feminine,أَسْرَع~faster","سُرْعَة،أَسْرَعَ،مُسْرِع","عَاجِل","بَطِيء","القِطَارُ سَرِيعٌ.~The train is fast.|مَشَى بِخُطًى سَرِيعَةٍ.~He walked with quick steps.","سَيَّارَة،قِطَار،سِبَاق"],
+["بَطِيء","صفة · adjective","slow","ب ط أ","بَطِيئَة~feminine,أَبْطَأ~slower","بُطْء،أَبْطَأَ،تَبَاطَأَ","","سَرِيع","السُّلَحْفَاةُ بَطِيئَةٌ.~The turtle is slow.|المُرُورُ بَطِيءٌ اليَوْمَ.~Traffic is slow today.","سُلَحْفَاة،اِنْتِظَار،طَرِيق"],
+["كَرِيم","صفة · adjective","generous","ك ر م","كِرَام~plural,كَرِيمَة~feminine,أَكْرَم~more generous","كَرَم،أَكْرَمَ،إِكْرَام،كَرَامَة","جَوَاد،سَخِيّ","بَخِيل","العَرَبُ مَشْهُورُونَ بِالكَرَمِ.~Arabs are famous for generosity.|كَانَ حَاتِمٌ الطَّائِيُّ كَرِيماً.~Hatim Al-Tai was generous.","ضَيْف،قَهْوَة،ضِيَافَة"],
+["شُجَاع","صفة · adjective","brave","ش ج ع","شُجْعَان~plural,شُجَاعَة~feminine,أَشْجَع~braver","شَجَاعَة،شَجَّعَ،تَشْجِيع","جَرِيء،بَاسِل","جَبَان","الفَارِسُ شُجَاعٌ.~The knight is brave.|كُنْ شُجَاعاً.~Be brave.","فَارِس،خَوْف،بَطَل"]
+];
+
+const HARAKAT = /[ً-ْٰـ]/g;
+const strip = s => String(s).replace(HARAKAT,'');
+const norm = s => strip(s).replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase();
+const rootKey = s => norm(s).replace(/[\s،,.-]/g,'');
+const L = s => s ? s.split(/[،,]/).map(x=>x.trim()).filter(Boolean) : [];
+const DICT = {}, BY_ROOT = {}, ORDER = [];
+RAW.forEach(r => {
+  const e = {w:r[0], pos:r[1], en:r[2], root:r[3],
+    forms:L(r[4]).map(x=>{ const [a,b]=x.split('~'); return {t:a, sub:b}; }),
+    der:L(r[5]), syn:L(r[6]), ant:L(r[7]),
+    ex: r[8] ? r[8].split('|').map(x=>{ const [a,b]=x.split('~'); return {t:a, sub:b}; }) : [],
+    rel:L(r[9])};
+  const k = norm(e.w); DICT[k] = e; ORDER.push(k);
+  (BY_ROOT[rootKey(e.root)] = BY_ROOT[rootKey(e.root)] || []).push(e);
+});
+
+const $ = id => document.getElementById(id);
+function st(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+const seen = st('ar-mm-seen') || {}, notes = st('ar-mm-notes') || {};
+let cur = null, hist = [], folded = new Set(), shown = new Set(), challenge = false, showTash = true;
+const show = s => showTash ? s : strip(s);
+const isEn = () => document.documentElement.getAttribute('data-lang') === 'en';
+
+const BR = [
+  {id:'meaning', ar:'المعنى',        en:'Meaning',      c:'#A26F1C', t:'#FBEFD8', icon:'book'},
+  {id:'root',    ar:'الجذر',         en:'Root',         c:'#A23E2E', t:'#F8E5DD', icon:'root'},
+  {id:'forms',   ar:'الصيغ',         en:'Forms',        c:'#34578A', t:'#E6ECF6', icon:'grid'},
+  {id:'der',     ar:'المشتقات',      en:'Derived words',c:'#2C7A6E', t:'#E2F0EB', icon:'tree'},
+  {id:'syn',     ar:'المرادفات',     en:'Synonyms',     c:'#3B7A39', t:'#E7F3E3', icon:'eq'},
+  {id:'ant',     ar:'الأضداد',       en:'Opposites',    c:'#B03A2B', t:'#FBE7E2', icon:'swap'},
+  {id:'ex',      ar:'أمثلة',         en:'Examples',     c:'#2D6F92', t:'#E1EFF5', icon:'quote'},
+  {id:'rel',     ar:'كلمات مرتبطة',  en:'Related',      c:'#8A6A3A', t:'#F3EADC', icon:'link'},
+  {id:'notes',   ar:'ملاحظاتي',      en:'My notes',     c:'#6F5B4B', t:'#EFE6DA', icon:'pen'}
+];
+const ICON = {
+  book:'M4 5.5C6.5 4 9.5 4 12 5.5v13C9.5 17 6.5 17 4 18.5zM20 5.5C17.5 4 14.5 4 12 5.5v13c2.5-1.5 5.5-1.5 8 0z',
+  root:'M12 3v9M12 12c-3 0-5 2-6 6M12 12c3 0 5 2 6 6M12 12v8',
+  grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  tree:'M12 4v6M6 14v-2h12v2M12 10v4M4 14h4v5H4zM10 14h4v5h-4zM16 14h4v5h-4z',
+  eq:'M5 9h14M5 15h14',
+  swap:'M7 7h12l-3-3M17 17H5l3 3',
+  quote:'M9 7c-2.5 1-4 3-4 6v4h5v-5H7c0-2 1-3 2.5-3.5zM18 7c-2.5 1-4 3-4 6v4h5v-5h-3c0-2 1-3 2.5-3.5z',
+  link:'M10 14a4 4 0 005.6 0l3-3a4 4 0 00-5.6-5.6l-1 1M14 10a4 4 0 00-5.6 0l-3 3a4 4 0 005.6 5.6l1-1',
+  pen:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3'
+};
+const HIDE = new Set(['meaning','forms','der','syn','ant','rel']);
+
+function leavesFor(e){
+  const none = [{t:'—', en:true, quiet:true}];
+  const nav = a => a.length ? a.map(t=>({t, nav:true})) : none;
+  const sameRoot = (BY_ROOT[rootKey(e.root)]||[]).map(x=>x.w).filter(w=>w!==e.w);
+  return {
+    meaning:[{t:e.en, en:true, big:true}, {t:e.pos}],
+    root:[{t:e.root, big:true, root:true}],
+    forms: e.forms.length ? e.forms.map(f=>({t:f.t, sub:f.sub})) : none,
+    der: nav([...new Set([...e.der, ...sameRoot])]),
+    syn: nav(e.syn), ant: nav(e.ant),
+    ex: e.ex.map(x=>({t:x.t, sub:x.sub, ex:true})),
+    rel: nav(e.rel),
+    notes: (notes[e.w]||[]).length ? notes[e.w].map(t=>({t})) : [{t:'اكتب في الأسفل', sub:'Write below', quiet:true}]
+  };
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+function el(n, a, p, txt){ const e = document.createElementNS(NS, n); for(const k in a) e.setAttribute(k, a[k]); if(txt !== undefined) e.textContent = txt; if(p) p.appendChild(e); return e; }
+const AR = '"Noto Naskh Arabic","Segoe UI",serif', ARS = '"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif', EN = '"Alegreya Sans","Segoe UI",sans-serif';
+const meas = (()=>{ const c = document.createElement('canvas').getContext('2d'); return (t, fs, wt, f) => { c.font = (wt||400)+' '+fs+'px '+f; return c.measureText(t).width; }; })();
+function wrap(t, maxW, fs, wt, f){ const out = []; let l = '';
+  for(const w of String(t).split(' ')){ const tl = l ? l+' '+w : w; if(l && meas(tl, fs, wt, f) > maxW){ out.push(l); l = w; } else l = tl; }
+  if(l) out.push(l); return out; }
+function curve(g, x1, y1, x2, y2, c, w, v){
+  const d = v ? `M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}` : `M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+  el('path', {d, fill:'none', stroke:c, 'stroke-width':w, 'stroke-linecap':'round', class:'wire', opacity:.8}, g);
+}
+
+function render(){
+  const svg = $('map'); svg.innerHTML = ''; if(!cur) return;
+  const narrow = svg.parentNode.clientWidth < 860;
+  const data = leavesFor(cur);
+  const defs = el('defs', {}, svg);
+  const gr = el('radialGradient', {id:'gC', cx:'40%', cy:'30%', r:'85%'}, defs);
+  el('stop', {offset:'0', 'stop-color':'#FFF6E8'}, gr); el('stop', {offset:'.6', 'stop-color':'#F6DDB0'}, gr); el('stop', {offset:'1', 'stop-color':'#E9C27D'}, gr);
+  const sh = el('filter', {id:'sh', x:'-20%', y:'-30%', width:'140%', height:'170%'}, defs);
+  el('feDropShadow', {dx:0, dy:4, stdDeviation:5, 'flood-color':'#3B2B21', 'flood-opacity':.12}, sh);
+  const MAXW = narrow ? 262 : 280, GAP = 12, NH = 68, NW = narrow ? 172 : 192;
+  let delay = 0;
+  const prep = b => (folded.has(b.id) ? [] : data[b.id]).map((lf, i) => {
+    const key = cur.w+'|'+b.id+'|'+i;
+    const hidden = challenge && HIDE.has(b.id) && !shown.has(key) && !lf.quiet;
+    const f = lf.en ? EN : AR;
+    const fs = lf.big ? (lf.root ? 36 : 26) : (lf.en ? 20 : 24), wt = lf.big ? 700 : (lf.nav ? 600 : 500);
+    const main = hidden ? ['؟'] : wrap(lf.en ? lf.t : show(lf.t), MAXW-40, fs, wt, f);
+    const sub = (!hidden && lf.sub) ? wrap(lf.sub, MAXW-40, 16, 400, EN) : [];
+    const lh = Math.round(fs*(lf.en ? 1.4 : 1.7));
+    const w = Math.min(MAXW, Math.max(80, Math.max(...main.map(s=>meas(s, fs, wt, f)), ...sub.map(s=>meas(s, 16, 400, EN))) + 40));
+    return {lf, key, hidden, main, sub, fs, wt, f, lh, w, h: main.length*lh + sub.length*22 + 14};
+  });
+  const G = BR.map(b => ({b, ls: prep(b)}));
+  const hgt = g => { const t = g.ls.reduce((a,l)=>a+l.h, 0) + Math.max(0, g.ls.length-1)*GAP; return {t, h: Math.max(NH, t)}; };
+  const wires = el('g', {}, svg), nodes = el('g', {}, svg);
+
+  function leaf(l, x, y, b){
+    const g = el('g', {class:'leaf', style:`animation-delay:${(delay += 25)}ms`}, nodes);
+    el('rect', {x, y, width:l.w, height:l.h, rx:Math.min(18, l.h/2), fill: l.hidden || l.lf.root ? b.t : '#FFFDF8', stroke: l.lf.quiet ? '#E5D2BB' : b.c, 'stroke-width': l.lf.nav ? 2.4 : 1.8, filter:'url(#sh)'}, g);
+    const cx = x + l.w/2; let ty = y + 7 + l.lh*0.7;
+    l.main.forEach(s => { el('text', {x:cx, y:ty, 'text-anchor':'middle', 'font-size':l.fs, 'font-weight':l.wt, 'font-family':l.f,
+      direction: l.lf.en ? 'ltr' : 'rtl', fill: l.lf.quiet ? '#A08B78' : (l.hidden || l.lf.root ? b.c : '#3B2B21')}, g, s); ty += l.lh; });
+    ty += 22*0.75 - l.lh*0.7 + 4;
+    l.sub.forEach(s => { el('text', {x:cx, y:ty, 'text-anchor':'middle', 'font-size':16, 'font-family':EN, 'font-style': l.lf.ex ? 'italic' : 'normal', direction:'ltr', fill:'#6F5B4B'}, g, s); ty += 22; });
+    g.addEventListener('click', () => {
+      if(l.hidden){ shown.add(l.key); render(); return; }
+      if(l.lf.root){ showRoot(cur.root); return; }
+      if(l.lf.nav && !l.lf.quiet) go(l.lf.t, true);
+    });
+  }
+  function node(b, cx, cy){
+    const g = el('g', {class:'node'}, nodes);
+    el('rect', {x:cx-NW/2, y:cy-NH/2, width:NW, height:NH, rx:16, fill:b.t, stroke:b.c, 'stroke-width':2.4, filter:'url(#sh)'}, g);
+    const ix = cx + NW/2 - 32;
+    el('circle', {cx:ix, cy, r:19, fill:b.c}, g);
+    const ig = el('g', {transform:`translate(${ix-12},${cy-12})`}, g);
+    el('path', {d:ICON[b.icon], fill:'none', stroke:'#fff', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, ig);
+    const tx = cx + NW/2 - 60;
+    el('text', {x:tx, y:cy-3, 'text-anchor':'start', direction:'rtl', 'font-size':21, 'font-weight':700, 'font-family':ARS, fill:'#3B2B21'}, g, b.ar + (folded.has(b.id) ? ' ＋' : ''));
+    el('text', {x:tx, y:cy+21, 'text-anchor':'end', direction:'ltr', 'font-size':15, 'font-family':EN, fill:'#6F5B4B'}, g, b.en);
+    g.addEventListener('click', () => { folded.has(b.id) ? folded.delete(b.id) : folded.add(b.id); render(); });
+  }
+  function center(cx, cy, rx, ry){
+    const g = el('g', {}, nodes);
+    el('ellipse', {cx, cy, rx:rx+15, ry:ry+15, fill:'#E9C27D', class:'halo'}, g);
+    el('ellipse', {cx, cy, rx, ry, fill:'url(#gC)', stroke:'#A26F1C', 'stroke-width':3, filter:'url(#sh)'}, g);
+    el('ellipse', {cx, cy, rx:rx-9, ry:ry-9, fill:'none', stroke:'#A26F1C', 'stroke-width':1, 'stroke-dasharray':'2 5', opacity:.6}, g);
+    const word = show(cur.w), fs = strip(word).length > 6 ? 40 : 48;
+    el('text', {x:cx, y:cy+fs*0.28, 'text-anchor':'middle', direction:'rtl', 'font-size':fs, 'font-weight':700, 'font-family':AR, fill:'#3B2B21'}, g, word);
+    el('text', {x:cx, y:cy+ry-12, 'text-anchor':'middle', 'font-size':15, 'font-style':'italic', 'font-family':EN, fill:'#8a6a3a'}, g, cur.en.split(';')[0]);
+  }
+
+  if(!narrow){
+    const Wd = 1300, cx = Wd/2, RX = 132, RY = 72, OFF = 232, GG = 24;
+    const S = {R:['meaning','root','forms','der','syn'], L:['ant','ex','rel','notes']};
+    const side = ids => ids.map(id => G.find(g=>g.b.id===id));
+    const tot = s => s.reduce((a,g)=>a+hgt(g).h, 0) + (s.length-1)*GG;
+    const SR = side(S.R), SL = side(S.L);
+    const H = Math.max(560, Math.max(tot(SR), tot(SL)) + 50), cy = H/2;
+    svg.setAttribute('viewBox', `0 0 ${Wd} ${H}`);
+    [[SR, 1], [SL, -1]].forEach(([s, d]) => {
+      let y = (H - tot(s))/2;
+      s.forEach(g => {
+        const {t, h} = hgt(g), by = y + h/2, ncx = cx + d*OFF, outer = ncx + d*NW/2;
+        curve(wires, cx + d*(RX-6), cy, ncx - d*NW/2, by, g.b.c, 5);
+        let ly = y + (h - t)/2;
+        g.ls.forEach(l => { const lx = d > 0 ? outer + 34 : outer - 34 - l.w;
+          curve(wires, outer, by, d > 0 ? lx : lx + l.w, ly + l.h/2, g.b.c, 3); leaf(l, lx, ly, g.b); ly += l.h + GAP; });
+        node(g.b, ncx, by); y += h + GG;
+      });
+    });
+    center(cx, cy, RX, RY);
+  } else {
+    const Wd = 480, cx = Wd/2, RX = 120, RY = 62, NCX = Wd - 98, GG = 22, RE = Wd - 200;
+    const cy = 14 + RY + 14; let y = cy + RY + 52, prev = null;
+    G.forEach((g, i) => {
+      const {t, h} = hgt(g), by = y + h/2;
+      curve(wires, i ? NCX : cx, i ? prev : cy + RY, NCX, by - NH/2, g.b.c, 5, true);
+      let ly = y + (h - t)/2;
+      g.ls.forEach(l => { l.w = Math.min(l.w, RE - 6); const lx = RE - l.w;
+        curve(wires, NCX - NW/2, by, RE, ly + l.h/2, g.b.c, 3); leaf(l, lx, ly, g.b); ly += l.h + GAP; });
+      node(g.b, NCX, by); prev = by + NH/2; y += h + GG;
+    });
+    svg.setAttribute('viewBox', `0 0 ${Wd} ${y + 6}`);
+    center(cx, cy, RX, RY);
+  }
+}
+
+/* search */
+let stT;
+function status(html){ $('status').innerHTML = html || ''; clearTimeout(stT); if(html) stT = setTimeout(()=>status(''), 9000); }
+const chips = list => list.map(e => '<span class="chipw" data-w="'+e.w+'">'+show(e.w)+'</span>').join('');
+$('status').addEventListener('click', ev => { const w = ev.target.dataset && ev.target.dataset.w; if(w) go(w, true); });
+function showRoot(root){ status('الجذر «'+root+'» · <span lang="en">same root:</span> '+chips(BY_ROOT[rootKey(root)]||[])); }
+function find(q){
+  const n = norm(q); if(!n) return [];
+  if(DICT[n]) return [DICT[n]];
+  const rk = n.replace(/[\s،,.-]/g,''); if(rk.length <= 4 && BY_ROOT[rk]) return BY_ROOT[rk];
+  return ORDER.map(k=>DICT[k]).filter(e => norm(e.w).includes(n) || e.en.toLowerCase().includes(n)).slice(0, 8);
+}
+function go(q, push){
+  const r = find(q);
+  if(!r.length){ status('<span class="t-en">Not in the map yet.</span><span class="t-ar">هذه الكلمة ليست في الخريطة بعد.</span>'); return; }
+  const e = r[0], k = norm(e.w);
+  if(push && cur && cur !== e) hist.push(cur.w);
+  cur = e; folded = new Set(); status('');
+  if(r.length > 1 && rootKey(q) === rootKey(e.root)) showRoot(e.root);
+  seen[k] = 1; st('ar-mm-seen', seen); st('ar-mm-last', k);
+  bank(); progress(); render();
+}
+let act = -1;
+function hideSug(){ $('sug').style.display = 'none'; act = -1; }
+$('q').addEventListener('input', () => {
+  const r = find($('q').value); if(!r.length){ hideSug(); return; }
+  $('sug').innerHTML = r.map(e=>`<button type="button" data-w="${e.w}"><b>${show(e.w)}</b><span>${e.en}</span></button>`).join('');
+  $('sug').style.display = 'block'; act = -1;
+});
+$('sug').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b){ go(b.dataset.w, true); $('q').value = ''; hideSug(); } });
+$('q').addEventListener('keydown', ev => {
+  const bs = [...$('sug').querySelectorAll('button')];
+  if(ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){ if(!bs.length) return; ev.preventDefault();
+    act = (act + (ev.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs.forEach((b,i)=>b.classList.toggle('act', i===act)); }
+  else if(ev.key === 'Enter'){ if(act >= 0 && bs[act]) bs[act].click(); else { go($('q').value, true); $('q').value = ''; hideSug(); } }
+  else if(ev.key === 'Escape') hideSug();
+});
+document.addEventListener('click', ev => { if(!ev.target.closest('.mmfind')) hideSug(); });
+
+function bank(){
+  $('bank').innerHTML = ORDER.map(k => `<button type="button" class="${seen[k]?'seen':''}${cur && norm(cur.w)===k?' cur':''}" data-w="${DICT[k].w}">${show(DICT[k].w)}</button>`).join('');
+}
+$('bank').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b) go(b.dataset.w, true); });
+function progress(){ const n = Object.keys(seen).filter(k=>DICT[k]).length;
+  $('pSeen').textContent = n; $('pAll').textContent = ORDER.length; $('pBar').style.width = (100*n/ORDER.length)+'%'; }
+
+function lbl(btn, en, ar){ btn.querySelector('.t-en').textContent = en; btn.querySelector('.t-ar').textContent = ar; }
+$('go').onclick = () => { go($('q').value, true); $('q').value = ''; hideSug(); };
+$('rand').onclick = () => { const pool = ORDER.filter(k=>!seen[k]); const p = pool.length ? pool : ORDER; go(DICT[p[Math.floor(Math.random()*p.length)]].w, true); };
+$('back').onclick = () => { const p = hist.pop(); if(p) go(p, false); };
+$('tash').onclick = () => { showTash = !showTash; $('tash').classList.toggle('on', showTash);
+  lbl($('tash'), showTash ? 'Vowel marks: on' : 'Vowel marks: off', showTash ? 'التشكيل: ظاهر' : 'التشكيل: مخفي'); bank(); render(); };
+$('chal').onclick = () => { challenge = !challenge; shown = new Set(); $('chal').classList.toggle('on', challenge);
+  lbl($('chal'), challenge ? 'Challenge: on' : 'Challenge mode', challenge ? 'التحدي: مفعّل' : 'وضع التحدي'); render(); };
+$('print').onclick = () => window.print();
+function addNote(){ const v = $('note').value.trim(); if(!v || !cur) return;
+  (notes[cur.w] = notes[cur.w] || []).push(v); st('ar-mm-notes', notes); $('note').value = ''; folded.delete('notes'); render(); }
+$('addnote').onclick = addNote;
+$('note').addEventListener('keydown', ev => { if(ev.key === 'Enter') addNote(); });
+$('clrnote').onclick = () => { if(cur && notes[cur.w]){ delete notes[cur.w]; st('ar-mm-notes', notes); render(); } };
+let rt, lastW = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = $('map').parentNode.clientWidth; if(Math.abs(w-lastW) > 40){ lastW = w; render(); } }, 160); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
+
+const last = st('ar-mm-last'); lastW = $('map').parentNode.clientWidth;
+go(DICT[last] ? DICT[last].w : DICT[ORDER[0]].w, false);
+})();
+</script>
+</body>
+</html>
