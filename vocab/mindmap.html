@@ -37,6 +37,11 @@
 .mmsug button:hover,.mmsug button.act{background:var(--sand-soft)}
 .mmbank{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
 .mmbank h2{margin:0 4px 8px;font-size:1.2rem;font-family:var(--kufi)}
+.mmbank .cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.mmbank .cats button{font-family:var(--kufi);font-size:1rem;line-height:1.5;padding:4px 14px;border-radius:8px;background:var(--sand-soft);border-color:#ecd9b8}
+.mmbank .cats button small{display:block;font-family:var(--ui-en);font-size:.8rem;color:var(--muted)}
+.mmbank .cats button.on{background:var(--sand);border-color:var(--sand);color:#fff}
+.mmbank .cats button.on small{color:#fbefd8}
 .mmbank .words{display:flex;flex-wrap:wrap;gap:8px}
 .mmbank button{font-family:var(--text-ar);font-size:1.3rem;padding:2px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.9}
 .mmbank button.seen{background:var(--teal-soft);border-color:#b7dccf}
@@ -84,6 +89,7 @@ path.wire{stroke-dasharray:900;stroke-dashoffset:900;animation:mmdraw .9s ease-o
 
   <section class="mmbank">
     <h2><span class="t-en">Words in the map</span><span class="t-ar">كلمات الخريطة</span></h2>
+    <div class="cats" id="cats"></div>
     <div class="words" id="bank"></div>
   </section>
 
@@ -156,7 +162,109 @@ const RAW = [
 ["سَرِيع","صفة · adjective","fast","س ر ع","سَرِيعَة~feminine,أَسْرَع~faster","سُرْعَة،أَسْرَعَ،مُسْرِع","عَاجِل","بَطِيء","القِطَارُ سَرِيعٌ.~The train is fast.|مَشَى بِخُطًى سَرِيعَةٍ.~He walked with quick steps.","سَيَّارَة،قِطَار،سِبَاق"],
 ["بَطِيء","صفة · adjective","slow","ب ط أ","بَطِيئَة~feminine,أَبْطَأ~slower","بُطْء،أَبْطَأَ،تَبَاطَأَ","","سَرِيع","السُّلَحْفَاةُ بَطِيئَةٌ.~The turtle is slow.|المُرُورُ بَطِيءٌ اليَوْمَ.~Traffic is slow today.","سُلَحْفَاة،اِنْتِظَار،طَرِيق"],
 ["كَرِيم","صفة · adjective","generous","ك ر م","كِرَام~plural,كَرِيمَة~feminine,أَكْرَم~more generous","كَرَم،أَكْرَمَ،إِكْرَام،كَرَامَة","جَوَاد،سَخِيّ","بَخِيل","العَرَبُ مَشْهُورُونَ بِالكَرَمِ.~Arabs are famous for generosity.|كَانَ حَاتِمٌ الطَّائِيُّ كَرِيماً.~Hatim Al-Tai was generous.","ضَيْف،قَهْوَة،ضِيَافَة"],
-["شُجَاع","صفة · adjective","brave","ش ج ع","شُجْعَان~plural,شُجَاعَة~feminine,أَشْجَع~braver","شَجَاعَة،شَجَّعَ،تَشْجِيع","جَرِيء،بَاسِل","جَبَان","الفَارِسُ شُجَاعٌ.~The knight is brave.|كُنْ شُجَاعاً.~Be brave.","فَارِس،خَوْف،بَطَل"]
+["شُجَاع","صفة · adjective","brave","ش ج ع","شُجْعَان~plural,شُجَاعَة~feminine,أَشْجَع~braver","شَجَاعَة،شَجَّعَ،تَشْجِيع","جَرِيء،بَاسِل","جَبَان","الفَارِسُ شُجَاعٌ.~The knight is brave.|كُنْ شُجَاعاً.~Be brave.","فَارِس،خَوْف،بَطَل"],
+["أَب","اسم · noun","father","أ ب و","آبَاء~plural","أُبُوَّة،أَبَوِيّ","وَالِد","","أَبِي يَعْمَلُ فِي المُسْتَشْفَى.~My father works at the hospital.|أَحْتَرِمُ أَبِي.~I respect my father.","أُمّ،أُسْرَة،اِبْن"],
+["أُمّ","اسم · noun","mother","أ م م","أُمَّهَات~plural","أُمُومَة","وَالِدَة","","أُمِّي تَطْبُخُ طَعَاماً لَذِيذاً.~My mother cooks delicious food.|أُحِبُّ أُمِّي.~I love my mother.","أَب،أُسْرَة،بِنْت"],
+["أَخ","اسم · noun","brother","أ خ و","إِخْوَة~plural","أُخُوَّة،أُخْت","شَقِيق","","أَخِي أَكْبَرُ مِنِّي.~My brother is older than me.|لِي أَخٌ وَاحِدٌ.~I have one brother.","أُخْت،أُسْرَة،صَدِيق"],
+["أُخْت","اسم · noun","sister","أ خ و","أَخَوَات~plural","أَخ،أُخُوَّة","شَقِيقَة","","أُخْتِي طَالِبَةٌ فِي الجَامِعَةِ.~My sister is a university student.|تَلْعَبُ أُخْتِي فِي الحَدِيقَةِ.~My sister plays in the garden.","أَخ،أُسْرَة،بِنْت"],
+["اِبْن","اسم · noun","son","ب ن ي","أَبْنَاء~plural","بُنُوَّة،بِنْت","وَلَد","","هٰذَا اِبْنِي خَالِدٌ.~This is my son Khalid.|لِلرَّجُلِ اِبْنَانِ.~The man has two sons.","أَب،بِنْت،أُسْرَة"],
+["بِنْت","اسم · noun","girl; daughter","ب ن ي","بَنَات~plural","اِبْن،بُنُوَّة","اِبْنَة","وَلَد","البِنْتُ تَقْرَأُ قِصَّةً.~The girl is reading a story.|لَهُ بِنْتٌ صَغِيرَةٌ.~He has a little daughter.","اِبْن،أُمّ،أُخْت"],
+["جَدّ","اسم · noun","grandfather","ج د د","أَجْدَاد~plural,جَدَّة~grandmother","جَدَّة،أَجْدَاد","","","يَحْكِي جَدِّي قِصَصاً جَمِيلَةً.~My grandfather tells beautiful stories.|زُرْنَا جَدَّتِي يَوْمَ الجُمُعَةِ.~We visited my grandmother on Friday.","أُسْرَة،أَب،قَرْيَة"],
+["أُسْرَة","اسم · noun","family","أ س ر","أُسَر~plural","أُسَرِيّ","عَائِلَة","","أُسْرَتِي كَبِيرَةٌ.~My family is big.|تَجْتَمِعُ الأُسْرَةُ عَلَى العَشَاءِ.~The family gathers for dinner.","أَب،أُمّ،أَخ،بَيْت"],
+["يَد","اسم · noun","hand","ي د ي","أَيْدٍ~plural","يَدَوِيّ","كَفّ","","اِغْسِلْ يَدَيْكَ قَبْلَ الأَكْلِ.~Wash your hands before eating.|رَفَعَ الطَّالِبُ يَدَهُ.~The student raised his hand.","قَدَم،رَأْس،عَيْن"],
+["عَيْن","اسم · noun","eye; spring (of water)","ع ي ن","عُيُون~plural","عَيَّنَ،مُعَيَّن","","","عَيْنَاهُ خَضْرَاوَانِ.~His eyes are green.|فِي القَرْيَةِ عَيْنُ مَاءٍ.~There is a water spring in the village.","رَأَى،رَأْس،مَاء"],
+["رَأْس","اسم · noun","head","ر أ س","رُؤُوس~plural","رَئِيس،رِئَاسَة","","","وَضَعَ القُبَّعَةَ عَلَى رَأْسِهِ.~He put the hat on his head.|عِنْدِي أَلَمٌ فِي رَأْسِي.~I have a headache.","عَيْن،يَد،قَدَم"],
+["قَلْب","اسم · noun","heart","ق ل ب","قُلُوب~plural","قَلَبَ،اِنْقَلَبَ،تَقَلُّب","فُؤَاد","","القَلْبُ يَضُخُّ الدَّمَ.~The heart pumps blood.|هُوَ طَيِّبُ القَلْبِ.~He is kind-hearted.","أَحَبَّ،طَبِيب"],
+["قَدَم","اسم · noun","foot","ق د م","أَقْدَام~plural","قَدَّمَ،تَقَدَّمَ","رِجْل","","مَشَيْنَا عَلَى الأَقْدَامِ.~We walked on foot.|كُرَةُ القَدَمِ لُعْبَةٌ مَشْهُورَةٌ.~Football is a famous game.","يَد،طَرِيق،لَعِبَ"],
+["بَاب","اسم · noun","door","ب و ب","أَبْوَاب~plural","بَوَّاب،بَوَّابَة","","","أَغْلِقِ البَابَ مِنْ فَضْلِكَ.~Close the door, please.|طَرَقَ الضَّيْفُ البَابَ.~The guest knocked on the door.","مِفْتَاح،بَيْت،نَافِذَة"],
+["نَافِذَة","اسم · noun","window","ن ف ذ","نَوَافِذ~plural","نَفَذَ،تَنْفِيذ","شُبَّاك","","فَتَحْتُ النَّافِذَةَ.~I opened the window.|أَرَى الجَبَلَ مِنَ النَّافِذَةِ.~I see the mountain from the window.","بَاب،غُرْفَة،بَيْت"],
+["غُرْفَة","اسم · noun","room","غ ر ف","غُرَف~plural","","حُجْرَة","","غُرْفَتِي نَظِيفَةٌ.~My room is clean.|فِي البَيْتِ أَرْبَعُ غُرَفٍ.~There are four rooms in the house.","بَيْت،سَرِير،نَافِذَة"],
+["مَطْبَخ","اسم · noun","kitchen","ط ب خ","مَطَابِخ~plural","طَبَخَ،طَبْخ،طَبَّاخ","","","أُمِّي فِي المَطْبَخِ.~My mother is in the kitchen.|المَطْبَخُ وَاسِعٌ.~The kitchen is spacious.","طَعَام،بَيْت،خُبْز"],
+["سَرِير","اسم · noun","bed","س ر ر","أَسِرَّة~plural","","فِرَاش","","أَنَامُ عَلَى سَرِيرِي.~I sleep on my bed.|السَّرِيرُ مُرِيحٌ.~The bed is comfortable.","نَامَ،غُرْفَة،لَيْل"],
+["مِفْتَاح","اسم · noun","key","ف ت ح","مَفَاتِيح~plural","فَتَحَ،مَفْتُوح","","","أَيْنَ مِفْتَاحُ السَّيَّارَةِ؟~Where is the car key?|نَسِيتُ المِفْتَاحَ فِي البَيْتِ.~I forgot the key at home.","بَاب،فَتَحَ،بَيْت"],
+["طَالِب","اسم · noun","student","ط ل ب","طُلَّاب~plural,طَالِبَة~feminine","طَلَبَ،طَلَب،مَطْلُوب","تِلْمِيذ","","الطَّالِبُ يَكْتُبُ الدَّرْسَ.~The student writes the lesson.|فِي الفَصْلِ عِشْرُونَ طَالِباً.~There are twenty students in the class.","مُعَلِّم،مَدْرَسَة،دَرْس"],
+["دَرْس","اسم · noun","lesson","د ر س","دُرُوس~plural","دَرَسَ،دِرَاسَة،مُدَرِّس","","","الدَّرْسُ سَهْلٌ اليَوْمَ.~The lesson is easy today.|فَهِمْتُ الدَّرْسَ.~I understood the lesson.","مُعَلِّم،طَالِب،كِتَاب"],
+["قَلَم","اسم · noun","pen; pencil","ق ل م","أَقْلَام~plural","","","","أَكْتُبُ بِالقَلَمِ الأَزْرَقِ.~I write with the blue pen.|هَلْ عِنْدَكَ قَلَمٌ؟~Do you have a pen?","دَفْتَر،كَتَبَ،كِتَاب"],
+["دَفْتَر","اسم · noun","notebook","د ف ت ر","دَفَاتِر~plural","","كُرَّاسَة","","اُكْتُبِ الكَلِمَاتِ فِي دَفْتَرِكَ.~Write the words in your notebook.|دَفْتَرِي جَدِيدٌ.~My notebook is new.","قَلَم،دَرْس،كَتَبَ"],
+["فَصْل","اسم · noun","classroom; season","ف ص ل","فُصُول~plural","فَصَلَ،اِنْفَصَلَ،مُنْفَصِل","صَفّ","","الفَصْلُ هَادِئٌ.~The classroom is quiet.|الرَّبِيعُ أَجْمَلُ الفُصُولِ.~Spring is the most beautiful season.","مَدْرَسَة،طَالِب،سَنَة"],
+["سُؤَال","اسم · noun","question","س أ ل","أَسْئِلَة~plural","سَأَلَ،مَسْؤُول،مَسْأَلَة","","جَوَاب","عِنْدِي سُؤَالٌ.~I have a question.|كَانَ السُّؤَالُ صَعْباً.~The question was difficult.","جَوَاب،اِخْتِبَار،دَرْس"],
+["جَوَاب","اسم · noun","answer","ج و ب","أَجْوِبَة~plural","أَجَابَ،إِجَابَة","إِجَابَة،رَدّ","سُؤَال","الجَوَابُ صَحِيحٌ.~The answer is correct.|اُكْتُبِ الجَوَابَ هُنَا.~Write the answer here.","سُؤَال،اِخْتِبَار"],
+["اِخْتِبَار","اسم · noun","test; exam","خ ب ر","اِخْتِبَارَات~plural","خَبَر،خِبْرَة،خَبِير،مُخْتَبَر","اِمْتِحَان","","غَداً عِنْدَنَا اِخْتِبَارٌ.~Tomorrow we have a test.|نَجَحَ أَخِي فِي الاِخْتِبَارِ.~My brother passed the test.","سُؤَال،جَوَاب،دَرْس"],
+["مَكْتَبَة","اسم · noun","library; bookshop","ك ت ب","مَكْتَبَات~plural","كِتَاب،كَتَبَ،كَاتِب،مَكْتَب","","","أَقْرَأُ فِي مَكْتَبَةِ المَدْرَسَةِ.~I read in the school library.|اِشْتَرَيْتُ القِصَّةَ مِنَ المَكْتَبَةِ.~I bought the story from the bookshop.","كِتَاب،قَرَأَ،هَادِئ"],
+["خُبْز","اسم · noun","bread","خ ب ز","","خَبَزَ،خَبَّاز،مَخْبَز","","","أَكَلْتُ خُبْزاً وَجُبْناً.~I ate bread and cheese.|الخُبْزُ طَازَجٌ.~The bread is fresh.","طَعَام،مَطْبَخ،أَكَلَ"],
+["تَمْر","اسم · noun","dates (fruit)","ت م ر","تُمُور~plural,تَمْرَة~one date","","","","نُقَدِّمُ التَّمْرَ مَعَ القَهْوَةِ.~We serve dates with coffee.|التَّمْرُ حُلْوٌ.~Dates are sweet.","قَهْوَة،كَرِيم،فَاكِهَة"],
+["قَهْوَة","اسم · noun","coffee","ق ه و","","مَقْهًى","","","القَهْوَةُ العَرَبِيَّةُ رَمْزُ الكَرَمِ.~Arabic coffee is a symbol of generosity.|أَشْرَبُ القَهْوَةَ صَبَاحاً.~I drink coffee in the morning.","تَمْر،كَرِيم،شَرِبَ"],
+["حَلِيب","اسم · noun","milk","ح ل ب","","حَلَبَ","لَبَن","","أَشْرَبُ كُوبَ حَلِيبٍ.~I drink a glass of milk.|الحَلِيبُ مُفِيدٌ لِلْعِظَامِ.~Milk is good for the bones.","شَرِبَ،طَعَام،صَبَاح"],
+["فَاكِهَة","اسم · noun","fruit","ف ك ه","فَوَاكِه~plural","","ثَمَر","","أُحِبُّ الفَاكِهَةَ.~I love fruit.|التُّفَّاحُ فَاكِهَةٌ لَذِيذَةٌ.~Apples are a delicious fruit.","طَعَام،سُوق،شَجَرَة"],
+["لَحْم","اسم · noun","meat","ل ح م","لُحُوم~plural","لَحَّام","","","نَطْبُخُ اللَّحْمَ مَعَ الأَرُزِّ.~We cook meat with rice.|اِشْتَرَى أَبِي لَحْماً.~My father bought meat.","طَعَام،مَطْبَخ،سُوق"],
+["مَطَر","اسم · noun","rain","م ط ر","أَمْطَار~plural","مُمْطِر،مِمْطَر","غَيْث","","نَزَلَ المَطَرُ فِي البَاحَةِ.~Rain fell in Al-Baha.|الجَوُّ مُمْطِرٌ اليَوْمَ.~The weather is rainy today.","سَمَاء،مَاء،رِيح"],
+["رِيح","اسم · noun","wind","ر و ح","رِيَاح~plural","رَاحَة،مِرْوَحَة","هَوَاء","","الرِّيحُ قَوِيَّةٌ اللَّيْلَةَ.~The wind is strong tonight.|حَمَلَتِ الرِّيَاحُ السَّفِينَةَ.~The winds carried the ship.","سَمَاء،سَفِينَة،بَحْر"],
+["شَجَرَة","اسم · noun","tree","ش ج ر","أَشْجَار~plural","","","","جَلَسْنَا تَحْتَ الشَّجَرَةِ.~We sat under the tree.|فِي الحَدِيقَةِ أَشْجَارٌ كَثِيرَةٌ.~There are many trees in the garden.","زَهْرَة،فَاكِهَة،أَرْض"],
+["زَهْرَة","اسم · noun","flower","ز ه ر","أَزْهَار~plural,زُهُور~plural","مُزْهِر،أَزْهَرَ","وَرْدَة","","الزَّهْرَةُ حَمْرَاءُ.~The flower is red.|الطَّائِفُ مَشْهُورَةٌ بِالوَرْدِ.~Taif is famous for roses.","شَجَرَة،جَمِيل،أَرْض"],
+["نَهْر","اسم · noun","river","ن ه ر","أَنْهَار~plural","","","","النِّيلُ نَهْرٌ طَوِيلٌ.~The Nile is a long river.|شَرِبْنَا مِنْ مَاءِ النَّهْرِ.~We drank from the river water.","مَاء،بَحْر،سَفِينَة"],
+["صَحْرَاء","اسم · noun","desert","ص ح ر","صَحَارَى~plural","صَحْرَاوِيّ","بَادِيَة","","الصَّحْرَاءُ وَاسِعَةٌ.~The desert is vast.|الجَمَلُ سَفِينَةُ الصَّحْرَاءِ.~The camel is the ship of the desert.","حَارّ،رِيح،سَمَاء"],
+["سَمَاء","اسم · noun","sky","س م و","سَمَاوَات~plural","سَمَاوِيّ","","أَرْض","السَّمَاءُ صَافِيَةٌ.~The sky is clear.|نَرَى النُّجُومَ فِي السَّمَاءِ.~We see the stars in the sky.","نَجْم،قَمَر،شَمْس"],
+["أَرْض","اسم · noun","earth; land; ground","أ ر ض","أَرَاضٍ~plural","أَرْضِيّ،أَرْضِيَّة","تُرَاب","سَمَاء","الأَرْضُ تَدُورُ حَوْلَ الشَّمْسِ.~The Earth goes around the sun.|جَلَسَ الأَطْفَالُ عَلَى الأَرْضِ.~The children sat on the ground.","سَمَاء،شَجَرَة،جَبَل"],
+["يَوْم","اسم · noun","day","ي و م","أَيَّام~plural","يَوْمِيّ،يَوْمِيّاً","","","اليَوْمُ جَمِيلٌ.~Today is beautiful.|أَدْرُسُ كُلَّ يَوْمٍ.~I study every day.","أُسْبُوع،شَهْر،لَيْل"],
+["أُسْبُوع","اسم · noun","week","س ب ع","أَسَابِيع~plural","سَبْعَة،أُسْبُوعِيّ","","","فِي الأُسْبُوعِ سَبْعَةُ أَيَّامٍ.~There are seven days in a week.|سَأُسَافِرُ الأُسْبُوعَ القَادِمَ.~I will travel next week.","يَوْم،شَهْر،سَنَة"],
+["شَهْر","اسم · noun","month","ش ه ر","شُهُور~plural,أَشْهُر~plural","مَشْهُور،شُهْرَة،شَهْرِيّ","","","رَمَضَانُ شَهْرُ الصِّيَامِ.~Ramadan is the month of fasting.|فِي السَّنَةِ اِثْنَا عَشَرَ شَهْراً.~There are twelve months in a year.","يَوْم،سَنَة،قَمَر"],
+["سَنَة","اسم · noun","year","س ن و","سَنَوَات~plural","سَنَوِيّ","عَام","","عُمْرِي خَمْسَ عَشْرَةَ سَنَةً.~I am fifteen years old.|كُلَّ سَنَةٍ وَأَنْتَ بِخَيْرٍ!~Many happy returns!","شَهْر،يَوْم،أُسْبُوع"],
+["صَبَاح","اسم · noun","morning","ص ب ح","","صَبَاحاً،أَصْبَحَ،مِصْبَاح","","مَسَاء","صَبَاحُ الخَيْرِ!~Good morning!|أَسْتَيْقِظُ فِي الصَّبَاحِ البَاكِرِ.~I wake up early in the morning.","شَمْس،نَهَار،قَهْوَة"],
+["مَسَاء","اسم · noun","evening","م س و","","أَمْسَى","","صَبَاح","مَسَاءُ الخَيْرِ!~Good evening!|نَزُورُ جَدِّي فِي المَسَاءِ.~We visit my grandfather in the evening.","لَيْل،قَمَر،صَبَاح"],
+["سَاعَة","اسم · noun","hour; clock; watch","س و ع","سَاعَات~plural","","","","كَمِ السَّاعَةُ الآنَ؟~What time is it now?|اِنْتَظَرْتُ سَاعَةً.~I waited for an hour.","وَقْت،يَوْم،اِنْتَظَرَ"],
+["مَدِينَة","اسم · noun","city","م د ن","مُدُن~plural","مَدَنِيّ،تَمَدُّن","بَلْدَة","قَرْيَة","الرِّيَاضُ مَدِينَةٌ كَبِيرَةٌ.~Riyadh is a big city.|أَسْكُنُ فِي وَسَطِ المَدِينَةِ.~I live in the city centre.","قَرْيَة،سُوق،طَرِيق"],
+["قَرْيَة","اسم · noun","village","ق ر ي","قُرًى~plural","قَرَوِيّ","","مَدِينَة","ذُو عَيْنٍ قَرْيَةٌ تُرَاثِيَّةٌ.~Dhi Ain is a heritage village.|يَسْكُنُ جَدِّي فِي قَرْيَةٍ.~My grandfather lives in a village.","مَدِينَة،جَبَل،شَجَرَة"],
+["طَرِيق","اسم · noun","road; way","ط ر ق","طُرُق~plural","طَرَقَ،طَرِيقَة","شَارِع،سَبِيل","","الطَّرِيقُ طَوِيلٌ.~The road is long.|أَيْنَ الطَّرِيقُ إِلَى السُّوقِ؟~Where is the way to the market?","سَيَّارَة،سَافَرَ،مَدِينَة"],
+["سَيَّارَة","اسم · noun","car","س ي ر","سَيَّارَات~plural","سَارَ،سَيْر،مَسِير","","","سَيَّارَةُ أَبِي بَيْضَاءُ.~My father's car is white.|رَكِبْنَا السَّيَّارَةَ.~We got in the car.","طَرِيق،سَرِيع،مِفْتَاح"],
+["طَائِرَة","اسم · noun","aeroplane","ط ي ر","طَائِرَات~plural","طَارَ،طَيْر،مَطَار،طَيَّار","","","سَافَرْنَا بِالطَّائِرَةِ.~We travelled by plane.|الطَّائِرَةُ فِي المَطَارِ.~The plane is at the airport.","سَافَرَ،رِحْلَة،سَمَاء"],
+["فُنْدُق","اسم · noun","hotel","ف ن د ق","فَنَادِق~plural","","نُزُل","","نَزَلْنَا فِي فُنْدُقٍ جَمِيلٍ.~We stayed in a beautiful hotel.|الفُنْدُقُ قَرِيبٌ مِنَ البَحْرِ.~The hotel is near the sea.","سَافَرَ،رِحْلَة،غُرْفَة"],
+["رِحْلَة","اسم · noun","trip; journey","ر ح ل","رِحْلَات~plural","رَحَلَ،رَحَّالَة،مَرْحَلَة","سَفَر","","كَانَتِ الرِّحْلَةُ مُمْتِعَةً.~The trip was fun.|ذَهَبْنَا فِي رِحْلَةٍ إِلَى الجَبَلِ.~We went on a trip to the mountain.","سَافَرَ،طَائِرَة،فُنْدُق"],
+["مَسْجِد","اسم · noun","mosque","س ج د","مَسَاجِد~plural","سَجَدَ،سُجُود،سَجَّادَة","جَامِع","","المَسْجِدُ قَرِيبٌ مِنْ بَيْتِنَا.~The mosque is near our house.|المَسْجِدُ نَظِيفٌ وَهَادِئٌ.~The mosque is clean and quiet.","قَرْيَة،مَدِينَة،هَادِئ"],
+["مُسْتَشْفَى","اسم · noun","hospital","ش ف ي","مُسْتَشْفَيَات~plural","شِفَاء،شَفَى","","","ذَهَبَ أَخِي إِلَى المُسْتَشْفَى.~My brother went to the hospital.|المُسْتَشْفَى كَبِيرٌ.~The hospital is big.","طَبِيب،مَرِيض"],
+["طَبِيب","اسم · noun","doctor","ط ب ب","أَطِبَّاء~plural,طَبِيبَة~feminine","طِبّ،طِبِّيّ","دُكْتُور","","الطَّبِيبُ يَفْحَصُ المَرِيضَ.~The doctor examines the patient.|أُرِيدُ أَنْ أَكُونَ طَبِيباً.~I want to be a doctor.","مُسْتَشْفَى،مَرِيض"],
+["جَلَسَ","فعل · verb","he sat","ج ل س","يَجْلِسُ~present,اِجْلِسْ~imperative,جُلُوس~verbal noun","مَجْلِس،جَلْسَة،جَالِس","قَعَدَ","قَامَ","جَلَسَ الضَّيْفُ فِي المَجْلِسِ.~The guest sat in the sitting room.|اِجْلِسْ مِنْ فَضْلِكَ.~Sit down, please.","قَامَ،غُرْفَة"],
+["قَامَ","فعل · verb","he stood up","ق و م","يَقُومُ~present,قُمْ~imperative,قِيَام~verbal noun","قَائِم،مَقَام،إِقَامَة","وَقَفَ","جَلَسَ","قَامَ الطُّلَّابُ لِلْمُعَلِّمِ.~The students stood up for the teacher.|قُمْ مُبَكِّراً.~Get up early.","جَلَسَ،صَبَاح"],
+["نَامَ","فعل · verb","he slept","ن و م","يَنَامُ~present,نَمْ~imperative,نَوْم~verbal noun","نَائِم،مَنَام","رَقَدَ","اِسْتَيْقَظَ","نَامَ الطِّفْلُ مُبَكِّراً.~The child slept early.|أَنَامُ ثَمَانِيَ سَاعَاتٍ.~I sleep eight hours.","سَرِير،لَيْل"],
+["دَخَلَ","فعل · verb","he entered","د خ ل","يَدْخُلُ~present,اُدْخُلْ~imperative,دُخُول~verbal noun","مَدْخَل،دَاخِل،دَخْل","","خَرَجَ","دَخَلَ المُعَلِّمُ الفَصْلَ.~The teacher entered the classroom.|اُدْخُلْ مِنَ البَابِ.~Come in through the door.","خَرَجَ،بَاب،بَيْت"],
+["خَرَجَ","فعل · verb","he went out","خ ر ج","يَخْرُجُ~present,اُخْرُجْ~imperative,خُرُوج~verbal noun","مَخْرَج،خَارِج،تَخَرَّجَ","","دَخَلَ","خَرَجْنَا مِنَ البَيْتِ صَبَاحاً.~We left the house in the morning.|خَرَجَ الطُّلَّابُ إِلَى السَّاحَةِ.~The students went out to the yard.","دَخَلَ،بَاب،طَرِيق"],
+["سَمِعَ","فعل · verb","he heard","س م ع","يَسْمَعُ~present,اِسْمَعْ~imperative,سَمْع~verbal noun","سَامِع،مَسْمُوع،اِسْتَمَعَ","","","سَمِعْتُ صَوْتاً جَمِيلاً.~I heard a beautiful voice.|اِسْمَعْ جَيِّداً.~Listen well.","قَالَ،رَأَى"],
+["رَأَى","فعل · verb","he saw","ر أ ي","يَرَى~present,رُؤْيَة~verbal noun","رَأْي،مِرْآة","شَاهَدَ،أَبْصَرَ","","رَأَيْتُ القَمَرَ.~I saw the moon.|هَلْ رَأَيْتَ كِتَابِي؟~Have you seen my book?","عَيْن،سَمِعَ"],
+["قَالَ","فعل · verb","he said","ق و ل","يَقُولُ~present,قُلْ~imperative,قَوْل~verbal noun","قَوْل،مَقَال،مَقُولَة","تَكَلَّمَ","سَكَتَ","قَالَ المُعَلِّمُ: أَحْسَنْتَ.~The teacher said: well done.|مَاذَا قُلْتَ؟~What did you say?","سَمِعَ،كَلِمَة،سُؤَال"],
+["عَمِلَ","فعل · verb","he worked; he did","ع م ل","يَعْمَلُ~present,اِعْمَلْ~imperative,عَمَل~verbal noun","عَامِل،مَعْمَل،مُعَامَلَة","اِشْتَغَلَ","","يَعْمَلُ أَبِي فِي شَرِكَةٍ.~My father works in a company.|عَمِلْنَا بِجِدٍّ.~We worked hard.","وَقْت،مُسْتَشْفَى"],
+["لَعِبَ","فعل · verb","he played","ل ع ب","يَلْعَبُ~present,اِلْعَبْ~imperative,لَعِب~verbal noun","لَاعِب،مَلْعَب،لُعْبَة","","","لَعِبْنَا كُرَةَ القَدَمِ.~We played football.|يَلْعَبُ الأَطْفَالُ فِي الحَدِيقَةِ.~The children play in the garden.","قَدَم،صَدِيق،فَرِح"],
+["سَكَنَ","فعل · verb","he lived (in a place)","س ك ن","يَسْكُنُ~present,اُسْكُنْ~imperative,سَكَن~verbal noun","مَسْكَن،سَاكِن،سُكَّان","أَقَامَ","رَحَلَ","أَسْكُنُ فِي البَاحَةِ.~I live in Al-Baha.|يَسْكُنُ عَمِّي قَرِيباً مِنَّا.~My uncle lives near us.","بَيْت،مَدِينَة،قَرْيَة"],
+["أَحَبَّ","فعل · verb","he loved; he liked","ح ب ب","يُحِبُّ~present,حُبّ~verbal noun","حَبِيب،مَحْبُوب","وَدَّ","كَرِهَ","أُحِبُّ القِرَاءَةَ.~I love reading.|يُحِبُّ النَّاسُ الكَرِيمَ.~People love a generous person.","قَلْب،صَدِيق،سَعِيد"],
+["تَعَلَّمَ","فعل · verb","he learned","ع ل م","يَتَعَلَّمُ~present,تَعَلَّمْ~imperative,تَعَلُّم~verbal noun","مُتَعَلِّم،تَعْلِيم","دَرَسَ","","أَتَعَلَّمُ اللُّغَةَ العَرَبِيَّةَ.~I am learning Arabic.|تَعَلَّمْتُ كَلِمَاتٍ جَدِيدَةً.~I learned new words.","لُغَة،دَرْس،كَلِمَة"],
+["سَاعَدَ","فعل · verb","he helped","س ع د","يُسَاعِدُ~present,سَاعِدْ~imperative,مُسَاعَدَة~verbal noun","مُسَاعِد","عَاوَنَ","","سَاعَدْتُ أُمِّي فِي المَطْبَخِ.~I helped my mother in the kitchen.|هَلْ تُسَاعِدُنِي؟~Can you help me?","صَدِيق،كَرِيم"],
+["فَهِمَ","فعل · verb","he understood","ف ه م","يَفْهَمُ~present,اِفْهَمْ~imperative,فَهْم~verbal noun","مَفْهُوم،تَفَاهُم","أَدْرَكَ","","فَهِمْتُ السُّؤَالَ.~I understood the question.|لَا أَفْهَمُ هٰذِهِ الكَلِمَةَ.~I don't understand this word.","دَرْس،سُؤَال،ذَكِيّ"],
+["عَرَفَ","فعل · verb","he knew","ع ر ف","يَعْرِفُ~present,اِعْرِفْ~imperative,مَعْرِفَة~verbal noun","مَعْرُوف،تَعَارُف،عَارِف","عَلِمَ","جَهِلَ","أَعْرِفُ هٰذَا الطَّرِيقَ.~I know this road.|هَلْ تَعْرِفُ اِسْمَهُ؟~Do you know his name?","عِلْم،فَهِمَ،اِسْم"],
+["أَعْطَى","فعل · verb","he gave","ع ط و","يُعْطِي~present,أَعْطِ~imperative,إِعْطَاء~verbal noun","عَطَاء،عَطِيَّة","مَنَحَ،وَهَبَ","أَخَذَ","أَعْطَانِي صَدِيقِي كِتَاباً.~My friend gave me a book.|أَعْطِنِي القَلَمَ مِنْ فَضْلِكَ.~Give me the pen, please.","أَخَذَ،كَرِيم"],
+["أَخَذَ","فعل · verb","he took","أ خ ذ","يَأْخُذُ~present,خُذْ~imperative,أَخْذ~verbal noun","آخِذ،مَأْخُوذ","تَنَاوَلَ","أَعْطَى","أَخَذْتُ الكِتَابَ مِنَ المَكْتَبَةِ.~I took the book from the library.|خُذْ هٰذِهِ الهَدِيَّةَ.~Take this gift.","أَعْطَى،اِشْتَرَى"],
+["وَصَلَ","فعل · verb","he arrived","و ص ل","يَصِلُ~present,صِلْ~imperative,وُصُول~verbal noun","وَاصِل،مُوَاصَلَات،اِتِّصَال","بَلَغَ","غَادَرَ","وَصَلَتِ الطَّائِرَةُ فِي المَوْعِدِ.~The plane arrived on time.|مَتَى تَصِلُ؟~When will you arrive?","سَافَرَ،رِحْلَة،طَرِيق"],
+["اِنْتَظَرَ","فعل · verb","he waited","ن ظ ر","يَنْتَظِرُ~present,اِنْتَظِرْ~imperative,اِنْتِظَار~verbal noun","نَظَرَ،مَنْظَر،نَظَّارَة","","","اِنْتَظَرْتُ صَدِيقِي أَمَامَ المَدْرَسَةِ.~I waited for my friend in front of the school.|اِنْتَظِرْ قَلِيلاً.~Wait a little.","سَاعَة،وَقْت،بَطِيء"],
+["طَوِيل","صفة · adjective","long; tall","ط و ل","طِوَال~plural,طَوِيلَة~feminine,أَطْوَل~longer","طُول،أَطَالَ،طَاوِلَة","مَدِيد","قَصِير","أَخِي طَوِيلٌ.~My brother is tall.|كَانَ الطَّرِيقُ طَوِيلاً.~The road was long.","قَصِير،كَبِير،نَهْر"],
+["قَصِير","صفة · adjective","short","ق ص ر","قِصَار~plural,قَصِيرَة~feminine,أَقْصَر~shorter","قِصَر،قَصَّرَ،تَقْصِير","","طَوِيل","هٰذِهِ قِصَّةٌ قَصِيرَةٌ.~This is a short story.|الطِّفْلُ قَصِيرٌ.~The child is short.","طَوِيل،صَغِير"],
+["جَدِيد","صفة · adjective","new","ج د د","جُدُد~plural,جَدِيدَة~feminine","جَدَّدَ،تَجْدِيد","حَدِيث","قَدِيم","اِشْتَرَيْتُ حَقِيبَةً جَدِيدَةً.~I bought a new bag.|هٰذَا طَالِبٌ جَدِيدٌ.~This is a new student.","قَدِيم،اِشْتَرَى"],
+["قَدِيم","صفة · adjective","old; ancient","ق د م","قُدَمَاء~plural,قَدِيمَة~feminine,أَقْدَم~older","قِدَم،قَدَّمَ،تَقَدَّمَ","عَتِيق","جَدِيد","زُرْنَا قَرْيَةً قَدِيمَةً.~We visited an old village.|هٰذَا مَرْفَأٌ قَدِيمٌ.~This is an ancient port.","جَدِيد،قَرْيَة،مَرْفَأ"],
+["قَرِيب","صفة · adjective","near; relative","ق ر ب","قَرِيبَة~feminine,أَقْرَب~nearer,أَقَارِب~relatives","قُرْب،اِقْتَرَبَ،تَقْرِيباً","","بَعِيد","المَدْرَسَةُ قَرِيبَةٌ مِنْ بَيْتِي.~The school is near my house.|هُوَ قَرِيبِي.~He is my relative.","بَعِيد،طَرِيق"],
+["بَعِيد","صفة · adjective","far","ب ع د","بَعِيدَة~feminine,أَبْعَد~farther","بُعْد،اِبْتَعَدَ","نَاءٍ","قَرِيب","المَطَارُ بَعِيدٌ.~The airport is far.|سَافَرَ إِلَى بَلَدٍ بَعِيدٍ.~He travelled to a far country.","قَرِيب،سَافَرَ،طَرِيق"],
+["كَثِير","صفة · adjective","many; much","ك ث ر","كَثِيرَة~feminine,أَكْثَر~more","كَثْرَة،أَكْثَرَ،كَثِيراً","وَفِير","قَلِيل","فِي السُّوقِ نَاسٌ كَثِيرُونَ.~There are many people in the market.|شُكْراً كَثِيراً.~Thank you very much.","قَلِيل،سُوق"],
+["قَلِيل","صفة · adjective","few; little","ق ل ل","قَلِيلَة~feminine,أَقَلّ~less","قِلَّة،قَلَّلَ،قَلِيلاً","يَسِير","كَثِير","عِنْدِي وَقْتٌ قَلِيلٌ.~I have little time.|تَكَلَّمْ قَلِيلاً.~Speak a little.","كَثِير،صَغِير"],
+["نَظِيف","صفة · adjective","clean","ن ظ ف","نَظِيفَة~feminine,أَنْظَف~cleaner","نَظَافَة،نَظَّفَ،تَنْظِيف","طَاهِر","وَسِخ","غُرْفَتِي نَظِيفَةٌ.~My room is clean.|النَّظَافَةُ مُهِمَّةٌ.~Cleanliness is important.","غُرْفَة،مَاء،بَيْت"],
+["غَنِيّ","صفة · adjective","rich","غ ن ي","أَغْنِيَاء~plural,غَنِيَّة~feminine,أَغْنَى~richer","غِنًى،اِسْتَغْنَى","ثَرِيّ","فَقِير","التَّاجِرُ غَنِيٌّ.~The merchant is rich.|البِلَادُ غَنِيَّةٌ بِالنَّخِيلِ.~The country is rich in palm trees.","فَقِير،تَاجِر،سُوق"],
+["فَقِير","صفة · adjective","poor","ف ق ر","فُقَرَاء~plural,فَقِيرَة~feminine,أَفْقَر~poorer","فَقْر،اِفْتَقَرَ","مُحْتَاج","غَنِيّ","سَاعَدْنَا الأُسْرَةَ الفَقِيرَةَ.~We helped the poor family.|أَعْطَى الكَرِيمُ الفَقِيرَ طَعَاماً.~The generous man gave the poor man food.","غَنِيّ،كَرِيم،سَاعَدَ"],
+["قَوِيّ","صفة · adjective","strong","ق و ي","أَقْوِيَاء~plural,قَوِيَّة~feminine,أَقْوَى~stronger","قُوَّة،قَوَّى","شَدِيد","ضَعِيف","الجَمَلُ حَيَوَانٌ قَوِيٌّ.~The camel is a strong animal.|الرِّيحُ قَوِيَّةٌ.~The wind is strong.","ضَعِيف،شُجَاع"],
+["ضَعِيف","صفة · adjective","weak","ض ع ف","ضُعَفَاء~plural,ضَعِيفَة~feminine,أَضْعَف~weaker","ضَعْف،ضَاعَفَ","","قَوِيّ","شَعَرْتُ بِالضَّعْفِ بَعْدَ المَرَضِ.~I felt weak after the illness.|ضَوْءُ المِصْبَاحِ ضَعِيفٌ.~The lamp's light is weak.","قَوِيّ،مَرِيض"],
+["مَرِيض","صفة · adjective","ill; sick (also: patient)","م ر ض","مَرْضَى~plural,مَرِيضَة~feminine","مَرَض،مُمَرِّض،مَرِضَ","عَلِيل","سَلِيم","أَخِي مَرِيضٌ اليَوْمَ.~My brother is ill today.|زَارَ الطَّبِيبُ المَرِيضَ.~The doctor visited the patient.","طَبِيب،مُسْتَشْفَى،ضَعِيف"],
+["جَائِع","صفة · adjective","hungry","ج و ع","جِيَاع~plural,جَائِعَة~feminine","جُوع،مَجَاعَة","","شَبْعَان","أَنَا جَائِعٌ جِدّاً.~I am very hungry.|أَطْعَمْنَا القِطَّ الجَائِعَ.~We fed the hungry cat.","طَعَام،أَكَلَ،خُبْز"],
+["فَرِح","صفة · adjective","glad; joyful","ف ر ح","فَرِحَة~feminine","فَرَح،فَرِحَ،أَفْرَحَ","سَعِيد،مَسْرُور","حَزِين","كَانَ الأَطْفَالُ فَرِحِينَ بِالعِيدِ.~The children were joyful at Eid.|أَنَا فَرِحٌ بِنَجَاحِكَ.~I am glad about your success.","سَعِيد،لَعِبَ"],
+["هَادِئ","صفة · adjective","calm; quiet","ه د أ","هَادِئَة~feminine,أَهْدَأ~calmer","هُدُوء،هَدَأَ،تَهْدِئَة","سَاكِن","صَاخِب","المَكْتَبَةُ مَكَانٌ هَادِئٌ.~The library is a quiet place.|البَحْرُ هَادِئٌ اليَوْمَ.~The sea is calm today.","لَيْل،مَكْتَبَة،بَحْر"],
+["ذَكِيّ","صفة · adjective","clever; intelligent","ذ ك و","أَذْكِيَاء~plural,ذَكِيَّة~feminine,أَذْكَى~cleverer","ذَكَاء","نَبِيه","غَبِيّ","هِيَ طَالِبَةٌ ذَكِيَّةٌ.~She is a clever student.|الثَّعْلَبُ حَيَوَانٌ ذَكِيٌّ.~The fox is a clever animal.","فَهِمَ،طَالِب،عِلْم"],
+["عَمَل","اسم · noun","work; job","ع م ل","أَعْمَال~plural","عَمِلَ،عَامِل،مَعْمَل","شُغْل","","أَذْهَبُ إِلَى العَمَلِ بِالسَّيَّارَةِ.~I go to work by car.|العَمَلُ الجَمَاعِيُّ مُفِيدٌ.~Teamwork is useful.","عَمِلَ،وَقْت،مُسْتَشْفَى"],
+["كَلِمَة","اسم · noun","word","ك ل م","كَلِمَات~plural","كَلَام،تَكَلَّمَ،مُتَكَلِّم","لَفْظ","","تَعَلَّمْتُ عَشْرَ كَلِمَاتٍ.~I learned ten words.|مَا مَعْنَى هٰذِهِ الكَلِمَةِ؟~What does this word mean?","لُغَة،قَالَ،كِتَاب"],
+["لُغَة","اسم · noun","language","ل غ و","لُغَات~plural","لُغَوِيّ","لِسَان","","العَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ.~Arabic is a beautiful language.|كَمْ لُغَةً تَتَكَلَّمُ؟~How many languages do you speak?","كَلِمَة،تَعَلَّمَ"],
+["اِسْم","اسم · noun","name; noun","س م و","أَسْمَاء~plural","سَمَّى،تَسْمِيَة","","","مَا اِسْمُكَ؟~What is your name?|اِسْمِي أَحْمَدُ.~My name is Ahmed.","عَرَفَ،كَلِمَة"],
+["وَقْت","اسم · noun","time","و ق ت","أَوْقَات~plural","مُؤَقَّت،تَوْقِيت","زَمَن","","لَيْسَ عِنْدِي وَقْتٌ.~I don't have time.|الوَقْتُ مِنْ ذَهَبٍ.~Time is gold.","سَاعَة،يَوْم"]
 ];
 
 const HARAKAT = /[ً-ْٰـ]/g;
@@ -164,14 +272,14 @@ const strip = s => String(s).replace(HARAKAT,'');
 const norm = s => strip(s).replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase();
 const rootKey = s => norm(s).replace(/[\s،,.-]/g,'');
 const L = s => s ? s.split(/[،,]/).map(x=>x.trim()).filter(Boolean) : [];
-const DICT = {}, BY_ROOT = {}, ORDER = [];
+const DICT = {}, BY_ROOT = {}, ORDER = [], EXACT = {};
 RAW.forEach(r => {
   const e = {w:r[0], pos:r[1], en:r[2], root:r[3],
     forms:L(r[4]).map(x=>{ const [a,b]=x.split('~'); return {t:a, sub:b}; }),
     der:L(r[5]), syn:L(r[6]), ant:L(r[7]),
     ex: r[8] ? r[8].split('|').map(x=>{ const [a,b]=x.split('~'); return {t:a, sub:b}; }) : [],
     rel:L(r[9])};
-  const k = norm(e.w); DICT[k] = e; ORDER.push(k);
+  let k = norm(e.w); if(DICT[k]) k += '#'+ORDER.length; e.k = k; DICT[k] = e; ORDER.push(k); EXACT[e.w] = e;
   (BY_ROOT[rootKey(e.root)] = BY_ROOT[rootKey(e.root)] || []).push(e);
 });
 
@@ -339,6 +447,7 @@ const chips = list => list.map(e => '<span class="chipw" data-w="'+e.w+'">'+show
 $('status').addEventListener('click', ev => { const w = ev.target.dataset && ev.target.dataset.w; if(w) go(w, true); });
 function showRoot(root){ status('الجذر «'+root+'» · <span lang="en">same root:</span> '+chips(BY_ROOT[rootKey(root)]||[])); }
 function find(q){
+  if(EXACT[String(q).trim()]) return [EXACT[String(q).trim()]];
   const n = norm(q); if(!n) return [];
   if(DICT[n]) return [DICT[n]];
   const rk = n.replace(/[\s،,.-]/g,''); if(rk.length <= 4 && BY_ROOT[rk]) return BY_ROOT[rk];
@@ -347,7 +456,7 @@ function find(q){
 function go(q, push){
   const r = find(q);
   if(!r.length){ status('<span class="t-en">Not in the map yet.</span><span class="t-ar">هذه الكلمة ليست في الخريطة بعد.</span>'); return; }
-  const e = r[0], k = norm(e.w);
+  const e = r[0], k = e.k;
   if(push && cur && cur !== e) hist.push(cur.w);
   cur = e; folded = new Set(); status('');
   if(r.length > 1 && rootKey(q) === rootKey(e.root)) showRoot(e.root);
@@ -371,8 +480,27 @@ $('q').addEventListener('keydown', ev => {
 });
 document.addEventListener('click', ev => { if(!ev.target.closest('.mmfind')) hideSug(); });
 
+const CATS = [
+  ['all','All','الكل', null],
+  ['home','Family & home','الأسرة والبيت','أب أم أخ أخت ابن بنت جد أسرة بيت باب نافذة غرفة مطبخ سرير مفتاح صديق يد عين رأس قلب قدم'],
+  ['school','School & learning','المدرسة والتعلّم','كتاب علم معلم مدرسة طالب درس قلم دفتر فصل سؤال جواب اختبار مكتبة كلمة لغة اسم عمل'],
+  ['food','Food & drink','الطعام والشراب','طعام ماء خبز تمر قهوة حليب فاكهة لحم'],
+  ['nature','Nature & time','الطبيعة والوقت','شمس قمر نجم ليل نهار جبل مطر ريح شجرة زهرة نهر صحراء سماء أرض يوم أسبوع شهر سنة صباح مساء ساعة وقت'],
+  ['travel','Travel, city & sea','السفر والمدينة والبحر','بحر سفينة مرفأ سوق تاجر مدينة قرية طريق سيارة طائرة فندق رحلة مسجد مستشفى طبيب'],
+  ['verb','Verbs','الأفعال','@فعل'],
+  ['adj','Describing words','الصفات','@صفة']
+];
+let cat = 'all';
+function inCat(k){
+  const c = CATS.find(x=>x[0]===cat); if(!c || !c[3]) return true;
+  if(c[3][0] === '@') return DICT[k].pos.indexOf(c[3].slice(1)) === 0;
+  return DICT[k].pos.indexOf('اسم') === 0 && c[3].split(' ').some(w => norm(w) === k.replace(/#.*/,''));
+}
+$('cats').innerHTML = CATS.map(c => `<button type="button" data-c="${c[0]}" class="${c[0]===cat?'on':''}">${c[2]}<small>${c[1]}</small></button>`).join('');
+$('cats').addEventListener('click', ev => { const b = ev.target.closest('button'); if(!b) return; cat = b.dataset.c;
+  $('cats').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); bank(); });
 function bank(){
-  $('bank').innerHTML = ORDER.map(k => `<button type="button" class="${seen[k]?'seen':''}${cur && norm(cur.w)===k?' cur':''}" data-w="${DICT[k].w}">${show(DICT[k].w)}</button>`).join('');
+  $('bank').innerHTML = ORDER.filter(inCat).map(k => `<button type="button" class="${seen[k]?'seen':''}${cur && cur.k===k?' cur':''}" data-w="${DICT[k].w}">${show(DICT[k].w)}</button>`).join('');
 }
 $('bank').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b) go(b.dataset.w, true); });
 function progress(){ const n = Object.keys(seen).filter(k=>DICT[k]).length;
