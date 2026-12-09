@@ -64,7 +64,9 @@ path.wire{stroke-dasharray:900;stroke-dashoffset:900;animation:mmdraw .9s ease-o
 .mmhint{text-align:center;color:var(--muted);font-size:1.02rem;margin:10px 0 0}
 .mmnotes{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mmnotes label{flex-basis:100%;font-family:var(--kufi);font-weight:600;font-size:1.1rem}
-.mmnotes input{flex:1 1 260px;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;font-family:var(--text-ar);font-size:1.3rem;background:#fff}
+.mmnotes input{flex:1 1 260px;min-width:0;width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:4px 14px;font-family:var(--text-ar);font-size:1.3rem;background:#fff}
+@media (max-width:640px){.mmnotes input{flex-basis:100%}.mmnotes .mbtn{flex:1;justify-content:center}.mmfind .mbtn{flex:1;justify-content:center}}
+html,body{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}path.wire{stroke-dashoffset:0}}
 @media print{#topbar,#sitefoot,.mmfind,.mmbank,.mmtools,.mmnotes,.mmhint,#status,.mmprog,.crumb{display:none!important}
   .mmcard{border:none;background-image:none}.leaf,.node,path.wire{animation:none;stroke-dashoffset:0}}
@@ -351,7 +353,7 @@ function render(){
   el('stop', {offset:'0', 'stop-color':'#FFF6E8'}, gr); el('stop', {offset:'.6', 'stop-color':'#F6DDB0'}, gr); el('stop', {offset:'1', 'stop-color':'#E9C27D'}, gr);
   const sh = el('filter', {id:'sh', x:'-20%', y:'-30%', width:'140%', height:'170%'}, defs);
   el('feDropShadow', {dx:0, dy:4, stdDeviation:5, 'flood-color':'#3B2B21', 'flood-opacity':.12}, sh);
-  const MAXW = narrow ? 262 : 280, GAP = 12, NH = 68, NW = narrow ? 172 : 192;
+  const MAXW = narrow ? 262 : 280, GAP = 12, NH = 68, NW = narrow ? 200 : 200;
   let delay = 0;
   const prep = b => (folded.has(b.id) ? [] : data[b.id]).map((lf, i) => {
     const key = cur.w+'|'+b.id+'|'+i;
@@ -390,7 +392,8 @@ function render(){
     const ig = el('g', {transform:`translate(${ix-12},${cy-12})`}, g);
     el('path', {d:ICON[b.icon], fill:'none', stroke:'#fff', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, ig);
     const tx = cx + NW/2 - 60;
-    el('text', {x:tx, y:cy-3, 'text-anchor':'start', direction:'rtl', 'font-size':21, 'font-weight':700, 'font-family':ARS, fill:'#3B2B21'}, g, b.ar + (folded.has(b.id) ? ' ＋' : ''));
+    const lab = b.ar + (folded.has(b.id) ? ' ＋' : ''); let lfs = 21; while(lfs > 17 && meas(lab, lfs, 700, ARS) > NW - 72) lfs--;
+    el('text', {x:tx, y:cy-3, 'text-anchor':'start', direction:'rtl', 'font-size':lfs, 'font-weight':700, 'font-family':ARS, fill:'#3B2B21'}, g, lab);
     el('text', {x:tx, y:cy+21, 'text-anchor':'end', direction:'ltr', 'font-size':15, 'font-family':EN, fill:'#6F5B4B'}, g, b.en);
     g.addEventListener('click', () => { folded.has(b.id) ? folded.delete(b.id) : folded.add(b.id); render(); });
   }
@@ -425,7 +428,7 @@ function render(){
     });
     center(cx, cy, RX, RY);
   } else {
-    const Wd = 480, cx = Wd/2, RX = 120, RY = 62, NCX = Wd - 98, GG = 22, RE = Wd - 200;
+    const Wd = 480, cx = Wd/2, RX = 120, RY = 62, NCX = Wd - 104, GG = 22, RE = Wd - 224;
     const cy = 14 + RY + 14; let y = cy + RY + 52, prev = null;
     G.forEach((g, i) => {
       const {t, h} = hgt(g), by = y + h/2;
