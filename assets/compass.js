@@ -131,7 +131,7 @@
   }
   function chip(k) { var st = STYLE[k]; return '<span class="stylechip" style="--mc:' + st.c + ';--mw:' + st.w + '">' + S.bi(st.en, st.ar) + '</span>'; }
   function tabs(cur) {
-    var a = [['index.html', 'pin', 'Road map', 'خارطة الطريق', 'map'], ['vark.html', 'lamp', 'Learning style', 'نمط التعلّم', 'vark']];
+    var a = [['index.html', 'pin', 'Road map', 'خارطة الطريق', 'map'], ['vark.html', 'lamp', 'Learning style', 'نمط التعلّم', 'vark'], ['../placement/index.html', 'check', 'Level test', 'تحديد المستوى', 'level']];
     return a.map(function (x) { return '<a href="' + x[0] + '"' + (cur === x[4] ? ' aria-current="page"' : '') + '>' + S.icon(x[1]) + S.bi(x[2], x[3]) + '</a>'; }).join('');
   }
 

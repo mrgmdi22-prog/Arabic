@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-ui="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arabic Placement Test · اختبار تحديد المستوى · مرافئ العربية</title>
+<meta name="description" content="A free adaptive placement test for learners of Arabic, from Pre-A1 to C1, in English and French. Get your level, your skill profile and what to focus on next.">
+<meta name="theme-color" content="#F6EDE1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alegreya:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+html[data-ui="en"] .fr, html[data-ui="fr"] .en{display:none!important}
+body{font-family:var(--ui-en)}
+.ar,.q-ar,.opt.ar-o,.passage{font-family:var(--text-ar);direction:rtl}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:820px;margin:0 auto;padding:14px 16px 4px}
+.ptop a.home{white-space:nowrap;font-size:1.15rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--kufi);font-weight:700;color:var(--teal)}
+.ptop a.home svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lsw{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.lsw button{border:0;background:none;padding:7px 14px;min-height:42px;font-weight:700;cursor:pointer;color:var(--muted)}
+.lsw button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.pwrap{max-width:820px;margin:0 auto;padding:6px 16px 60px}
+.ptitle{text-align:center;margin:10px 0 18px}
+.ptitle .ar{display:block;font-family:var(--kufi);font-weight:700;font-size:2.1rem;line-height:1.4;color:var(--ink)}
+.ptitle .sub{font-family:var(--en-serif);font-size:1.35rem;color:var(--muted)}
+.card{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;margin:14px 0;box-shadow:0 10px 26px -18px rgba(59,43,33,.35)}
+.card h2{margin:0 0 8px;font-size:1.35rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.card h2 .ar{font-family:var(--kufi);font-size:1.05rem;color:var(--muted);font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fact{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:1rem;line-height:1.45}
+.fact b{display:block;color:var(--teal);font-size:1.15rem}
+.note{font-size:.95rem;color:var(--muted);line-height:1.6}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.choice{display:flex;align-items:center;gap:12px;text-align:start;width:100%;background:#FFFDF9;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:1.05rem;line-height:1.45;color:var(--ink)}
+.choice[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.choice i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.choice[aria-pressed="true"] i{border-color:var(--teal);background:radial-gradient(var(--teal) 45%,transparent 50%)}
+.field{display:block;margin:14px 0 4px;font-weight:600}
+.field input{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#FFFDF9}
+.bigbtn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:15px;min-height:58px;background:var(--teal);color:#fff;font-family:var(--kufi);font-weight:700;font-size:1.15rem;cursor:pointer;margin-top:16px;text-decoration:none}
+.bigbtn:disabled{opacity:.45;cursor:default}
+.bigbtn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+/* question */
+.prog{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--muted);font-size:1rem}
+.prog .bar{flex:1;height:10px;border-radius:9px;background:var(--stone);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px;transition:width .4s var(--ease)}
+.skillchip{display:inline-flex;gap:8px;align-items:baseline;margin-top:12px;padding:3px 12px;border-radius:99px;background:var(--sand-soft);color:var(--sand);font-weight:700;font-size:.92rem}
+.skillchip .ar{font-family:var(--kufi);font-weight:600}
+.instr{font-size:1.18rem;font-weight:500;margin:12px 0 8px;line-height:1.5}
+.passage{background:#FFF8EC;border:1.5px solid var(--line);border-inline-start:5px solid var(--sand);border-radius:12px;padding:14px 16px;font-size:1.45rem;line-height:2.15;margin:10px 0 14px;text-align:right}
+.q-ar{font-size:1.9rem;line-height:1.9;text-align:center;margin:10px 0 14px;padding:10px;background:#FFFDF9;border-radius:12px}
+.q-ar u{text-decoration-color:var(--sand);text-decoration-thickness:2px;text-underline-offset:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.wide{grid-template-columns:1fr}
+.opt{text-align:center;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#FFFDF9;cursor:pointer;font-size:1.45rem;line-height:1.6;color:var(--ink);transition:border-color .15s,background .15s}
+.opt.lat{font-family:var(--ui-en);font-size:1.3rem;direction:ltr}
+.opt.ar-o{font-size:1.5rem}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.idk{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;font-size:1rem;cursor:pointer;padding:8px}
+.idk[aria-pressed="true"]{color:var(--teal);font-weight:700}
+/* result */
+.badge{display:flex;align-items:center;gap:16px}
+.medal{flex:none;width:104px;height:104px;border-radius:26px;display:grid;place-items:center;text-align:center;color:#fff;background:var(--lc);box-shadow:0 12px 24px -10px var(--lc)}
+.medal b{display:block;font-family:var(--en-serif);font-size:2.1rem;line-height:1}
+.medal span{display:block;font-family:var(--kufi);font-size:1rem;margin-top:4px}
+.badge .lv{font-size:1.05rem;line-height:1.55}
+.badge .lv .ar{display:block;font-family:var(--kufi);font-weight:700;font-size:1.5rem;color:var(--lc)}
+.scale{display:flex;gap:4px;margin:16px 0 4px}
+.scale span{flex:1;text-align:center;font-size:.85rem;font-weight:700;padding:6px 0;border-radius:8px;background:var(--stone);color:var(--muted)}
+.scale span.on{background:var(--lc);color:#fff}
+ul.can{margin:8px 0 0;padding-inline-start:22px;line-height:1.7}
+.sk{margin:12px 0}
+.sk .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
+.sk .top .ar{font-family:var(--kufi);font-weight:600;color:var(--muted);font-size:.95rem}
+.sk .bar{height:14px;border-radius:9px;background:var(--stone);overflow:hidden;margin:6px 0 3px}
+.sk .bar i{display:block;height:100%;border-radius:9px}
+.sk .st{font-size:.92rem;font-weight:700}
+.focus{list-style:none;margin:6px 0 0;padding:0}
+.focus li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px dashed var(--line)}
+.focus li:first-child{border-top:0}
+.focus .nm{line-height:1.45}
+.focus .nm .ar{display:block;font-family:var(--kufi);color:var(--muted);font-size:.95rem}
+.focus a{flex:none;text-decoration:none;font-weight:700;color:var(--teal);border:1.5px solid var(--teal);border-radius:10px;padding:6px 10px;font-size:.9rem;text-align:center;line-height:1.35}
+.focus a .ar{display:block;font-family:var(--kufi);font-weight:600;font-size:.85rem}
+.sig{text-align:center;color:var(--muted);margin-top:26px;font-size:1rem}
+.sig b{font-family:var(--kufi)}
+.printhead{display:none}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.ptitle .ar{font-size:1.75rem}.q-ar{font-size:1.65rem}.badge{flex-direction:column;text-align:center}}
+@media print{
+  .ptop,.noprint,.bigbtn,.idk{display:none!important}
+  body{background:#fff;font-size:15px}
+  .card{box-shadow:none;break-inside:avoid;padding:12px 14px;margin:8px 0}
+  .printhead{display:block;text-align:center;margin-bottom:6px}
+  .medal,.scale span.on,.sk .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script>try{var u=localStorage.getItem('ar-placement-ui');if(!u){var n=(navigator.language||'').toLowerCase();u=n.indexOf('fr')===0?'fr':'en';}document.documentElement.setAttribute('data-ui',u);document.documentElement.lang=u;}catch(e){}</script>
+</head>
+<body>
+<header class="ptop">
+  <a class="home" href="../index.html"><svg viewBox="0 0 24 24"><path d="M12 3v12M12 4c3.5 2 5 5 5.5 9H12M12 6c-2.5 1.8-3.6 4.2-4 7h4"/><path d="M3.5 15.5h17l-2.5 3.5H6z"/></svg><span class="ar">مرافئ العربية</span></a>
+  <div class="lsw" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="fr">Français</button></div>
+</header>
+
+<main class="pwrap">
+  <div class="ptitle">
+    <span class="ar">اختبار تحديد المستوى</span>
+    <span class="sub"><span class="en">Arabic Placement Test</span><span class="fr">Test de positionnement en arabe</span></span>
+  </div>
+
+  <!-- ===== start ===== -->
+  <section id="start">
+    <div class="card">
+      <h2><span class="en">Find your level</span><span class="fr">Trouvez votre niveau</span><span class="ar">اعرف مستواك</span></h2>
+      <p><span class="en">This test adapts to you: when you answer well, the questions get harder; when you find them hard, they get easier. In about 15 to 30 questions it finds your level on the international scale (CEFR, from Pre-A1 to C1) and shows the skills you should focus on.</span><span class="fr">Ce test s’adapte à vous : quand vous réussissez, les questions deviennent plus difficiles ; quand elles vous paraissent dures, elles deviennent plus faciles. En 15 à 30 questions environ, il situe votre niveau sur l’échelle internationale (CECRL, de Pré-A1 à C1) et indique les compétences à travailler.</span></p>
+      <div class="facts">
+        <div class="fact"><b><span class="en">10–25 minutes</span><span class="fr">10 à 25 minutes</span></b><span class="en">No time limit. Take your time.</span><span class="fr">Pas de limite de temps. Prenez votre temps.</span></div>
+        <div class="fact"><b><span class="en">5 skills</span><span class="fr">5 compétences</span></b><span class="en">Script, vocabulary, grammar, reading, real-life language</span><span class="fr">Écriture, vocabulaire, grammaire, lecture, langue en situation</span></div>
+        <div class="fact"><b><span class="en">Don’t guess</span><span class="fr">Ne devinez pas</span></b><span class="en">If you don’t know, tap “I don’t know”. Guessing makes the result less accurate.</span><span class="fr">Si vous ne savez pas, touchez « Je ne sais pas ». Deviner rend le résultat moins précis.</span></div>
+        <div class="fact"><b><span class="en">No dictionary</span><span class="fr">Sans dictionnaire</span></b><span class="en">Answer on your own, so the result shows your real level.</span><span class="fr">Répondez seul, pour que le résultat montre votre vrai niveau.</span></div>
+      </div>
+      <p class="note"><span class="en">Listening and speaking are not measured here yet; a teacher can assess them in a short conversation.</span><span class="fr">L’écoute et l’expression orale ne sont pas encore évaluées ici ; un enseignant peut les évaluer lors d’une courte conversation.</span></p>
+    </div>
+    <div class="card">
+      <h2><span class="en">Where do we start?</span><span class="fr">Par où commencer ?</span><span class="ar">من أين نبدأ؟</span></h2>
+      <p class="note"><span class="en">Choose the sentence closest to you. It only sets the first question; the test finds your level by itself.</span><span class="fr">Choisissez la phrase qui vous ressemble le plus. Elle ne fixe que la première question ; le test trouve votre niveau tout seul.</span></p>
+      <div class="choices" id="startOpts"></div>
+      <label class="field"><span class="en">Your name (optional, for your printed result)</span><span class="fr">Votre nom (facultatif, pour le résultat imprimé)</span><input id="nm" type="text" autocomplete="name" maxlength="60"></label>
+      <button class="bigbtn" id="go" disabled><span class="en">Start the test</span><span class="fr">Commencer le test</span></button>
+    </div>
+  </section>
+
+  <!-- ===== question ===== -->
+  <section id="quiz" hidden>
+    <div class="card">
+      <div class="prog"><span id="qn"></span><div class="bar"><i id="fill"></i></div></div>
+      <div class="skillchip" id="chip"></div>
+      <div id="psg"></div>
+      <div class="instr" id="ins"></div>
+      <div class="q-ar" id="stem"></div>
+      <div class="opts" id="opts"></div>
+      <button class="idk" id="idk" type="button" aria-pressed="false"><span class="en">I don’t know</span><span class="fr">Je ne sais pas</span></button>
+      <button class="bigbtn" id="next" disabled><span class="en">Next</span><span class="fr">Suivant</span></button>
+    </div>
+  </section>
+
+  <!-- ===== result ===== -->
+  <section id="result" hidden></section>
+</main>
+
+<script src="bank.js"></script>
+<script>
+(function(){
+  var PT=window.PT, root=document.documentElement;
+  var $=function(id){return document.getElementById(id)};
+  function ui(){return root.getAttribute('data-ui')||'en'}
+  function setUI(l){root.setAttribute('data-ui',l);root.lang=l;try{localStorage.setItem('ar-placement-ui',l)}catch(e){}
+    document.querySelectorAll('.lsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});}
+  document.querySelectorAll('.lsw button').forEach(function(b){b.onclick=function(){setUI(b.dataset.l)}});
+  setUI(ui());
+  function bi(o){return '<span class="en">'+o.en+'</span><span class="fr">'+o.fr+'</span>'}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  // ---------- start ----------
+  var STARTS=[
+    [0,{en:'I have never studied Arabic, or I am still learning the letters.',fr:'Je n’ai jamais étudié l’arabe, ou j’apprends encore les lettres.'}],
+    [1,{en:'I can read simple words and know some basic phrases.',fr:'Je sais lire des mots simples et connais quelques expressions de base.'}],
+    [2,{en:'I can read short texts and talk about daily life.',fr:'Je sais lire des textes courts et parler de la vie quotidienne.'}],
+    [3,{en:'I read and write Arabic fairly comfortably.',fr:'Je lis et j’écris l’arabe assez facilement.'}]
+  ];
+  var startLevel=null;
+  $('startOpts').innerHTML=STARTS.map(function(s){return '<button type="button" class="choice" data-l="'+s[0]+'" aria-pressed="false"><i></i><span>'+bi(s[1])+'</span></button>'}).join('');
+  $('startOpts').querySelectorAll('.choice').forEach(function(b){b.onclick=function(){
+    startLevel=+b.dataset.l;$('startOpts').querySelectorAll('.choice').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('go').disabled=false;}});
+
+  // ---------- adaptive engine ----------
+  // Each level is tried in a stage of 6 items. 5–6 right: level passed; 0–3: not passed;
+  // exactly 4: 4 more items at the same level, and 7 of 10 passes. The test moves up after a pass
+  // and down after a miss, and stops when a passed level sits right under a missed one.
+  var res={}, log=[], queue=[], stage=null, cur=null, picked=null, name='';
+  function itemsAt(L){return PT.BANK.filter(function(x){return x.l===L})}
+  function buildStage(L){
+    var pool=shuffle(itemsAt(L)), out=[];
+    var pIds={};pool.forEach(function(x){if(x.p)pIds[x.p]=1});
+    var pid=Object.keys(pIds)[0];
+    if(pid){out=pool.filter(function(x){return x.p===pid}).slice(0,2);}
+    var rest=pool.filter(function(x){return out.indexOf(x)<0&&!x.p});
+    var extra=pool.filter(function(x){return out.indexOf(x)<0&&x.p});
+    // skill variety: take one per skill in turn
+    var bySkill={};rest.forEach(function(x){(bySkill[x.s]=bySkill[x.s]||[]).push(x)});
+    var order=[];var ks=shuffle(Object.keys(bySkill));
+    while(ks.some(function(k){return bySkill[k].length})){ks.forEach(function(k){if(bySkill[k].length)order.push(bySkill[k].shift())})}
+    var used={};out.forEach(function(x){used[x.s]=1});
+    order.sort(function(a,b){return (used[a.s]?1:0)-(used[b.s]?1:0)});
+    while(out.length<6&&order.length)out.push(order.shift());
+    var more=order.concat(extra).slice(0,4);
+    return {L:L,a:out,b:more,phase:'a',right:0,done:0};
+  }
+  function startLevelStage(L){stage=buildStage(L);queue=stage.a.slice();}
+  function nextItem(){
+    if(!queue.length){
+      if(stage.phase==='a'){
+        if(stage.right>=5)return settle(true);
+        if(stage.right<=3)return settle(false);
+        stage.phase='b';queue=stage.b.slice();
+        if(!queue.length)return settle(false);
+      } else return settle(stage.right>=7);
+    }
+    cur=queue.shift();show(cur);
+  }
+  function settle(pass){
+    var L=stage.L;res[L]=pass?'pass':'fail';
+    if(pass){
+      if(L===5)return finish(5);
+      if(res[L+1]==='fail')return finish(L);
+      startLevelStage(L+1);
+    } else {
+      if(L===0)return finish(0,true);
+      if(res[L-1]==='pass')return finish(L-1);
+      startLevelStage(L-1);
+    }
+    nextItem();
+  }
+
+  // ---------- question screen ----------
+  function show(it){
+    picked=null;$('next').disabled=true;$('idk').setAttribute('aria-pressed','false');
+    var n=log.length+1;
+    $('qn').innerHTML='<span class="en">Question '+n+'</span><span class="fr">Question '+n+'</span>';
+    $('fill').style.width=Math.min(95,Math.round(log.length/24*100))+'%';
+    var sk=PT.SKILLS[it.s];
+    $('chip').innerHTML=bi(sk)+'<span class="ar">'+sk.ar+'</span>';
+    $('psg').innerHTML=it.p?'<div class="passage" lang="ar">'+PT.PASSAGES[it.p]+'</div>':'';
+    $('ins').innerHTML=bi(it.i);
+    $('stem').innerHTML=it.q||'';$('stem').style.display=it.q?'':'none';
+    var opts=shuffle(it.o.map(function(o,k){return {o:o,k:k}}));
+    var long=it.o.some(function(o){return typeof o==='string'&&o.length>22});
+    $('opts').className='opts'+(long?' wide':'');
+    $('opts').innerHTML=opts.map(function(x){
+      var lab=typeof x.o==='string'?esc(x.o):bi(x.o);
+      var cls=typeof x.o==='string'&&!it.latin?'opt ar-o':'opt lat';
+      return '<button type="button" class="'+cls+'" data-k="'+x.k+'" aria-pressed="false"'+(cls==='opt ar-o'?' lang="ar"':'')+'>'+lab+'</button>';
+    }).join('');
+    $('opts').querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function pick(k){picked=k;$('next').disabled=false;
+    $('opts').querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false')});
+    $('idk').setAttribute('aria-pressed',k===-1?'true':'false');}
+  $('idk').onclick=function(){pick(-1)};
+  $('next').onclick=function(){
+    if(picked===null)return;
+    var ok=picked===0;
+    log.push({l:cur.l,s:cur.s,t:cur.t,ok:ok,idk:picked===-1});
+    if(ok)stage.right++;stage.done++;
+    nextItem();
+  };
+  $('go').onclick=function(){
+    name=($('nm').value||'').trim();
+    $('start').hidden=true;$('quiz').hidden=false;
+    startLevelStage(startLevel);nextItem();
+  };
+
+  // ---------- result ----------
+  function finish(L,beginner){
+    $('quiz').hidden=true;
+    var LV=PT.LEVELS[L];
+    // skill profile
+    var sk={};log.forEach(function(r){var s=sk[r.s]=sk[r.s]||{n:0,r:0};s.n++;if(r.ok)s.r++});
+    // focus: gaps at or below the level, and next steps just above it
+    var gaps=[],next=[],seen={};
+    log.slice().sort(function(a,b){return a.l-b.l}).forEach(function(r){
+      if(r.ok||seen[r.t])return;seen[r.t]=1;
+      (r.l<=L&&!beginner?gaps:next).push(r.t);
+    });
+    if(beginner){next=['letters','vowels','joining','greet','basicw'].filter(function(t){return next.indexOf(t)<0}).concat(next).slice(0,5);}
+    var date=new Date();
+    try{localStorage.setItem('ar-placement',JSON.stringify({level:L,code:LV.code,beginner:!!beginner,date:date.toISOString(),
+      skills:Object.keys(sk).reduce(function(o,k){o[k]=Math.round(sk[k].r/sk[k].n*100);return o},{}),gaps:gaps,next:next.slice(0,5),answered:log.length}))}catch(e){}
+
+    var h='';
+    h+='<div class="printhead"><b class="ar" style="font-size:1.4rem">مرافئ العربية · اختبار تحديد المستوى</b><br>'+(name?esc(name)+' · ':'')+date.toLocaleDateString(ui()==='fr'?'fr-FR':'en-GB')+'</div>';
+    h+='<div class="card" style="--lc:'+LV.c+'"><h2><span class="en">Your level</span><span class="fr">Votre niveau</span><span class="ar">مستواك</span></h2>';
+    h+='<div class="badge"><div class="medal"><b>'+LV.code+'</b><span>'+LV.ar+'</span></div><div class="lv">'+(name?'<b>'+esc(name)+'</b><br>':'')+bi({en:LV.en,fr:LV.fr})+
+       '<div class="note" style="margin-top:6px">ACTFL: '+LV.actfl+'</div></div></div>';
+    if(beginner)h+='<p class="note" style="margin-top:10px">'+bi({en:'Welcome aboard! Your journey starts with the letters and their sounds. That is the best place to begin.',fr:'Bienvenue à bord ! Votre voyage commence par les lettres et leurs sons. C’est le meilleur point de départ.'})+'</p>';
+    h+='<div class="scale">'+PT.LEVELS.map(function(x,i){return '<span'+(i===L?' class="on"':'')+'>'+x.code+'</span>'}).join('')+'</div>';
+    h+='<h3 style="margin:16px 0 0;font-size:1.1rem">'+bi({en:'What you can do',fr:'Ce que vous savez faire'})+'</h3><ul class="can">'+LV.can.map(function(c){return '<li>'+bi(c)+'</li>'}).join('')+'</ul></div>';
+
+    h+='<div class="card"><h2><span class="en">Your skills</span><span class="fr">Vos compétences</span><span class="ar">مهاراتك</span></h2>';
+    h+='<p class="note">'+bi({en:'Each skill is compared with your overall level: the bar shows how many of its questions you answered correctly.',fr:'Chaque compétence est comparée à votre niveau global : la barre montre combien de ses questions vous avez réussies.'})+'</p>';
+    var ST={
+      strong:{c:'#3B7A39',t:{en:'Ahead of your level',fr:'Au-dessus de votre niveau'}},
+      ok:{c:'#2C7A6E',t:{en:'At your level',fr:'À votre niveau'}},
+      next:{c:'#A26F1C',t:{en:'Your next step',fr:'Votre prochaine étape'}},
+      focus:{c:'#B03A2B',t:{en:'Below your level: focus here',fr:'Sous votre niveau : à travailler en priorité'}},
+      few:{c:'#B9A890',t:{en:'Not enough questions to judge',fr:'Pas assez de questions pour juger'}}};
+    ['script','vocab','grammar','reading','usage'].forEach(function(k){
+      var s=sk[k],S=PT.SKILLS[k];if(!s)return;
+      var lo={n:0,r:0},hi={n:0,r:0};
+      log.forEach(function(r){if(r.s!==k)return;var b=(r.l<=L&&!beginner)?lo:hi;b.n++;if(r.ok)b.r++;});
+      var p=Math.round(s.r/s.n*100), st;
+      if(s.n<2)st='few';
+      else if(lo.n&&lo.r/lo.n<0.6)st='focus';
+      else if(hi.n&&hi.r/hi.n>=0.5)st='strong';
+      else if(lo.n)st='ok';
+      else st='next';
+      h+='<div class="sk"><div class="top"><span>'+bi(S)+'</span><span class="ar">'+S.ar+'</span></div><div class="bar"><i style="width:'+Math.max(p,4)+'%;background:'+ST[st].c+'"></i></div><div class="st" style="color:'+ST[st].c+'">'+bi(ST[st].t)+' · '+s.r+'/'+s.n+'</div></div>';
+    });
+    h+='</div>';
+
+    function list(tags){return '<ul class="focus">'+tags.slice(0,5).map(function(t){var T=PT.TAGS[t],H=PT.HARBOURS[T.go];
+      return '<li><span class="nm">'+bi(T)+'<span class="ar">'+T.ar+'</span></span><a class="noprint" href="../'+T.go+'/index.html">'+bi(H)+'<span class="ar">'+H.ar+'</span></a></li>'}).join('')+'</ul>'}
+    h+='<div class="card"><h2><span class="en">Where to focus</span><span class="fr">Sur quoi vous concentrer</span><span class="ar">ما تحتاج إلى التركيز عليه</span></h2>';
+    if(gaps.length){h+='<h3 style="margin:8px 0 0;font-size:1.05rem;color:#B03A2B">'+bi({en:'1. Close these gaps first (they belong to your level or below)',fr:'1. Comblez d’abord ces lacunes (elles relèvent de votre niveau ou en dessous)'})+'</h3>'+list(gaps)}
+    if(next.length){h+='<h3 style="margin:14px 0 0;font-size:1.05rem;color:var(--teal)">'+bi(gaps.length?{en:'2. Then your next step up',fr:'2. Ensuite, votre prochaine étape'}:{en:'Your next step up',fr:'Votre prochaine étape'})+'</h3>'+list(next)}
+    if(!gaps.length&&!next.length)h+='<p>'+bi({en:'Excellent! You answered every question correctly. Keep reading widely: classical prose, poetry and the press.',fr:'Excellent ! Vous avez répondu juste à toutes les questions. Continuez à lire largement : prose classique, poésie et presse.'})+'</p>';
+    h+='<p class="note" style="margin-top:10px">'+bi({en:'Each button opens the harbour of this site that trains that point.',fr:'Chaque bouton ouvre le port de ce site qui entraîne ce point.'})+'</p></div>';
+
+    h+='<div class="card noprint"><p class="note" style="margin:0">'+bi({en:'This is a placement test: it gives a reliable starting point, not an official certificate. Your result is kept on this device only.',fr:'Ceci est un test de positionnement : il donne un point de départ fiable, pas un certificat officiel. Votre résultat est conservé sur cet appareil uniquement.'})+'</p>';
+    h+='<button class="bigbtn" id="pr">'+bi({en:'Print or save as PDF',fr:'Imprimer ou enregistrer en PDF'})+'</button>';
+    h+='<a class="bigbtn ghost" href="../compass/index.html">'+bi({en:'Plan my route (Road Map)',fr:'Planifier mon parcours (feuille de route)'})+'</a>';
+    h+='<button class="bigbtn ghost" id="again">'+bi({en:'Take the test again',fr:'Refaire le test'})+'</button></div>';
+    h+='<div class="sig">'+bi({en:'Prepared by',fr:'Préparé par'})+' <b class="ar">أحمد بن سالم</b> · Ahmed Ben Salim</div>';
+    $('result').innerHTML=h;$('result').hidden=false;
+    $('pr').onclick=function(){window.print()};
+    $('again').onclick=function(){location.reload()};
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+})();
+</script>
+</body>
+</html>
