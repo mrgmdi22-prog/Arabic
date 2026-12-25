@@ -251,13 +251,12 @@
 })();
 
 
-/* شريط اختيارات أحمد الموحّد: نسخة واحدة تُنسخ في كل موقع (step / rihla / arabic) */
+/* شريط اختيارات أحمد الموحّد: نسخة واحدة تُنسخ في كل موقع (step / arabic) */
 (function(){
   if(window.__ahs||window.top!==window)return; window.__ahs=1;
   var H=location.hostname;
   var SITES=[
     {h:'ahmedchoices.com',u:'https://ahmedchoices.com/',ar:'الرئيسية',en:'Home'},
-    {h:'rihla.ahmedchoices.com',u:'https://rihla.ahmedchoices.com/',ar:'رحلة التعلّم الذاتي',en:'Self-Learning Journey'},
     {h:'arabic.ahmedchoices.com',u:'https://arabic.ahmedchoices.com/',ar:'مرافئ العربية',en:'Arabic Harbours'},
     {h:'mrgmdi22-prog.github.io',u:'https://mrgmdi22-prog.github.io/English/',ar:'نادي الإنجليزية',en:'English Club'}
   ];
