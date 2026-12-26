@@ -120,6 +120,19 @@ html[data-lang="en"] .house b{font-family:var(--en-serif)}
       <p><span class="t-en">The throat letters, qāf and the heavy letters ṣ ḍ ṭ ẓ: where each sound is made, with a drawing of the mouth and throat.</span><span class="t-ar">حروف الحلق والقاف والحروف المفخّمة: مخرج كل صوت مع رسم مقطعي للفم والحلق.</span></p>
     </a>
   </div>
+  <h3 class="hgrp"><i data-ic="tent"></i><span class="t-en">Visiting Saudi Arabia</span><span class="t-ar">زائر السعودية</span></h3>
+  <div class="houses">
+    <a class="house" href="visitor/index.html" style="--c:#A26F1C;--t:#FBEFD8">
+      <span class="niche"><i data-ic="tent"></i></span>
+      <b><span class="t-en">Visitor’s Harbour</span><span class="t-ar">مرفأ الزائر</span></b>
+      <p><span class="t-en">Saudi words for every situation, places on the map, customs, and travel notes from the Ministry of Tourism.</span><span class="t-ar">كلمات سعودية لكل موقف، وأماكن على الخريطة، وعادات البلد، ودليل السفر من وزارة السياحة.</span></p>
+    </a>
+    <a class="house" href="talk/index.html" style="--c:#2C7A6E;--t:#E2F0EB">
+      <span class="niche"><i data-ic="dallah"></i></span>
+      <b><span class="t-en">Traveller’s Talk</span><span class="t-ar">محادثات السائح</span></b>
+      <p><span class="t-en">Conversations for visiting Saudi Arabia in Fusha and in the Saudi dialect: airport, hotel, souq, AlUla, the majlis, umrah and Madinah.</span><span class="t-ar">محادثات لزائر السعودية بالفصحى وباللهجة السعودية: المطار والفندق والسوق والعلا والمجلس والعمرة والمدينة.</span></p>
+    </a>
+  </div>
   <h3 class="hgrp"><i data-ic="cards"></i><span class="t-en">Words and speaking</span><span class="t-ar">الكلمات والمحادثة</span></h3>
   <div class="houses">
     <a class="house" href="vocab/index.html" style="--c:#3B7A39;--t:#E7F3E3">
@@ -131,11 +144,6 @@ html[data-lang="en"] .house b{font-family:var(--en-serif)}
       <span class="niche"><i data-ic="cards"></i></span>
       <b><span class="t-en">Common Words</span><span class="t-ar">ميدان الكلمات الشائعة</span></b>
       <p><span class="t-en">The most frequent words of today’s Arabic (Riyadh List), in units: learn, practise, read and test.</span><span class="t-ar">أكثر كلمات العربية المعاصرة شيوعاً (قائمة الرياض) في وحدات: تعرّف وتدرّب واقرأ واختبر.</span></p>
-    </a>
-    <a class="house" href="talk/index.html" style="--c:#2C7A6E;--t:#E2F0EB">
-      <span class="niche"><i data-ic="dallah"></i></span>
-      <b><span class="t-en">Traveller’s Talk</span><span class="t-ar">محادثات السائح</span></b>
-      <p><span class="t-en">Conversations for visiting Saudi Arabia in Fusha and in the Saudi dialect: airport, hotel, souq, AlUla, the majlis, umrah and Madinah.</span><span class="t-ar">محادثات لزائر السعودية بالفصحى وباللهجة السعودية: المطار والفندق والسوق والعلا والمجلس والعمرة والمدينة.</span></p>
     </a>
   </div>
   <h3 class="hgrp"><i data-ic="book"></i><span class="t-en">Reading</span><span class="t-ar">القراءة</span></h3>
@@ -208,6 +216,7 @@ html[data-lang="en"] .house b{font-family:var(--en-serif)}
 <script src="assets/dictation.js"></script>
 <script src="assets/vocab.js"></script>
 <script src="assets/ports.js"></script>
+<script src="assets/visitor.js"></script>
 <script src="assets/poems.js"></script>
 <script src="assets/riyadh-words.js"></script>
 <script src="assets/sentence-patterns.js"></script>
@@ -223,6 +232,7 @@ html[data-lang="en"] .house b{font-family:var(--en-serif)}
   POEMS.forEach(function(p){ stars += S.getStars('poem-' + p.id); });
   SP_PATTERNS.forEach(function(p){ stars += S.getStars('sp-' + p.id) + S.getStars('sp-' + p.id + '-h'); });
   RW_UNITS.forEach(function(u){ ['', '-p', '-m'].forEach(function(x){ stars += S.getStars('rw-' + u.n + x); }); });
+  ['sit'].concat(VISIT_PACKS.map(function(p){ return p.id; })).forEach(function(k){ stars += S.getStars('vis-' + k); });
   PORTS.forEach(function(p){ stars += S.getStars('port-' + p.id); try { if (localStorage.getItem('ar-port-' + p.id)) visited++; } catch(e) {} });
   document.getElementById('nPorts').textContent = visited; document.getElementById('tPorts').textContent = PORTS.length;
   document.getElementById('nRead').textContent = read; document.getElementById('nStars').textContent = stars;

@@ -37,7 +37,7 @@
 .ln .who{font-family:var(--kufi);font-size:.8rem;color:var(--muted)}
 .ln .fu,.ln .di{font-family:var(--text-ar);font-size:1.3rem;line-height:1.9;color:var(--ink)}
 .ln .di{color:#7A4A24}
-.ln .lab{font-family:var(--kufi);font-size:.72rem;border-radius:3px;padding:0 6px;margin-inline-end:6px;vertical-align:middle}
+.ln .lab{font-family:var(--kufi);font-size:.72rem;border-radius:3px;padding:0 6px;margin-left:8px;vertical-align:middle}
 .ln .fu .lab{background:#DDEBE6;color:#2C7A6E}
 .ln .di .lab{background:#F2DFC4;color:#7A4A24}
 .ln .tr{direction:ltr;text-align:left;font-family:var(--ui-en);font-size:.95rem;color:#7A6A58}
@@ -86,8 +86,8 @@
   function line(t, x, i){
     var r = t.roles[x.who], n = i + 1;
     return '<div class="ln ' + x.who + '"><div class="who">' + S.bi(r[1], r[0]) + '</div>' +
-      '<div class="fu"><span class="lab">' + S.t('Fusha', 'فصحى') + '</span>' + x.f + S.audioBtn('t/' + t.id + '/f' + n, '', 'round') + '</div>' +
-      '<div class="di"><span class="lab">' + S.t('Saudi', 'لهجة') + '</span>' + x.d + S.audioBtn('t/' + t.id + '/d' + n, '', 'round') + '</div>' +
+      '<div class="fu"><span class="lab">' + S.t('Fusha', 'فصحى') + '</span> ' + x.f + S.audioBtn('t/' + t.id + '/f' + n, '', 'round') + '</div>' +
+      '<div class="di"><span class="lab">' + S.t('Saudi', 'لهجة') + '</span> ' + x.d + S.audioBtn('t/' + t.id + '/d' + n, '', 'round') + '</div>' +
       '<div class="tr">' + S.esc(x.tr) + '</div><div class="en">' + S.esc(x.en) + '</div></div>';
   }
   function draw(){

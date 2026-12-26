@@ -174,5 +174,93 @@ window.TALKS = [
     { who: 't', f: 'كَمْ يَبْعُدُ عَنِ المَسْجِدِ النَّبَوِيِّ؟', d: 'كم يبعد عن الحرم؟', tr: 'kam yibʿid ʿan al-ḥaram?', en: 'How far is it from the Prophet’s Mosque?' },
     { who: 'l', f: 'نَحْوَ ثَلَاثَةِ كِيلُومِتْرَاتٍ، وَيُمْكِنُكِ المَشْيُ فِي طَرِيقِ قُبَاءَ.', d: 'تقريباً ثلاثة كيلو، وتقدرين تمشين في ممشى قباء.', tr: 'taqrīban thalātha kīlo, w-tigdirīn timshīn fi mamsha gubāʾ.', en: 'About three kilometres, and you can walk along the Quba walkway.' }
   ],
-  tip: { ar: '«ترى» في اللهجة كلمة تنبيه معناها: اعلم أنّ…', en: '«Tara» in the dialect means “you know…, note that…”.' } }
+  tip: { ar: '«ترى» في اللهجة كلمة تنبيه معناها: اعلم أنّ…', en: '«Tara» in the dialect means “you know…, note that…”.' } },
+
+{ id: 'sim', cat: 'basics', ar: 'شِرَاءُ شَرِيحَةِ جَوَّالٍ', en: 'Buying a SIM card', roles: { t: ['سائحة', 'Visitor'], l: ['موظف المتجر', 'Shop assistant'] },
+  lines: [
+    { who: 't', f: 'أُرِيدُ شَرِيحَةً لِلسُّيَّاحِ مِنْ فَضْلِكَ.', d: 'أبغى شريحة للسياح لو سمحت.', tr: 'abgha sharīḥa lis-suyyāḥ law samaḥt.', en: 'I would like a visitor SIM card, please.' },
+    { who: 'l', f: 'أَهْلاً بِكِ. كَمْ يَوْماً سَتَبْقَيْنَ؟', d: 'حيّاك الله. كم يوم بتجلسين؟', tr: 'ḥayyāk allāh. kam yōm bitijlisīn?', en: 'Welcome. How many days will you stay?' },
+    { who: 't', f: 'أُسْبُوعَيْنِ، وَأَحْتَاجُ إِلَى الإِنْتَرْنِتْ كَثِيراً.', d: 'أسبوعين، وأحتاج نت كثير.', tr: 'usbūʿēn, w-aḥtāj nit kathīr.', en: 'Two weeks, and I need a lot of internet.' },
+    { who: 'l', f: 'هَذِهِ البَاقَةُ مُنَاسِبَةٌ لَكِ. أَعْطِينِي الجَوَازَ مِنْ فَضْلِكِ.', d: 'هذي الباقة تناسبك. عطيني الجواز لو سمحتي.', tr: 'hādhi l-bāga tnāsbik. ʿaṭīni l-jawāz law samaḥti.', en: 'This package suits you. Give me your passport, please.' },
+    { who: 't', f: 'تَفَضَّلْ. هَلْ تَعْمَلُ الآنَ؟', d: 'تفضل. تشتغل الحين؟', tr: 'tfaḍḍal. tishtaghil al-ḥīn?', en: 'Here you are. Does it work now?' },
+    { who: 'l', f: 'نَعَمْ، بَعْدَ خَمْسِ دَقَائِقَ.', d: 'إيه، بعد خمس دقايق.', tr: 'ēh, baʿd khams dagāyig.', en: 'Yes, in five minutes.' }
+  ],
+  tip: { ar: '«تشتغل» في اللهجة تقال للناس وللأجهزة: الجوال يشتغل، وأخي يشتغل في الرياض.', en: '«Yishtaghil» (to work) is used for people and for machines alike.' } },
+
+{ id: 'train', cat: 'move', ar: 'فِي مَحَطَّةِ القِطَارِ', en: 'At the train station', roles: { t: ['مسافر', 'Traveller'], l: ['موظفة التذاكر', 'Ticket clerk'] },
+  lines: [
+    { who: 't', f: 'أُرِيدُ تَذْكِرَتَيْنِ إِلَى الهُفُوفِ مِنْ فَضْلِكِ.', d: 'أبغى تذكرتين للهفوف لو سمحتي.', tr: 'abgha tadhkirtēn lil-hufūf law samaḥti.', en: 'Two tickets to Hofuf, please.' },
+    { who: 'l', f: 'ذَهَاباً فَقَطْ أَمْ ذَهَاباً وَإِيَاباً؟', d: 'روحة بس ولا روحة ورجعة؟', tr: 'rōḥa bass walla rōḥa w-rajʿa?', en: 'One way, or return?' },
+    { who: 't', f: 'ذَهَاباً وَإِيَاباً. مَتَى يَتَحَرَّكُ القِطَارُ؟', d: 'روحة ورجعة. متى يمشي القطار؟', tr: 'rōḥa w-rajʿa. mita yimshi l-giṭār?', en: 'Return. When does the train leave?' },
+    { who: 'l', f: 'فِي التَّاسِعَةِ وَالنِّصْفِ، مِنَ الرَّصِيفِ الثَّانِي.', d: 'الساعة تسع ونص، من الرصيف الثاني.', tr: 'as-sāʿa tisʿ w-nuṣṣ, min ar-raṣīf ath-thāni.', en: 'At half past nine, from platform two.' },
+    { who: 't', f: 'هَلْ يُوجَدُ مَكَانٌ لِلْحَقَائِبِ؟', d: 'فيه مكان للشنط؟', tr: 'fīh makān lish-shinaṭ?', en: 'Is there a place for the bags?' },
+    { who: 'l', f: 'نَعَمْ، عِنْدَ بَابِ العَرَبَةِ. رِحْلَةً سَعِيدَةً.', d: 'إيه، عند باب العربة. توصلون بالسلامة.', tr: 'ēh, ʿind bāb al-ʿaraba. tōṣalūn bis-salāma.', en: 'Yes, by the carriage door. Have a safe trip.' }
+  ],
+  tip: { ar: '«توصل بالسلامة» دعاء للمسافر، والرد: «الله يسلمك».', en: '«Tōṣal bis-salāma» (may you arrive safely) is said to a traveller; answer «allāh yisallimak».' } },
+
+{ id: 'car', cat: 'move', ar: 'اسْتِئْجَارُ سَيَّارَةٍ', en: 'Renting a car', roles: { t: ['سائح', 'Visitor'], l: ['موظف التأجير', 'Rental agent'] },
+  lines: [
+    { who: 't', f: 'أُرِيدُ أَنْ أَسْتَأْجِرَ سَيَّارَةً لِثَلَاثَةِ أَيَّامٍ.', d: 'أبغى أستأجر سيارة ثلاثة أيام.', tr: 'abgha astaʾjir sayyāra thalāthat ayyām.', en: 'I want to rent a car for three days.' },
+    { who: 'l', f: 'هَلْ مَعَكَ رُخْصَةُ قِيَادَةٍ؟', d: 'معك رخصة؟', tr: 'maʿak rukhṣa?', en: 'Do you have a driving licence?' },
+    { who: 't', f: 'نَعَمْ، تَفَضَّلْ. هَلِ التَّأْمِينُ دَاخِلٌ فِي السِّعْرِ؟', d: 'إيه، تفضل. التأمين داخل في السعر؟', tr: 'ēh, tfaḍḍal. at-taʾmīn dākhil fi s-siʿr?', en: 'Yes, here you are. Is insurance included in the price?' },
+    { who: 'l', f: 'نَعَمْ. وَأَرْجِعِ السَّيَّارَةَ وَخَزَّانُ الوَقُودِ مُمْتَلِئٌ.', d: 'إيه. بس رجّعها مفوّلة بنزين.', tr: 'ēh. bass rajjiʿha mfawwila banzīn.', en: 'Yes. Just bring it back with a full tank.' },
+    { who: 't', f: 'هَلِ الطَّرِيقُ إِلَى الجَبَلِ صَعْبٌ؟', d: 'طريق الجبل صعب؟', tr: 'ṭarīg al-jabal ṣaʿb?', en: 'Is the mountain road difficult?' },
+    { who: 'l', f: 'فِيهِ مُنْعَطَفَاتٌ كَثِيرَةٌ، فَلَا تُسْرِعْ.', d: 'فيه لفّات كثيرة، لا تسرع.', tr: 'fīh laffāt kathīra, la tisriʿ.', en: 'It has many bends, so do not drive fast.' }
+  ],
+  tip: { ar: '«فوّل» تعني املأ الخزان، وتقولها لعامل محطة الوقود.', en: 'At the petrol station say «fawwil» (from English “full”): fill it up.' } },
+
+{ id: 'guide', cat: 'tour', ar: 'مَعَ المُرْشِدِ السِّيَاحِيِّ', en: 'With a licensed tour guide', roles: { t: ['سائحة', 'Visitor'], l: ['مرشد سياحي', 'Tour guide'] },
+  lines: [
+    { who: 'l', f: 'أَهْلاً بِكُمْ، أَنَا مُرْشِدُكُمُ اليَوْمَ، وَهَذِهِ رُخْصَتِي.', d: 'حيّاكم الله، أنا مرشدكم اليوم، وهذي رخصتي.', tr: 'ḥayyākum allāh, ana murshidkum al-yōm, w-hādhi rukhṣati.', en: 'Welcome. I am your guide today, and this is my licence.' },
+    { who: 't', f: 'كَمْ سَاعَةً تَسْتَغْرِقُ الجَوْلَةُ؟', d: 'كم ساعة الجولة؟', tr: 'kam sāʿa l-jōla?', en: 'How many hours is the tour?' },
+    { who: 'l', f: 'ثَلَاثَ سَاعَاتٍ، وَنَسْتَرِيحُ فِي مُنْتَصَفِهَا.', d: 'ثلاث ساعات، ونرتاح في النص.', tr: 'thalāth sāʿāt, w-nirtāḥ fi n-nuṣṣ.', en: 'Three hours, and we rest in the middle.' },
+    { who: 't', f: 'وَمَاذَا نَحْتَاجُ مَعَنَا؟', d: 'ووش نحتاج معنا؟', tr: 'w-wish niḥtāj maʿna?', en: 'And what do we need with us?' },
+    { who: 'l', f: 'مَاءً وَقُبَّعَةً وَحِذَاءً مُرِيحاً.', d: 'موية وكاب وجزمة مريحة.', tr: 'mōya w-kāb w-jazma murīḥa.', en: 'Water, a cap and comfortable shoes.' },
+    { who: 't', f: 'مُمْتَازٌ، هَيَّا بِنَا!', d: 'ممتاز، يلا!', tr: 'mumtāz, yalla!', en: 'Excellent, let’s go!' }
+  ],
+  tip: { ar: 'يعلّق المرشد المرخّص رخصته على صدره في أثناء الجولة.', en: 'A licensed guide wears the licence on the chest during the tour.' } },
+
+{ id: 'photo', cat: 'tour', ar: 'الاسْتِئْذَانُ قَبْلَ التَّصْوِيرِ', en: 'Asking before a photo', roles: { t: ['سائح', 'Visitor'], l: ['حِرَفي', 'Craftsman'] },
+  lines: [
+    { who: 't', f: 'السَّلَامُ عَلَيْكُمْ. عَمَلُكَ جَمِيلٌ!', d: 'السلام عليكم. شغلك حلو، ما شاء الله!', tr: 'as-salāmu ʿalaykum. shughlak ḥilu, mā shāʾ allāh!', en: 'Hello. Your work is beautiful!' },
+    { who: 'l', f: 'وَعَلَيْكُمُ السَّلَامُ، شُكْراً لَكَ.', d: 'وعليكم السلام، الله يسلمك.', tr: 'wa ʿalaykum as-salām, allāh yisallimak.', en: 'Hello, thank you.' },
+    { who: 't', f: 'هَلْ يُمْكِنُنِي أَنْ أُصَوِّرَكَ وَأَنْتَ تَعْمَلُ؟', d: 'ممكن أصورك وإنت تشتغل؟', tr: 'mumkin aṣawwrak w-inta tishtaghil?', en: 'May I take your photo while you work?' },
+    { who: 'l', f: 'صَوِّرْ يَدَيَّ وَالعَمَلَ، وَلَكِنْ لَا تُصَوِّرْ وَجْهِي.', d: 'صوّر يديني والشغل، بس لا تصوّر وجهي.', tr: 'ṣawwir yidēni w-ash-shughl, bass la tṣawwir wajhi.', en: 'Photograph my hands and the work, but not my face.' },
+    { who: 't', f: 'بِكُلِّ سُرُورٍ. انْظُرْ، هَلْ تُعْجِبُكَ الصُّورَةُ؟', d: 'أبشر. شوف، عجبتك الصورة؟', tr: 'abshir. shūf, ʿajabatk aṣ-ṣūra?', en: 'With pleasure. Look, do you like the picture?' },
+    { who: 'l', f: 'جَمِيلَةٌ جِدّاً، سَلِمَتْ يَدَاكَ.', d: 'حلوة مرة، تسلم يدك.', tr: 'ḥilwa marra, tislam yaddak.', en: 'Very beautiful, bless your hands.' }
+  ],
+  tip: { ar: '«تسلم يدك» تقال لمن صنع شيئاً جميلاً: طعاماً أو صورة أو عملاً يدوياً.', en: 'Say «tislam yaddak» (bless your hand) to anyone who made something good: food, a picture or a craft.' } },
+
+{ id: 'prayer', cat: 'tour', ar: 'وَقْتُ الصَّلَاةِ', en: 'The shop closes for prayer', roles: { t: ['سائحة', 'Visitor'], l: ['صاحب المتجر', 'Shopkeeper'] },
+  lines: [
+    { who: 'l', f: 'عَفْواً، سَنُغْلِقُ الآنَ لِلصَّلَاةِ.', d: 'المعذرة، بنقفل الحين للصلاة.', tr: 'al-maʿdhira, bnagfil al-ḥīn liṣ-ṣalāh.', en: 'Excuse me, we are closing now for prayer.' },
+    { who: 't', f: 'لَا بَأْسَ. مَتَى تَفْتَحُونَ؟', d: 'عادي. متى تفتحون؟', tr: 'ʿādi. mita tiftaḥūn?', en: 'No problem. When do you open?' },
+    { who: 'l', f: 'بَعْدَ نَحْوِ ثُلْثِ سَاعَةٍ.', d: 'بعد ثلث ساعة تقريباً.', tr: 'baʿd thilth sāʿa taqrīban.', en: 'In about twenty minutes.' },
+    { who: 't', f: 'هَلْ يُمْكِنُنِي أَنْ أَنْتَظِرَ هُنَا؟', d: 'أقدر أنتظر هنا؟', tr: 'agdar antiẓir hina?', en: 'Can I wait here?' },
+    { who: 'l', f: 'نَعَمْ، تَفَضَّلِي اجْلِسِي فِي الظِّلِّ.', d: 'إيه، تفضلي اجلسي في الظل.', tr: 'ēh, tfaḍḍali ijlisi fi ẓ-ẓill.', en: 'Yes, please sit in the shade.' },
+    { who: 't', f: 'شُكْراً، تَقَبَّلَ اللَّهُ.', d: 'مشكور، تقبّل الله.', tr: 'mashkūr, tgabbal allāh.', en: 'Thank you. May God accept your prayer.' }
+  ],
+  tip: { ar: '«ثلث ساعة» تعني عشرين دقيقة، وهي كثيرة الاستعمال في الحديث عن الوقت.', en: '«Thilth sāʿa» (a third of an hour) is the usual way to say twenty minutes.' } },
+
+{ id: 'dhiain', cat: 'tour', ar: 'فِي قَرْيَةِ ذِي عَيْنٍ', en: 'At Dhi Ain village, Al-Baha', roles: { t: ['سائح', 'Visitor'], l: ['رجل من القرية', 'Man of the village'] },
+  lines: [
+    { who: 't', f: 'مَا أَجْمَلَ هَذِهِ القَرْيَةَ! مِمَّ بُنِيَتْ بُيُوتُهَا؟', d: 'القرية حلوة مرة! من إيش بنوا البيوت؟', tr: 'al-garya ḥilwa marra! min ēsh banaw l-byūt?', en: 'How beautiful this village is! What are its houses built of?' },
+    { who: 'l', f: 'مِنَ الحَجَرِ، وَسُقُوفُهَا مِنْ خَشَبِ الشَّجَرِ.', d: 'من الحجر، والسقف من خشب الشجر.', tr: 'min al-ḥajar, w-as-sagf min khashab ash-shajar.', en: 'Of stone, and the roofs are of wood from the trees.' },
+    { who: 't', f: 'وَلِمَاذَا اسْمُهَا «ذِي عَيْنٍ»؟', d: 'وليش اسمها ذي عين؟', tr: 'w-lēsh ismaha dhī ʿayn?', en: 'And why is it called “Dhi Ain”?' },
+    { who: 'l', f: 'لِأَنَّ فِيهَا عَيْنَ مَاءٍ تَجْرِي طُولَ السَّنَةِ.', d: 'عشان فيها عين موية تجري طول السنة.', tr: 'ʿashān fīha ʿēn mōya tijri ṭūl as-sana.', en: 'Because it has a spring that flows all year.' },
+    { who: 't', f: 'وَمَاذَا تَزْرَعُونَ؟', d: 'ووش تزرعون؟', tr: 'w-wish tizraʿūn?', en: 'And what do you grow?' },
+    { who: 'l', f: 'المَوْزَ وَالكَادِيَ وَالرَّيْحَانَ. ذُقْ هَذَا المَوْزَ!', d: 'الموز والكادي والريحان. ذق هالموز!', tr: 'al-mōz w-al-kādi w-ar-rīḥān. dhug hal-mōz!', en: 'Bananas, kadi (screw-pine) and basil. Taste this banana!' }
+  ],
+  tip: { ar: 'كلمة «عين» لها أكثر من معنى: عين الإنسان، وعين الماء.', en: 'The word «ʿayn» has more than one meaning: the eye you see with, and a spring of water.' } },
+
+{ id: 'desert', cat: 'tour', ar: 'لَيْلَةٌ تَحْتَ النُّجُومِ', en: 'A night under the stars', roles: { t: ['سائحة', 'Visitor'], l: ['صاحب المخيم', 'Camp host'] },
+  lines: [
+    { who: 'l', f: 'حَيَّاكُمُ اللَّهُ فِي المُخَيَّمِ. اجْلِسُوا عِنْدَ النَّارِ.', d: 'حيّاكم الله في المخيم. اقعدوا عند النار.', tr: 'ḥayyākum allāh fi l-mukhayyam. ugʿudu ʿind an-nār.', en: 'Welcome to the camp. Sit by the fire.' },
+    { who: 't', f: 'الجَوُّ بَارِدٌ، وَلَكِنَّ السَّمَاءَ رَائِعَةٌ!', d: 'الجو بارد، بس السما تجنّن!', tr: 'al-jaww bārid, bass as-sima tjannin!', en: 'It is cold, but the sky is wonderful!' },
+    { who: 'l', f: 'انْظُرِي، ذَلِكَ نَجْمُ الشَّمَالِ، نُسَمِّيهِ «الجُدَيَّ».', d: 'شوفي، هذاك نجم الشمال، نسميه الجُدَي.', tr: 'shūfi, hadhāk najm ash-shamāl, nsammīh al-jiday.', en: 'Look, that is the North Star. We call it “al-Juday”.' },
+    { who: 't', f: 'هَلْ كَانَ النَّاسُ يَعْرِفُونَ الطَّرِيقَ بِالنُّجُومِ؟', d: 'كانوا الناس يعرفون الطريق بالنجوم؟', tr: 'kānu n-nās yʿarfūn aṭ-ṭarīg bin-njūm?', en: 'Did people find their way by the stars?' },
+    { who: 'l', f: 'نَعَمْ، فِي البَرِّ وَفِي البَحْرِ.', d: 'إيه، في البر وفي البحر.', tr: 'ēh, fi l-barr w-fi l-baḥar.', en: 'Yes, on land and at sea.' },
+    { who: 't', f: 'لَنْ أَنْسَى هَذِهِ اللَّيْلَةَ.', d: 'ما راح أنسى هالليلة.', tr: 'ma rāḥ ansa hal-lēla.', en: 'I will not forget this night.' }
+  ],
+  tip: { ar: '«البر» هو الصحراء والأرض المفتوحة، و«كشتة» نزهة إلى البر.', en: '«Al-barr» is the open desert, and a «kashta» is a trip or picnic there.' } }
 ];

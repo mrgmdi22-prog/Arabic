@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-lang="en" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var l=localStorage.getItem('ar-site-lang')||'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.dir='rtl';}catch(e){}</script>
+<title>Visitor’s Harbour · مرفأ الزائر · مرافئ العربية</title>
+<meta name="description" content="Visitor’s Harbour (مرفأ الزائر): Saudi Arabic phrases, conversations, places, customs and official travel notes for visitors to Saudi Arabia.">
+<meta name="theme-color" content="#F6EDE1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* six doors of the harbour */
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:20px 0 8px}
+.doors a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;text-align:center;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:26px 26px 6px 6px;font-family:var(--kufi);font-weight:600;font-size:1rem;line-height:1.35;color:var(--muted)}
+.doors .ic-svg{width:30px;height:30px}
+.doors a[aria-current="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+html[data-lang="en"] .doors .t-ar{display:block!important}
+html[data-lang="en"] .doors .t-en{font-family:var(--ui-en);font-size:.92rem;font-weight:500}
+@media (max-width:640px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lead{color:var(--muted);margin:14px 0 10px;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#FFFDF9;border-radius:20px;padding:6px 14px;min-height:44px;font-family:var(--kufi);font-size:1rem;cursor:pointer}
+.chips .ic-svg{width:20px;height:20px}
+.chips button[aria-pressed="true"]{border-color:var(--sea);color:var(--sea);background:var(--sea-soft)}
+.pk-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
+.pk-h h2{margin:0;font-size:1.45rem}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.phr{grid-template-columns:1fr}}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px}
+.ph .d{font-family:var(--text-ar);font-size:1.6rem;font-weight:700;line-height:1.7;color:#7A4A24}
+.ph .f{font-family:var(--text-ar);font-size:1.2rem;line-height:1.9;color:var(--teal)}
+.lab{font-family:var(--kufi);font-size:.8rem;font-weight:500;border-radius:3px;padding:1px 7px;margin-left:8px;vertical-align:middle;background:#DDEBE6;color:#2C7A6E}
+.tr,.en-l{direction:ltr;unicode-bidi:isolate;text-align:right}
+.tr{font-family:var(--ui-en);font-size:1.02rem;color:#7A6A58}
+.en-l{font-family:var(--en-serif);font-style:italic;font-size:1.05rem;color:var(--ink)}
+.show{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#FFFDF9;color:var(--sea);cursor:pointer}
+.show:hover{border-color:var(--sea)}
+/* the card you hold up to a driver or a shopkeeper */
+dialog.big{border:none;border-radius:12px;padding:0;width:min(680px,calc(100% - 28px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(60,40,20,.55)}
+dialog.big::backdrop{background:rgba(80,58,38,.5)}
+.big .in{padding:26px 22px 20px;text-align:center}
+.big .sadu{border-radius:12px 12px 0 0}
+.big .w{font-family:var(--text-ar);font-weight:700;font-size:clamp(2.6rem,12vw,4.6rem);line-height:1.6;color:var(--rose);overflow-wrap:anywhere}
+.big .tr,.big .en-l{text-align:center;font-size:1.2rem}
+/* talks by stage */
+.stage{margin:20px 0 0}
+.stage h2{font-size:1.35rem;margin:0 0 8px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.tl{grid-template-columns:1fr}}
+.tl a{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px}
+.tl a:hover{border-color:var(--teal)}
+.tl span{flex:1;min-width:0}
+.tl b{display:block;font-family:var(--text-ar);font-size:1.3rem;color:var(--sea);line-height:1.7;direction:rtl}
+.tl small{color:var(--muted);font-family:var(--en-serif);font-style:italic;font-size:1rem}
+.tl > a > .ic-svg{color:var(--muted)}
+/* places */
+.vmap{border:2px solid #D2B793;border-radius:6px;overflow:hidden;background:#DCEBF1}
+.vmap svg{display:block;width:100%;height:auto;direction:ltr}
+.vmap .ld{fill:#F3E6CF;stroke:#B99B6E;stroke-linejoin:round}
+.vmap .pin{cursor:pointer}
+.vmap .pin circle.o{fill:#fff;stroke:var(--rose)}
+.vmap .pin.on circle.o{fill:var(--rose)}
+.vmap .pin text{font-family:var(--kufi);font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#FFF9EE;stroke-linejoin:round}
+.vmap .pin.on text{fill:var(--rose)}
+.vmap .pin .hit{fill:transparent}
+.vmap .pin:focus{outline:none}.vmap .pin:focus-visible circle.o{stroke:var(--sea)}
+.pl{margin-top:14px;scroll-margin-top:80px}
+.pl h2{margin:0;font-size:1.7rem;color:var(--rose)}
+.pl .meta2{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-family:var(--kufi);font-size:.98rem;margin:4px 0 8px}
+.pl .rd{font-family:var(--text-ar);font-size:1.6rem;line-height:2.1;margin:0}
+.pl .ren{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:var(--en-serif);font-style:italic;color:var(--muted);margin:8px 0 12px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.kw span{display:inline-flex;align-items:baseline;gap:8px;background:#FBF6EE;border:1px solid var(--line);border-radius:6px;padding:2px 12px}
+.kw b{font-family:var(--text-ar);font-size:1.3rem;color:var(--teal)}
+.kw small{direction:ltr;font-family:var(--ui-en);font-size:.98rem}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--sand-soft);border-radius:8px;padding:10px 14px}
+.say .d{font-family:var(--text-ar);font-size:1.4rem;font-weight:700;color:#7A4A24;line-height:1.7}
+.say .show{background:#FFFDF9}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+/* customs */
+.cul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.cul{grid-template-columns:1fr}}
+.cu{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:16px}
+.cu h2{display:flex;margin:0 0 6px;font-size:1.35rem}
+.cu .hd{display:flex;align-items:center;gap:12px}
+.cu .hd .niche{width:50px;height:56px;border-radius:25px 25px 5px 5px}.cu .hd .niche .ic-svg{width:28px;height:28px}
+.cu p{margin:4px 0 12px;line-height:1.75;font-size:1.05rem}
+.cu .say{margin-top:auto}
+.dia{overflow-x:auto;margin-top:8px}
+.dia table{width:100%;min-width:560px;border-collapse:collapse;background:var(--card);border:1.5px solid var(--line)}
+.dia th,.dia td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.dia th{font-family:var(--kufi);font-size:.98rem;color:var(--muted);font-weight:600}
+.dia td{font-family:var(--text-ar);font-size:1.35rem}
+/* before you travel */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media (max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 6px;line-height:1.4}
+.nums a:first-child{background:var(--red-soft);border-color:#E7B9AE}
+.nums b{font-family:var(--ui-en);font-size:2.1rem;line-height:1.15;color:var(--red);direction:ltr}
+.nums .n-ar{font-family:var(--kufi);font-weight:600;font-size:1rem}
+.nums small{color:var(--muted);font-size:.95rem}
+.inf{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.inf h2{margin:0 0 6px;font-size:1.4rem}
+.inf ul{margin:0 0 12px;padding:0 1.2em;line-height:1.75}
+.inf li{margin:4px 0}
+.srcs{font-size:.98rem;color:var(--muted);line-height:1.7}
+.srcs a{color:var(--sea)}
+.note{background:var(--sand-soft);border-radius:8px;padding:12px 16px;margin:14px 0 0;line-height:1.75;font-size:1.02rem}
+/* practice */
+.whys{display:grid;gap:8px;margin-top:12px}
+.wy{border-radius:8px;padding:10px 14px;background:var(--red-soft)}
+.wy.ok{background:var(--green-soft)}
+.wy b{font-family:var(--text-ar);font-size:1.2rem;direction:rtl;display:block}
+.wy p{margin:0;line-height:1.7;font-size:1.05rem}
+.opt small{display:block;direction:ltr;text-align:right;font-family:var(--ui-en);font-size:1rem;color:#7A6A58;line-height:1.4}
+.q-sit{font-size:1.25rem;line-height:1.7;margin:4px 0 14px;font-weight:500}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.sets{grid-template-columns:1fr}}
+.sets button{display:flex;align-items:center;gap:12px;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:64px}
+.sets button:hover{border-color:var(--teal)}
+.sets button.main{grid-column:1/-1;background:var(--teal-soft);border-color:#BFDCD3}
+.sets .nm{flex:1;min-width:0;font-family:var(--kufi);font-weight:600;line-height:1.5}
+.sets .ic-svg{width:28px;height:28px;color:var(--teal)}
+html[data-lang="en"] .sets .t-ar{display:block!important}
+html[data-lang="en"] .sets .t-en{font-family:var(--ui-en);font-weight:500;color:var(--muted)}
+#view h2{align-items:flex-start}
+#view h2 .t-en,.tl small,.sets .nm .t-en{text-align:right!important}
+.tl span,.sets .nm{display:flex;flex-direction:column;align-items:flex-start}
+#view .tl span,#view .sets .nm{direction:rtl}
+.sets .nm .t-ar{text-align:right}
+@media (max-width:640px){.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chips button{border-radius:10px;line-height:1.35;text-align:start;padding:6px 10px}}
+</style>
+</head>
+<body data-root="../">
+<header id="topbar"></header>
+<main class="wrap">
+  <div class="phead">
+    <i data-ic="tent"></i>
+    <h1><span class="t-en">Visitor’s Harbour</span><span class="t-ar">مرفأ الزائر</span></h1>
+    <p><span class="t-en">Coming to Saudi Arabia? Learn the words people really use, meet the places and the customs, and travel ready.</span><span class="t-ar">قادم إلى السعودية؟ تعلّم الكلمات التي يستعملها الناس، وتعرّف الأماكن والعادات، وسافر مستعداً.</span></p>
+  </div>
+  <nav class="doors" id="doors"></nav>
+  <section id="view"></section>
+  <div style="text-align:center"><a class="crumb" href="../index.html"><span class="t-en">Home</span><span class="t-ar">الرئيسية</span></a></div>
+  <footer id="sitefoot"></footer>
+</main>
+<dialog class="big" id="big"><div class="sadu"></div><div class="in" id="bigIn"></div></dialog>
+<script src="../assets/audio.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/land.js"></script>
+<script src="../assets/talks.js"></script>
+<script src="../assets/visitor.js"></script>
+<script>
+(function(){
+  var S = Site, bi = S.bi, esc = S.esc, view = document.getElementById('view'), big = document.getElementById('big');
+  var TABS = [['words', 'cards', 'Words', 'الكلمات'], ['talks', 'dallah', 'Conversations', 'المحادثات'], ['places', 'pin', 'Places', 'الأماكن'],
+    ['customs', 'heart', 'Customs', 'العادات'], ['travel', 'scroll', 'Travel notes', 'دليل السفر'], ['practice', 'star', 'Practice', 'تدرّب']];
+  var tab = 'words', pack = VISIT_PACKS[0].id, place = 'alula', quiz = null;
+
+  // no vowel marks in titles, but keep the tanween on the alif (كثيراً)
+  function plain(s){ return String(s).replace(/[ٌٍَُِّْٰ]/g, ''); }
+  function showBtn(d, tr, e){ return '<button type="button" class="show" data-d="' + esc(d) + '" data-t="' + esc(tr) + '" data-e="' + esc(e) + '" aria-label="' + S.t('Show in large letters', 'اعرضها بخط كبير') + '">' + S.icon('eye') + '</button>'; }
+  function say(s){ return '<div class="say"><div><div class="d">' + s[0] + '</div><div class="tr">' + esc(s[1]) + '</div><div class="en-l">' + esc(s[2]) + '</div></div>' + showBtn(s[0], s[1], s[2]) + '</div>'; }
+  function kw(w){ return '<div class="kw">' + w.map(function(x){ return '<span><b>' + x[0] + '</b><small>' + esc(x[1]) + '</small></span>'; }).join('') + '</div>'; }
+
+  var draw = {
+    words: function(){
+      var p = VISIT_PACKS.filter(function(x){ return x.id === pack; })[0];
+      return '<p class="lead">' + bi('The brown line is what you will hear and say in Saudi Arabia. The green line is Standard Arabic (Fusha). Tap the eye to show a phrase in large letters to a driver or a shopkeeper.',
+          'السطر البنّي هو ما ستسمعه وتقوله في السعودية، والسطر الأخضر بالفصحى. المس العين لتعرض العبارة بخط كبير على السائق أو البائع.') + '</p>' +
+        '<div class="chips" id="packs">' + VISIT_PACKS.map(function(x){ return '<button type="button" data-p="' + x.id + '" aria-pressed="' + (x.id === pack) + '">' + S.icon(x.ic) + bi(x.en, plain(x.ar)) + '</button>'; }).join('') + '</div>' +
+        '<div class="pk-h"><h2>' + bi(p.en, plain(p.ar)) + '</h2><button type="button" class="btn soft" data-quiz="' + p.id + '">' + S.icon('star') + bi('Test yourself', 'اختبر نفسك') + '</button></div>' +
+        '<div class="phr">' + p.words.map(function(w, i){
+          return '<div class="ph"><div><div class="d">' + w.d + S.audioBtn('h/' + p.id + '/d' + (i + 1), '', 'round') + '</div><div class="tr">' + esc(w.tr) + '</div><div class="en-l">' + esc(w.e) + '</div>' +
+            '<div class="f"><span class="lab">' + S.t('Fusha', 'فصحى') + '</span> ' + w.f + S.audioBtn('h/' + p.id + '/f' + (i + 1), '', 'round') + '</div></div>' + showBtn(w.d, w.tr, w.e) + '</div>'; }).join('') + '</div>';
+    },
+    talks: function(){
+      var ST = [['Arriving', 'الوصول', ['greet', 'airport', 'sim', 'hotel']], ['Moving around', 'التنقّل', ['taxi', 'train', 'car', 'way']], ['Eating and shopping', 'الطعام والسوق', ['food', 'souq', 'prayer']],
+        ['Seeing the country', 'التعرّف على البلد', ['guide', 'photo', 'alula', 'dhiain', 'desert']], ['As a guest', 'في الضيافة', ['coffee', 'invite']], ['Umrah and Madinah', 'العمرة والمدينة', ['makkah', 'madinah', 'quba']], ['When you need help', 'عند الحاجة', ['pharmacy', 'lost']]];
+      var T = {}; TALKS.forEach(function(t){ T[t.id] = t; });
+      return '<p class="lead">' + bi('Conversations in the order of your trip, each in Fusha and in the Saudi dialect.', 'محادثات مرتّبة على مراحل رحلتك، كل واحدة بالفصحى وباللهجة السعودية.') + '</p>' + ST.map(function(s){
+        return '<div class="stage"><h2>' + bi(s[0], s[1]) + '</h2><div class="tl">' + s[2].filter(function(i){ return T[i]; }).map(function(i){
+          return '<a href="../talk/index.html#' + i + '"><span><b>' + T[i].ar + '</b><small class="t-en">' + T[i].en + '</small></span>' + S.icon('next') + '</a>'; }).join('') + '</div></div>'; }).join('');
+    },
+    places: function(){
+      return '<p class="lead">' + bi('Tap a place on the map and read about it in easy Arabic.', 'المس مكاناً على الخريطة واقرأ عنه بعربية سهلة.') + '</p><div class="vmap" id="vmap"></div><div id="pl"></div>';
+    },
+    customs: function(){
+      var C = ['var(--rose)', 'var(--sand)', 'var(--teal)', 'var(--sea)'], B = ['var(--rose-soft)', 'var(--sand-soft)', 'var(--teal-soft)', 'var(--sea-soft)'];
+      return '<p class="lead">' + bi('Small things that open doors. Each one comes with something to say.', 'أمور صغيرة تفتح لك الأبواب، ومع كل واحدة عبارة تقولها.') + '</p><div class="cul">' + VISIT_CULTURE.map(function(c, i){
+        return '<article class="cu" style="--c:' + C[i % 4] + ';--t:' + B[i % 4] + '"><div class="hd"><span class="niche">' + S.icon(c.ic) + '</span><h2>' + bi(c.en, c.ar) + '</h2></div><p>' + bi(c.t[0], c.t[1]) + '</p>' + say(c.s) + '</article>'; }).join('') + '</div>' +
+        '<div class="stage"><h2>' + bi('One country, many accents', 'بلد واحد ولهجات كثيرة') + '</h2><p class="lead" style="margin-top:0">' + bi('This page uses the widely understood dialect. A few words change from region to region, and people everywhere will understand you.', 'تستعمل هذه الصفحة اللهجة المفهومة في كل مكان. وتختلف كلمات قليلة من منطقة إلى أخرى، وسيفهمك الناس أينما كنت.') + '</p>' +
+        '<div class="dia"><table><tr>' + [['Meaning', 'المعنى'], ['Fusha', 'الفصحى'], ['Centre', 'الوسط'], ['West', 'الغرب'], ['South', 'الجنوب'], ['East', 'الشرق']].map(function(h){ return '<th>' + bi(h[0], h[1]) + '</th>'; }).join('') + '</tr>' +
+        VISIT_DIALECTS.map(function(r){ return '<tr>' + r.map(function(x, i){ return i ? '<td>' + x + '</td>' : '<td class="en-l" style="font-family:var(--en-serif);font-size:1.05rem">' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+    },
+    travel: function(){
+      return '<p class="lead">' + bi('Numbers to save in your phone, then the main points from the Ministry of Tourism in plain words.', 'أرقام احفظها في جوالك، ثم أهم ما في موقع وزارة السياحة بكلمات سهلة.') + '</p>' +
+        '<div class="nums">' + VISIT_NUMBERS.map(function(n){ return '<a href="tel:' + n[0] + '"><b>' + n[0] + '</b><span class="n-ar">' + n[2] + '</span><small class="t-en">' + n[1] + '</small></a>'; }).join('') + '</div>' +
+        VISIT_INFO.map(function(x){
+          return '<article class="inf"><h2>' + bi(x.en, x.ar) + '</h2><ul>' + x.l.map(function(l){ return '<li>' + bi(l[0], l[1]) + '</li>'; }).join('') + '</ul>' + kw(x.w) +
+            '<div class="srcs">' + bi('Source: ', 'المصدر: ') + x.src.map(function(s){ return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + bi(s[1], s[2]) + '</a>'; }).join(' · ') + '</div></article>'; }).join('') +
+        '<div class="note">' + bi('This is a learning page, not an official one. Last checked on ' + VISIT_CHECKED.en + '. Rules and fees can change, so confirm on ', 'هذه صفحة تعليمية وليست رسمية. آخر مراجعة: ' + VISIT_CHECKED.ar + '. قد تتغيّر الأنظمة والرسوم، فتأكّد من ') +
+        '<a href="https://mt.gov.sa/en" target="_blank" rel="noopener">mt.gov.sa</a> ' + bi('and', 'و') + ' <a href="https://www.visitsaudi.com/en" target="_blank" rel="noopener">visitsaudi.com</a></div>';
+    },
+    practice: function(){
+      if (quiz) return '<div class="panel" id="qz"></div>';
+      return '<p class="lead">' + bi('Start with the situations: what would you say or do? Then test yourself on each group of words.', 'ابدأ بالمواقف: ماذا تقول أو تفعل؟ ثم اختبر نفسك في كل مجموعة كلمات.') + '</p><div class="sets">' +
+        '<button type="button" class="main" data-quiz="sit">' + S.icon('tent') + '<span class="nm">' + bi('Ten situations: what do you say?', 'عشرة مواقف: ماذا تقول؟') + '</span>' + S.stars(S.getStars('vis-sit')) + '</button>' +
+        VISIT_PACKS.map(function(p){ return '<button type="button" data-quiz="' + p.id + '">' + S.icon(p.ic) + '<span class="nm">' + bi(p.en, plain(p.ar)) + '</span>' + S.stars(S.getStars('vis-' + p.id)) + '</button>'; }).join('') + '</div>';
+    }
+  };
+
+  // ---------- map of the Kingdom's places ----------
+  function drawMap(){
+    var el = document.getElementById('vmap'); if (!el) return;
+    var L = LAND, X = function(lon){ return (lon - L.w0) * L.sc; }, Y = function(lat){ return (L.n0 - lat) * L.sc; };
+    var x0 = X(33.6), y0 = Y(31.6), w = X(56.2) - x0, h = Y(15.2) - y0, u = w / Math.max(el.clientWidth, 280), fs = el.clientWidth < 560 ? 14.5 : 18;
+    var sea = [['البحر الأحمر', 36.35, 24.9, 57], ['الخليج العربي', 51.3, 27.3, 38]].map(function(s){ return '<text transform="translate(' + X(s[1]) + ' ' + Y(s[2]) + ') rotate(' + s[3] + ')" text-anchor="middle" style="font-family:var(--kufi);font-size:' + (fs - 1) * u + 'px;fill:#2F6E88">' + s[0] + '</text>'; }).join('');
+    el.innerHTML = '<svg viewBox="' + [x0, y0, w, h].join(' ') + '" role="group" aria-label="' + S.t('Map of the places', 'خريطة الأماكن') + '"><path class="ld" stroke-width="' + 1.4 * u + '" d="' + L.d + '"/>' + sea +
+      VISIT_PLACES.map(function(p){ var l = p.lb === 'l';
+        return '<g class="pin' + (p.id === place ? ' on' : '') + '" data-pl="' + p.id + '" tabindex="0" role="button" aria-label="' + p.en + '" transform="translate(' + X(p.lon) + ' ' + Y(p.lat) + ')"><circle class="hit" r="' + 17 * u + '"/><circle class="o" r="' + 6.5 * u + '" stroke-width="' + 3 * u + '"/>' +
+          '<text x="' + (l ? -11 : 11) * u + '" y="' + 5 * u + '" text-anchor="' + (l ? 'end' : 'start') + '" style="font-size:' + fs * u + 'px;stroke-width:' + 4 * u + 'px">' + (p.map || plain(p.ar)) + '</text></g>'; }).join('') + '</svg>';
+  }
+  function drawPlace(){
+    var el = document.getElementById('pl'); if (!el) return;
+    var i = VISIT_PLACES.findIndex(function(p){ return p.id === place; }), p = VISIT_PLACES[i];
+    el.innerHTML = '<article class="panel pl"><h2>' + bi(p.en, plain(p.ar)) + '</h2><div class="meta2"><span>' + bi(p.reg[0], p.reg[1]) + '</span>' + (p.y ? '<span>' + bi('UNESCO World Heritage, ' + p.y, 'تراث عالمي في اليونسكو، ' + String(p.y).replace(/, /, ' و').replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; })) + '</span>' : '') + '</div>' +
+      '<p class="rd">' + p.t + '</p><p class="ren t-en">' + esc(p.e) + '</p>' + kw(p.w) + say(p.s) +
+      '<div class="pnav"><button type="button" class="btn ghost" data-go="-1">' + S.icon('back') + bi('Previous', 'السابق') + '</button><button type="button" class="btn soft" data-go="1">' + bi('Next', 'التالي') + S.icon('next') + '</button></div></article>';
+    document.querySelectorAll('.vmap .pin').forEach(function(g){ g.classList.toggle('on', g.dataset.pl === place); });
+  }
+  function pick(id, scroll){ place = id; drawPlace(); if (scroll) document.getElementById('pl').firstChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+  // ---------- practice ----------
+  function startQuiz(id){
+    var items;
+    if (id === 'sit') items = S.shuffle(VISIT_SITS).map(function(s){ return { sit: s, opts: S.shuffle(s.o.map(function(o, i){ return { a: o[0], s: o[1], why: [o[2], o[3]], ok: i === 0 }; })) }; });
+    else { var P = VISIT_PACKS.filter(function(p){ return p.id === id; })[0].words;
+      items = S.shuffle(P).slice(0, 8).map(function(w){ return { w: w, opts: S.shuffle([w].concat(S.shuffle(P.filter(function(x){ return x !== w; })).slice(0, 3))).map(function(x){ return { a: x.d, s: x.tr, e: x.e, ok: x === w }; }) }; }); }
+    quiz = { id: id, items: items, i: 0, score: 0, done: null };
+    if (tab === 'practice') render(); else location.hash = 'practice';
+    view.scrollIntoView({ block: 'start' });
+  }
+  function drawQuiz(){
+    var el = document.getElementById('qz'); if (!el) return;
+    var n = quiz.items.length;
+    if (quiz.i >= n) {
+      var st = S.starsFor(quiz.score, n); S.saveStars('vis-' + quiz.id, st);
+      el.innerHTML = '<div class="score"><div class="big" style="all:unset;font-family:var(--ui-en);font-size:3rem;font-weight:700;color:var(--teal)"><bdi dir="ltr">' + quiz.score + ' / ' + n + '</bdi></div><div>' + S.stars(st) + '</div></div>' +
+        '<div class="btn-row"><button type="button" class="btn" data-quiz="' + quiz.id + '">' + S.icon('redo') + bi('Try again', 'أعد المحاولة') + '</button><button type="button" class="btn ghost" data-end="1">' + bi('All practice', 'كل التدريبات') + '</button></div>';
+      return;
+    }
+    var q = quiz.items[quiz.i], dn = quiz.done;
+    el.innerHTML = '<div class="q-meta"><span><bdi dir="ltr">' + (quiz.i + 1) + ' / ' + n + '</bdi></span><button type="button" class="tool" data-end="1">' + bi('Stop', 'إنهاء') + '</button></div><div class="q-progress"><i style="width:' + 100 * quiz.i / n + '%"></i></div>' +
+      (q.sit ? '<div class="q-sit">' + bi(esc(q.sit.q[0]), q.sit.q[1]) + '</div>' : '<p class="q-hint">' + bi('How do you say this in Saudi Arabia?', 'كيف تقول هذا في السعودية؟') + '</p><div class="q-sit"><span class="t-en">' + esc(q.w.e) + '</span><span class="t-ar">' + q.w.f + '</span></div>') +
+      '<div class="opts">' + q.opts.map(function(o, i){ return '<button type="button" class="opt' + (dn !== null ? (o.ok ? ' ok' : i === dn ? ' no' : '') : '') + '" data-o="' + i + '"' + (dn !== null ? ' disabled' : '') + '>' + o.a + '<small>' + esc(o.s) + '</small></button>'; }).join('') + '</div>' +
+      (dn === null ? '' : '<div class="whys" aria-live="polite">' + (q.sit
+        ? q.opts.slice().sort(function(a, b){ return b.ok - a.ok; }).map(function(o){ return '<div class="wy' + (o.ok ? ' ok' : '') + '"><b>' + o.a + '</b><p>' + bi(esc(o.why[0]), o.why[1]) + '</p></div>'; }).join('')
+        : q.opts.filter(function(o, i){ return o.ok || i === dn; }).sort(function(a, b){ return b.ok - a.ok; }).map(function(o){ return '<div class="wy' + (o.ok ? ' ok' : '') + '"><b>' + o.a + '</b><p>' + esc(o.e) + '</p></div>'; }).join('')) + '</div>' +
+        '<div class="btn-row"><button type="button" class="btn" data-nx="1">' + bi('Next', 'التالي') + S.icon('next') + '</button></div>');
+  }
+
+  function render(){
+    document.getElementById('doors').innerHTML = TABS.map(function(t){ return '<a href="#' + t[0] + '" aria-current="' + (t[0] === tab) + '">' + S.icon(t[1]) + '<span>' + bi(t[2], t[3]) + '</span></a>'; }).join('');
+    view.innerHTML = draw[tab]();
+    if (tab === 'places') { drawMap(); drawPlace(); }
+    if (quiz && tab === 'practice') drawQuiz();
+  }
+  function route(){ var h = location.hash.slice(1); if (VISIT_PLACES.some(function(p){ return p.id === h; })) { tab = 'places'; place = h; } else if (draw[h]) tab = h; else tab = 'words'; if (tab !== 'practice') quiz = null; render(); }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button,.pin'); if (!b) return; var d = b.dataset;
+    if (b.classList.contains('show')) { document.getElementById('bigIn').innerHTML = '<div class="w">' + esc(d.d) + '</div><div class="tr">' + esc(d.t) + '</div><div class="en-l">' + esc(d.e) + '</div><div class="btn-row"><button type="button" class="btn" data-close="1">' + bi('Close', 'إغلاق') + '</button></div>'; big.showModal(); }
+    else if (d.close) big.close();
+    else if (d.p) { pack = d.p; render(); }
+    else if (d.quiz) startQuiz(d.quiz);
+    else if (d.end) { quiz = null; render(); }
+    else if (d.o !== undefined) { quiz.done = +d.o; if (quiz.items[quiz.i].opts[quiz.done].ok) quiz.score++; drawQuiz(); }
+    else if (d.nx) { quiz.i++; quiz.done = null; drawQuiz(); view.scrollIntoView({ block: 'start' }); }
+    else if (d.pl) pick(d.pl, true);
+    else if (d.go) { var i = VISIT_PLACES.findIndex(function(p){ return p.id === place; }), n = VISIT_PLACES.length; pick(VISIT_PLACES[(i + +d.go + n) % n].id); }
+  });
+  document.addEventListener('keydown', function(e){ var g = e.target.closest && e.target.closest('.pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.pl, true); } });
+  big.addEventListener('click', function(e){ if (e.target === big) big.close(); });
+  var rt = 0; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(drawMap, 150); });
+  window.addEventListener('hashchange', route);
+  document.addEventListener('langchange', render);
+  route();
+})();
+</script>
+</body>
+</html>
